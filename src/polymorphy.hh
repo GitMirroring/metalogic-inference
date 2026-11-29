@@ -452,7 +452,6 @@ namespace mli {
 #define USE_VAL3 0 // <sublevel_database>
 #define USE_VAL4 0 // <statement>
 #define USE_VAL5 0 // <level_database>
-#define USE_VAL6 0 // <unit>
 
 
 #if USE_VAL1
@@ -493,14 +492,6 @@ namespace mli {
 #else
   template<class A>
   using ref5 = ref<A>;
-#endif
-
-#if USE_VAL6
-  template<class A>
-  using ref6 = val<A>;
-#else
-  template<class A>
-  using ref6 = ref<A>;
 #endif
 
 } // namespace mli

@@ -5213,7 +5213,7 @@ namespace mli {
       else if (k != varied_in_reduction_.end()) {
         varied_in_reduction_type vir;
         vir[0] = k->second;
-        r->push_back(val<inference>(make, i, body_, metalevel_, varied_premise_type(), vir));
+        r->push_back(val<inference>(make, i, body_, metalevel_, varied_sequence_type(), vir));
       }
       else
         r->push_back(val<inference>(make, i, body_, metalevel_));

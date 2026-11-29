@@ -221,6 +221,11 @@ namespace mli {
         class integer;
     // definition.hh:
         class abbreviation;
+    // function.hh
+        class function;
+        class function_map;
+        class function_composition;
+        class function_application;
     // metacondition.hh:
         class metanot;
         class succeed_fail;
@@ -290,9 +295,11 @@ namespace mli {
   enum expansion { no_expand, expand };
 
 
+  using varied_sequence_type = std::map<size_type, std::set<val<variable>>>;
+
   // Type for indicating the set of varied variables of an inference,
   // having only one conclusion formula.
-  using varied_premise_type = std::map<size_type, std::set<val<variable>>>;
+  using varied_premise_type = varied_sequence_type;
 
   // Type for indicating the set of varied variables of an inference, one set
   // for each conclusion formula.
@@ -300,12 +307,11 @@ namespace mli {
 
   // Type for indicating the set of inference variables that are varied in
   // reduction, one set for each conclusion formula.
-  using varied_in_reduction_type = std::map<size_type, std::set<val<variable>>>;
+  using varied_in_reduction_type = varied_sequence_type;
+
 
   // The root class of the dynamic polymorphic hierarchy.
   class unit {
-    using count_type = unsigned long;
-
   public:
     // If other constructors are defined, the default constructor must be
     // explicitly defined if one wants to have it:
@@ -761,6 +767,8 @@ namespace mli {
 
   class variable : public nonempty_formula {
   public:
+    using set = std::set<val<variable>>;
+
     utf::u32string name;
 
     // Level numbers. Semantically, name plus level numbers act as a variable
@@ -847,12 +855,12 @@ namespace mli {
     // substitution rule 𝑨 ⊢⁽𝒙⁾ 𝑨[𝒙 ⤇ 𝒕], cf. Kleene p. 101, then they should not
     // have excluded variables. (Term variables admit any substitutions, and
     // must therefore be restricted by metaconditions.)
-    std::set<val<variable>> excluded_;
+    set excluded_;
 
     // To check that excluded variables are not dropped in unification from the fact,
     // those are recorded in excluded_from_ so that they can be checked as the
     // unified bound variables are substituted.
-    std::set<val<variable>> excluded_from_;
+    set excluded_from_;
 
 
     // A variable type of "atom" holds a logical contant such as 𝕗 or 𝕥, and

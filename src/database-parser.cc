@@ -44,7 +44,7 @@
 
 
 // Unqualified %code blocks.
-#line 122 "../../mli-root/src/database-parser.yy"
+#line 120 "../../mli-root/src/database-parser.yy"
 
 
     /* MetaLogic Inference Database Parser. */
@@ -374,112 +374,33 @@ namespace mli {
         value.copy< integer > (YY_MOVE (that.value));
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.copy< ref2<sequence_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.copy< ref3<sublevel_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.copy< ref4<statement> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.copy< ref5<level_database> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.copy< ref6<unit> > (YY_MOVE (that.value));
+        value.copy< std::pair<size_type, variable::set> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.copy< std::pair<size_type, varied_sequence_type> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -548,6 +469,17 @@ namespace mli {
         value.copy< theorem::type > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.copy< val<abbreviation> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.copy< val<bound_formula> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -559,9 +491,41 @@ namespace mli {
         value.copy< val<definition> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.copy< val<explicit_substitution> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.copy< val<formula> > (YY_MOVE (that.value));
         break;
 
@@ -570,11 +534,34 @@ namespace mli {
         value.copy< val<function> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.copy< val<function_application> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.copy< val<sequence> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.copy< val<structure> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.copy< val<substitution> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.copy< val<supposition> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -592,7 +579,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.copy< val<variable> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.copy< val<variable_list> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.copy< variable::set > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.copy< varied_sequence_type > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.copy< varied_type > (YY_MOVE (that.value));
         break;
 
       default:
@@ -635,112 +657,33 @@ namespace mli {
         value.move< integer > (YY_MOVE (s.value));
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.move< ref2<sequence_database> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.move< ref3<sublevel_database> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.move< ref4<statement> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.move< ref5<level_database> > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.move< ref6<unit> > (YY_MOVE (s.value));
+        value.move< std::pair<size_type, variable::set> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.move< std::pair<size_type, varied_sequence_type> > (YY_MOVE (s.value));
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -809,6 +752,17 @@ namespace mli {
         value.move< theorem::type > (YY_MOVE (s.value));
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.move< val<abbreviation> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.move< val<bound_formula> > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -820,9 +774,41 @@ namespace mli {
         value.move< val<definition> > (YY_MOVE (s.value));
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.move< val<explicit_substitution> > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.move< val<formula> > (YY_MOVE (s.value));
         break;
 
@@ -831,11 +817,34 @@ namespace mli {
         value.move< val<function> > (YY_MOVE (s.value));
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.move< val<function_application> > (YY_MOVE (s.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.move< val<sequence> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.move< val<structure> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.move< val<substitution> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.move< val<supposition> > (YY_MOVE (s.value));
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -853,7 +862,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.move< val<variable> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.move< val<variable_list> > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.move< variable::set > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.move< varied_sequence_type > (YY_MOVE (s.value));
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.move< varied_type > (YY_MOVE (s.value));
         break;
 
       default:
@@ -966,112 +1010,33 @@ namespace mli {
         value.YY_MOVE_OR_COPY< integer > (YY_MOVE (that.value));
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.YY_MOVE_OR_COPY< ref2<sequence_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.YY_MOVE_OR_COPY< ref3<sublevel_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.YY_MOVE_OR_COPY< ref4<statement> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.YY_MOVE_OR_COPY< ref5<level_database> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.YY_MOVE_OR_COPY< ref6<unit> > (YY_MOVE (that.value));
+        value.YY_MOVE_OR_COPY< std::pair<size_type, variable::set> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.YY_MOVE_OR_COPY< std::pair<size_type, varied_sequence_type> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1140,6 +1105,17 @@ namespace mli {
         value.YY_MOVE_OR_COPY< theorem::type > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.YY_MOVE_OR_COPY< val<abbreviation> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.YY_MOVE_OR_COPY< val<bound_formula> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1151,9 +1127,41 @@ namespace mli {
         value.YY_MOVE_OR_COPY< val<definition> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.YY_MOVE_OR_COPY< val<explicit_substitution> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.YY_MOVE_OR_COPY< val<formula> > (YY_MOVE (that.value));
         break;
 
@@ -1162,11 +1170,34 @@ namespace mli {
         value.YY_MOVE_OR_COPY< val<function> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.YY_MOVE_OR_COPY< val<function_application> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.YY_MOVE_OR_COPY< val<sequence> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.YY_MOVE_OR_COPY< val<structure> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.YY_MOVE_OR_COPY< val<substitution> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.YY_MOVE_OR_COPY< val<supposition> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1184,7 +1215,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.YY_MOVE_OR_COPY< val<variable> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.YY_MOVE_OR_COPY< val<variable_list> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.YY_MOVE_OR_COPY< variable::set > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.YY_MOVE_OR_COPY< varied_sequence_type > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.YY_MOVE_OR_COPY< varied_type > (YY_MOVE (that.value));
         break;
 
       default:
@@ -1211,112 +1277,33 @@ namespace mli {
         value.move< integer > (YY_MOVE (that.value));
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.move< ref2<sequence_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.move< ref3<sublevel_database> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.move< ref4<statement> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.move< ref5<level_database> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.move< ref6<unit> > (YY_MOVE (that.value));
+        value.move< std::pair<size_type, variable::set> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.move< std::pair<size_type, varied_sequence_type> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1385,6 +1372,17 @@ namespace mli {
         value.move< theorem::type > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.move< val<abbreviation> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.move< val<bound_formula> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1396,9 +1394,41 @@ namespace mli {
         value.move< val<definition> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.move< val<explicit_substitution> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.move< val<formula> > (YY_MOVE (that.value));
         break;
 
@@ -1407,11 +1437,34 @@ namespace mli {
         value.move< val<function> > (YY_MOVE (that.value));
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.move< val<function_application> > (YY_MOVE (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.move< val<sequence> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.move< val<structure> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.move< val<substitution> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.move< val<supposition> > (YY_MOVE (that.value));
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1429,7 +1482,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.move< val<variable> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.move< val<variable_list> > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.move< variable::set > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.move< varied_sequence_type > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.move< varied_type > (YY_MOVE (that.value));
         break;
 
       default:
@@ -1456,112 +1544,33 @@ namespace mli {
         value.copy< integer > (that.value);
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.copy< ref2<sequence_database> > (that.value);
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.copy< ref3<sublevel_database> > (that.value);
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.copy< ref4<statement> > (that.value);
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.copy< ref5<level_database> > (that.value);
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.copy< ref6<unit> > (that.value);
+        value.copy< std::pair<size_type, variable::set> > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.copy< std::pair<size_type, varied_sequence_type> > (that.value);
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1630,6 +1639,17 @@ namespace mli {
         value.copy< theorem::type > (that.value);
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.copy< val<abbreviation> > (that.value);
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.copy< val<bound_formula> > (that.value);
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1641,9 +1661,41 @@ namespace mli {
         value.copy< val<definition> > (that.value);
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.copy< val<explicit_substitution> > (that.value);
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.copy< val<formula> > (that.value);
         break;
 
@@ -1652,11 +1704,34 @@ namespace mli {
         value.copy< val<function> > (that.value);
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.copy< val<function_application> > (that.value);
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.copy< val<sequence> > (that.value);
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.copy< val<structure> > (that.value);
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.copy< val<substitution> > (that.value);
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.copy< val<supposition> > (that.value);
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1674,7 +1749,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.copy< val<variable> > (that.value);
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.copy< val<variable_list> > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.copy< variable::set > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.copy< varied_sequence_type > (that.value);
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.copy< varied_type > (that.value);
         break;
 
       default:
@@ -1700,112 +1810,33 @@ namespace mli {
         value.move< integer > (that.value);
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.move< ref2<sequence_database> > (that.value);
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.move< ref3<sublevel_database> > (that.value);
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.move< ref4<statement> > (that.value);
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.move< ref5<level_database> > (that.value);
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.move< ref6<unit> > (that.value);
+        value.move< std::pair<size_type, variable::set> > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.move< std::pair<size_type, varied_sequence_type> > (that.value);
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1874,6 +1905,17 @@ namespace mli {
         value.move< theorem::type > (that.value);
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.move< val<abbreviation> > (that.value);
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.move< val<bound_formula> > (that.value);
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1885,9 +1927,41 @@ namespace mli {
         value.move< val<definition> > (that.value);
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.move< val<explicit_substitution> > (that.value);
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.move< val<formula> > (that.value);
         break;
 
@@ -1896,11 +1970,34 @@ namespace mli {
         value.move< val<function> > (that.value);
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.move< val<function_application> > (that.value);
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.move< val<sequence> > (that.value);
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.move< val<structure> > (that.value);
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.move< val<substitution> > (that.value);
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.move< val<supposition> > (that.value);
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1918,7 +2015,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.move< val<variable> > (that.value);
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.move< val<variable_list> > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.move< variable::set > (that.value);
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.move< varied_sequence_type > (that.value);
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.move< varied_type > (that.value);
         break;
 
       default:
@@ -2078,7 +2210,7 @@ namespace mli {
   yyla.location.initialize(&infile_name); // Initialize the initial location.
 }
 
-#line 2082 "../../mli-root/src/database-parser.cc"
+#line 2214 "../../mli-root/src/database-parser.cc"
 
 
     /* Initialize the stack.  The initial state will be set in
@@ -2207,112 +2339,33 @@ namespace mli {
         yylhs.value.emplace< integer > ();
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        yylhs.value.emplace< ref2<sequence_database> > ();
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        yylhs.value.emplace< ref3<sublevel_database> > ();
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        yylhs.value.emplace< ref4<statement> > ();
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        yylhs.value.emplace< ref5<level_database> > ();
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        yylhs.value.emplace< ref6<unit> > ();
+        yylhs.value.emplace< std::pair<size_type, variable::set> > ();
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        yylhs.value.emplace< std::pair<size_type, varied_sequence_type> > ();
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -2381,6 +2434,17 @@ namespace mli {
         yylhs.value.emplace< theorem::type > ();
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        yylhs.value.emplace< val<abbreviation> > ();
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        yylhs.value.emplace< val<bound_formula> > ();
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -2392,9 +2456,41 @@ namespace mli {
         yylhs.value.emplace< val<definition> > ();
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        yylhs.value.emplace< val<explicit_substitution> > ();
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         yylhs.value.emplace< val<formula> > ();
         break;
 
@@ -2403,11 +2499,34 @@ namespace mli {
         yylhs.value.emplace< val<function> > ();
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        yylhs.value.emplace< val<function_application> > ();
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         yylhs.value.emplace< val<sequence> > ();
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        yylhs.value.emplace< val<structure> > ();
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        yylhs.value.emplace< val<substitution> > ();
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        yylhs.value.emplace< val<supposition> > ();
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -2425,7 +2544,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         yylhs.value.emplace< val<variable> > ();
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        yylhs.value.emplace< val<variable_list> > ();
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        yylhs.value.emplace< variable::set > ();
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        yylhs.value.emplace< varied_sequence_type > ();
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        yylhs.value.emplace< varied_type > ();
         break;
 
       default:
@@ -2449,240 +2603,214 @@ namespace mli {
           switch (yyn)
             {
   case 2: // file: %empty
-#line 782 "../../mli-root/src/database-parser.yy"
+#line 781 "../../mli-root/src/database-parser.yy"
            {}
-#line 2455 "../../mli-root/src/database-parser.cc"
+#line 2609 "../../mli-root/src/database-parser.cc"
     break;
 
   case 3: // file: file_contents
-#line 783 "../../mli-root/src/database-parser.yy"
+#line 782 "../../mli-root/src/database-parser.yy"
                   {}
-#line 2461 "../../mli-root/src/database-parser.cc"
+#line 2615 "../../mli-root/src/database-parser.cc"
     break;
 
   case 4: // file: error
-#line 784 "../../mli-root/src/database-parser.yy"
+#line 783 "../../mli-root/src/database-parser.yy"
           {
       declaration_context = false;
       bound_variable_type = free_variable_context;
       YYABORT;
     }
-#line 2471 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 5: // file_contents: file_contents command
-#line 793 "../../mli-root/src/database-parser.yy"
-                          {}
-#line 2477 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 6: // file_contents: command
-#line 794 "../../mli-root/src/database-parser.yy"
-                          {}
-#line 2483 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 7: // $@1: %empty
-#line 799 "../../mli-root/src/database-parser.yy"
-    { symbol_table.clear(); }
-#line 2489 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 8: // command: $@1 theory
-#line 799 "../../mli-root/src/database-parser.yy"
-                                     {}
-#line 2495 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 9: // metaformula_substitution_sequence: substitution_for_metaformula
-#line 804 "../../mli-root/src/database-parser.yy"
-                                    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2501 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 10: // metaformula_substitution_sequence: metaformula_substitution_sequence substitution_for_metaformula
-#line 805 "../../mli-root/src/database-parser.yy"
-                                                                         {
-      yylhs.value.as < ref6<unit> > () =  val<substitution>(yystack_[1].value.as < ref6<unit> > ()) * val<substitution>(yystack_[0].value.as < ref6<unit> > ());
-    }
-#line 2509 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 11: // substitution_for_metaformula: metaformula_substitution
-#line 812 "../../mli-root/src/database-parser.yy"
-                                { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2515 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 12: // substitution_for_metaformula: formula_substitution
-#line 813 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2521 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 13: // substitution_for_metaformula: term_substitution
-#line 814 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2527 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 14: // metaformula_substitution: "[" "metaformula variable" "⤇" metaformula "]"
-#line 819 "../../mli-root/src/database-parser.yy"
-                                                       {
-      val<variable> v(yystack_[3].value.as < val<variable> > ());
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = val<explicit_substitution>(make, v, f);
-    }
-#line 2537 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 15: // formula_substitution_sequence: substitution_for_formula
-#line 828 "../../mli-root/src/database-parser.yy"
-                                { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2543 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 16: // formula_substitution_sequence: formula_substitution_sequence substitution_for_formula
-#line 829 "../../mli-root/src/database-parser.yy"
-                                                                 {
-      yylhs.value.as < ref6<unit> > () = val<substitution>(yystack_[1].value.as < ref6<unit> > ()) * val<substitution>(yystack_[0].value.as < ref6<unit> > ());
-    }
-#line 2551 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 17: // substitution_for_formula: formula_substitution
-#line 836 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2557 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 18: // substitution_for_formula: term_substitution
-#line 837 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2563 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 19: // formula_substitution: "[" "object formula variable" "⤇" object_formula "]"
-#line 842 "../../mli-root/src/database-parser.yy"
-                                                             {
-      val<variable> v(yystack_[3].value.as < val<variable> > ());
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = val<explicit_substitution>(make, v, f);
-    }
-#line 2573 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 20: // formula_substitution: "[" "predicate variable" "⤇" predicate "]"
-#line 847 "../../mli-root/src/database-parser.yy"
-                                                   {
-      val<variable> v(yystack_[3].value.as < val<variable> > ());
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = val<explicit_substitution>(make, v, f);
-    }
-#line 2583 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 21: // formula_substitution: "[" "atom variable" "⤇" "atom constant" "]"
-#line 852 "../../mli-root/src/database-parser.yy"
-                                                  {
-      val<variable> v(yystack_[3].value.as < val<variable> > ());
-      val<formula> f(yystack_[1].value.as < val<constant> > ());
-      yylhs.value.as < ref6<unit> > () = val<explicit_substitution>(make, v, f);
-    }
-#line 2593 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 22: // term_substitution_sequence: term_substitution
-#line 861 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2599 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 23: // term_substitution_sequence: term_substitution_sequence term_substitution
-#line 862 "../../mli-root/src/database-parser.yy"
-                                                       {
-      yylhs.value.as < ref6<unit> > () = val<substitution>(yystack_[1].value.as < ref6<unit> > ()) * val<substitution>(yystack_[0].value.as < ref6<unit> > ());
-    }
-#line 2607 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 24: // term_substitution: "[" term_identifier "⤇" term "]"
-#line 869 "../../mli-root/src/database-parser.yy"
-                                           {
-      val<variable> v(yystack_[3].value.as < ref6<unit> > ());
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = val<explicit_substitution>(make, v, f);
-    }
-#line 2617 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 25: // predicate_function_application: "(" "object variable" "↦" object_formula ")" tuple
-#line 878 "../../mli-root/src/database-parser.yy"
-                                                              {
-      yylhs.value.as < ref6<unit> > () = val<function_application>(make, val<function_map>(make, yystack_[4].value.as < val<variable> > (), yystack_[2].value.as < ref6<unit> > ()), yystack_[0].value.as < val<sequence> > ());
-    }
 #line 2625 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 26: // $@2: %empty
-#line 881 "../../mli-root/src/database-parser.yy"
-                                                           { symbol_table.pop_level(); }
+  case 5: // file_contents: file_contents command
+#line 792 "../../mli-root/src/database-parser.yy"
+                          {}
 #line 2631 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 27: // predicate_function_application: "(" "𝛌" "function map variable" "↦" object_formula $@2 ")" tuple
-#line 881 "../../mli-root/src/database-parser.yy"
-                                                                                                      {
-      yylhs.value.as < ref6<unit> > () = val<function_application>(make, val<function_map>(make, yystack_[5].value.as < val<variable> > (), yystack_[3].value.as < ref6<unit> > ()), yystack_[0].value.as < val<sequence> > ());
-    }
-#line 2639 "../../mli-root/src/database-parser.cc"
+  case 6: // file_contents: command
+#line 793 "../../mli-root/src/database-parser.yy"
+                          {}
+#line 2637 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 28: // predicate_function_application: "predicate" tuple
-#line 884 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = val<function_application>(make, yystack_[1].value.as < val<function> > (), yystack_[0].value.as < val<sequence> > ()); }
-#line 2645 "../../mli-root/src/database-parser.cc"
+  case 7: // $@1: %empty
+#line 798 "../../mli-root/src/database-parser.yy"
+    { symbol_table.clear(); }
+#line 2643 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 29: // term_function_application: "(" "object variable" "↦" term ")" tuple
-#line 889 "../../mli-root/src/database-parser.yy"
-                                                    {
-      yylhs.value.as < ref6<unit> > () = val<function_application>(make, val<function_map>(make, yystack_[4].value.as < val<variable> > (), yystack_[2].value.as < ref6<unit> > ()), yystack_[0].value.as < val<sequence> > ());
-    }
-#line 2653 "../../mli-root/src/database-parser.cc"
+  case 8: // command: $@1 theory
+#line 798 "../../mli-root/src/database-parser.yy"
+                                     {}
+#line 2649 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 30: // $@3: %empty
-#line 892 "../../mli-root/src/database-parser.yy"
-                                                 { symbol_table.pop_level(); }
-#line 2659 "../../mli-root/src/database-parser.cc"
+  case 9: // metaformula_substitution_sequence: substitution_for_metaformula
+#line 803 "../../mli-root/src/database-parser.yy"
+                                    { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<substitution> > (); }
+#line 2655 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 31: // term_function_application: "(" "𝛌" "function map variable" "↦" term $@3 ")" tuple
-#line 892 "../../mli-root/src/database-parser.yy"
-                                                                                            {
-      yylhs.value.as < ref6<unit> > () = val<function_application>(make, val<function_map>(make, yystack_[5].value.as < val<variable> > (), yystack_[3].value.as < ref6<unit> > ()), yystack_[0].value.as < val<sequence> > ());
-    }
+  case 10: // metaformula_substitution_sequence: metaformula_substitution_sequence substitution_for_metaformula
+#line 804 "../../mli-root/src/database-parser.yy"
+                                                                         { yylhs.value.as < val<substitution> > () = yystack_[1].value.as < val<substitution> > () * yystack_[0].value.as < val<substitution> > (); }
+#line 2661 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 11: // substitution_for_metaformula: metaformula_substitution
+#line 809 "../../mli-root/src/database-parser.yy"
+                                { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
 #line 2667 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 32: // term_function_application: "function" tuple
-#line 895 "../../mli-root/src/database-parser.yy"
-                             { yylhs.value.as < ref6<unit> > () = val<function_application>(make, yystack_[1].value.as < val<function> > (), yystack_[0].value.as < val<sequence> > ()); }
+  case 12: // substitution_for_metaformula: formula_substitution
+#line 810 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
 #line 2673 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 13: // substitution_for_metaformula: term_substitution
+#line 811 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
+#line 2679 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 14: // metaformula_substitution: "[" "metaformula variable" "⤇" metaformula "]"
+#line 816 "../../mli-root/src/database-parser.yy"
+                                                       { yylhs.value.as < val<explicit_substitution> > () = val<explicit_substitution>(make, yystack_[3].value.as < val<variable> > (), yystack_[1].value.as < val<formula> > ()); }
+#line 2685 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 15: // formula_substitution_sequence: substitution_for_formula
+#line 821 "../../mli-root/src/database-parser.yy"
+                                { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<substitution> > (); }
+#line 2691 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 16: // formula_substitution_sequence: formula_substitution_sequence substitution_for_formula
+#line 822 "../../mli-root/src/database-parser.yy"
+                                                                 { yylhs.value.as < val<substitution> > () = yystack_[1].value.as < val<substitution> > () * yystack_[0].value.as < val<substitution> > (); }
+#line 2697 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 17: // substitution_for_formula: formula_substitution
+#line 827 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
+#line 2703 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 18: // substitution_for_formula: term_substitution
+#line 828 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
+#line 2709 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 19: // formula_substitution: "[" "object formula variable" "⤇" object_formula "]"
+#line 833 "../../mli-root/src/database-parser.yy"
+                                                             { yylhs.value.as < val<explicit_substitution> > () = val<explicit_substitution>(make, yystack_[3].value.as < val<variable> > (), yystack_[1].value.as < val<formula> > ()); }
+#line 2715 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 20: // formula_substitution: "[" "predicate variable" "⤇" predicate "]"
+#line 834 "../../mli-root/src/database-parser.yy"
+                                                   { yylhs.value.as < val<explicit_substitution> > () = val<explicit_substitution>(make, yystack_[3].value.as < val<variable> > (), yystack_[1].value.as < val<formula> > ()); }
+#line 2721 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 21: // formula_substitution: "[" "atom variable" "⤇" "atom constant" "]"
+#line 835 "../../mli-root/src/database-parser.yy"
+                                                  { yylhs.value.as < val<explicit_substitution> > () = val<explicit_substitution>(make, yystack_[3].value.as < val<variable> > (), yystack_[1].value.as < val<constant> > ()); }
+#line 2727 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 22: // term_substitution_sequence: term_substitution
+#line 840 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<substitution> > () = yystack_[0].value.as < val<explicit_substitution> > (); }
+#line 2733 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 23: // term_substitution_sequence: term_substitution_sequence term_substitution
+#line 841 "../../mli-root/src/database-parser.yy"
+                                                       { yylhs.value.as < val<substitution> > () = yystack_[1].value.as < val<substitution> > () * yystack_[0].value.as < val<explicit_substitution> > (); }
+#line 2739 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 24: // term_substitution: "[" term_identifier "⤇" term "]"
+#line 846 "../../mli-root/src/database-parser.yy"
+                                           { yylhs.value.as < val<explicit_substitution> > () = val<explicit_substitution>(make, yystack_[3].value.as < val<variable> > (), yystack_[1].value.as < val<formula> > ()); }
+#line 2745 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 25: // predicate_function_application: "(" "object variable" "↦" object_formula ")" tuple
+#line 851 "../../mli-root/src/database-parser.yy"
+                                                              {
+      yylhs.value.as < val<function_application> > () = val<function_application>(make, val<function_map>(make, yystack_[4].value.as < val<variable> > (), yystack_[2].value.as < val<formula> > ()), yystack_[0].value.as < val<sequence> > ());
+    }
+#line 2753 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 26: // $@2: %empty
+#line 854 "../../mli-root/src/database-parser.yy"
+                                                           { symbol_table.pop_level(); }
+#line 2759 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 27: // predicate_function_application: "(" "𝛌" "function map variable" "↦" object_formula $@2 ")" tuple
+#line 854 "../../mli-root/src/database-parser.yy"
+                                                                                                      {
+      yylhs.value.as < val<function_application> > () = val<function_application>(make, val<function_map>(make, yystack_[5].value.as < val<variable> > (), yystack_[3].value.as < val<formula> > ()), yystack_[0].value.as < val<sequence> > ());
+    }
+#line 2767 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 28: // predicate_function_application: "predicate" tuple
+#line 857 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<function_application> > () = val<function_application>(make, yystack_[1].value.as < val<function> > (), yystack_[0].value.as < val<sequence> > ()); }
+#line 2773 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 29: // term_function_application: "(" "object variable" "↦" term ")" tuple
+#line 862 "../../mli-root/src/database-parser.yy"
+                                                    {
+      yylhs.value.as < val<function_application> > () = val<function_application>(make, val<function_map>(make, yystack_[4].value.as < val<variable> > (), yystack_[2].value.as < val<formula> > ()), yystack_[0].value.as < val<sequence> > ());
+    }
+#line 2781 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 30: // $@3: %empty
+#line 865 "../../mli-root/src/database-parser.yy"
+                                                 { symbol_table.pop_level(); }
+#line 2787 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 31: // term_function_application: "(" "𝛌" "function map variable" "↦" term $@3 ")" tuple
+#line 865 "../../mli-root/src/database-parser.yy"
+                                                                                            {
+      yylhs.value.as < val<function_application> > () = val<function_application>(make, val<function_map>(make, yystack_[5].value.as < val<variable> > (), yystack_[3].value.as < val<formula> > ()), yystack_[0].value.as < val<sequence> > ());
+    }
+#line 2795 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 32: // term_function_application: "function" tuple
+#line 868 "../../mli-root/src/database-parser.yy"
+                             { yylhs.value.as < val<function_application> > () = val<function_application>(make, yystack_[1].value.as < val<function> > (), yystack_[0].value.as < val<sequence> > ()); }
+#line 2801 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 33: // $@4: %empty
-#line 901 "../../mli-root/src/database-parser.yy"
+#line 874 "../../mli-root/src/database-parser.yy"
         { theory_ = ref1<theory>(make, yystack_[1].value.as < std::string > ());
           yypval.insert(theory_);
           symbol_table.push_level();
     }
-#line 2682 "../../mli-root/src/database-parser.cc"
+#line 2810 "../../mli-root/src/database-parser.cc"
     break;
 
   case 34: // theory: "theory" statement_name "." $@4 include_theories theory_body "end" "theory" end_theory_name "."
-#line 907 "../../mli-root/src/database-parser.yy"
+#line 880 "../../mli-root/src/database-parser.yy"
                                           {
       if (yystack_[1].value.as < std::pair<std::string, bool> > ().second && yystack_[8].value.as < std::string > () != yystack_[1].value.as < std::pair<std::string, bool> > ().first) {
         database_parser::error(yystack_[1].location, "warning: Name mismatch, theory " + yystack_[8].value.as < std::string > ()
@@ -2691,35 +2819,35 @@ namespace mli {
 
       symbol_table.pop_level();
     }
-#line 2695 "../../mli-root/src/database-parser.cc"
+#line 2823 "../../mli-root/src/database-parser.cc"
     break;
 
   case 35: // end_theory_name: %empty
-#line 919 "../../mli-root/src/database-parser.yy"
+#line 892 "../../mli-root/src/database-parser.yy"
                        { yylhs.value.as < std::pair<std::string, bool> > () = std::make_pair(std::string{}, false); }
-#line 2701 "../../mli-root/src/database-parser.cc"
+#line 2829 "../../mli-root/src/database-parser.cc"
     break;
 
   case 36: // end_theory_name: statement_name
-#line 920 "../../mli-root/src/database-parser.yy"
+#line 893 "../../mli-root/src/database-parser.yy"
                        { yylhs.value.as < std::pair<std::string, bool> > () = std::make_pair(yystack_[0].value.as < std::string > (), true); }
-#line 2707 "../../mli-root/src/database-parser.cc"
+#line 2835 "../../mli-root/src/database-parser.cc"
     break;
 
   case 37: // include_theories: %empty
-#line 925 "../../mli-root/src/database-parser.yy"
+#line 898 "../../mli-root/src/database-parser.yy"
            {}
-#line 2713 "../../mli-root/src/database-parser.cc"
+#line 2841 "../../mli-root/src/database-parser.cc"
     break;
 
   case 38: // include_theories: include_theories include_theory
-#line 926 "../../mli-root/src/database-parser.yy"
+#line 899 "../../mli-root/src/database-parser.yy"
                                     {}
-#line 2719 "../../mli-root/src/database-parser.cc"
+#line 2847 "../../mli-root/src/database-parser.cc"
     break;
 
   case 39: // include_theory: "include" "theory" theory_name "."
-#line 930 "../../mli-root/src/database-parser.yy"
+#line 903 "../../mli-root/src/database-parser.yy"
                                          {
       std::optional<ref1<theory>> th = yypval.find(yystack_[1].value.as < std::string > ());
 
@@ -2728,343 +2856,337 @@ namespace mli {
 
       theory_->insert(*th);
     }
-#line 2732 "../../mli-root/src/database-parser.cc"
+#line 2860 "../../mli-root/src/database-parser.cc"
     break;
 
   case 40: // theory_name: "name"
-#line 942 "../../mli-root/src/database-parser.yy"
+#line 915 "../../mli-root/src/database-parser.yy"
                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2738 "../../mli-root/src/database-parser.cc"
+#line 2866 "../../mli-root/src/database-parser.cc"
     break;
 
   case 41: // theory_name: "label"
-#line 943 "../../mli-root/src/database-parser.yy"
+#line 916 "../../mli-root/src/database-parser.yy"
                 { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2744 "../../mli-root/src/database-parser.cc"
+#line 2872 "../../mli-root/src/database-parser.cc"
     break;
 
   case 42: // theory_body: theory_body_list
-#line 948 "../../mli-root/src/database-parser.yy"
+#line 921 "../../mli-root/src/database-parser.yy"
                      {}
-#line 2750 "../../mli-root/src/database-parser.cc"
+#line 2878 "../../mli-root/src/database-parser.cc"
     break;
 
   case 43: // theory_body: formal_system theory_body_list
-#line 949 "../../mli-root/src/database-parser.yy"
+#line 922 "../../mli-root/src/database-parser.yy"
                                    {}
-#line 2756 "../../mli-root/src/database-parser.cc"
+#line 2884 "../../mli-root/src/database-parser.cc"
     break;
 
   case 44: // $@5: %empty
-#line 955 "../../mli-root/src/database-parser.yy"
+#line 928 "../../mli-root/src/database-parser.yy"
     { symbol_table.push_level(); }
-#line 2762 "../../mli-root/src/database-parser.cc"
+#line 2890 "../../mli-root/src/database-parser.cc"
     break;
 
   case 45: // formal_system: "system" "name" "{" $@5 formal_system_body "}"
-#line 957 "../../mli-root/src/database-parser.yy"
+#line 930 "../../mli-root/src/database-parser.yy"
         { symbol_table.pop_level(); }
-#line 2768 "../../mli-root/src/database-parser.cc"
+#line 2896 "../../mli-root/src/database-parser.cc"
     break;
 
   case 46: // $@6: %empty
-#line 959 "../../mli-root/src/database-parser.yy"
+#line 932 "../../mli-root/src/database-parser.yy"
     { symbol_table.push_level(); }
-#line 2774 "../../mli-root/src/database-parser.cc"
+#line 2902 "../../mli-root/src/database-parser.cc"
     break;
 
   case 47: // formal_system: "formal system" "." $@6 formal_system_body "end" "formal system" "."
-#line 961 "../../mli-root/src/database-parser.yy"
+#line 934 "../../mli-root/src/database-parser.yy"
                               { symbol_table.pop_level(); }
-#line 2780 "../../mli-root/src/database-parser.cc"
+#line 2908 "../../mli-root/src/database-parser.cc"
     break;
 
   case 48: // formal_system_body: %empty
-#line 966 "../../mli-root/src/database-parser.yy"
+#line 939 "../../mli-root/src/database-parser.yy"
            {}
-#line 2786 "../../mli-root/src/database-parser.cc"
+#line 2914 "../../mli-root/src/database-parser.cc"
     break;
 
   case 49: // formal_system_body: formal_system_body formal_system_body_item
-#line 967 "../../mli-root/src/database-parser.yy"
+#line 940 "../../mli-root/src/database-parser.yy"
                                                {}
-#line 2792 "../../mli-root/src/database-parser.cc"
+#line 2920 "../../mli-root/src/database-parser.cc"
     break;
 
   case 50: // formal_system_body_item: identifier_declaration
-#line 972 "../../mli-root/src/database-parser.yy"
+#line 945 "../../mli-root/src/database-parser.yy"
                            {}
-#line 2798 "../../mli-root/src/database-parser.cc"
+#line 2926 "../../mli-root/src/database-parser.cc"
     break;
 
   case 51: // formal_system_body_item: postulate
-#line 973 "../../mli-root/src/database-parser.yy"
-                 { theory_->insert(ref4<statement>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 2804 "../../mli-root/src/database-parser.cc"
+#line 946 "../../mli-root/src/database-parser.yy"
+                 { theory_->insert(ref4<statement>(yystack_[0].value.as < val<supposition> > ())); }
+#line 2932 "../../mli-root/src/database-parser.cc"
     break;
 
   case 52: // formal_system_body_item: definition_labelstatement
-#line 974 "../../mli-root/src/database-parser.yy"
+#line 947 "../../mli-root/src/database-parser.yy"
                                  { theory_->insert(ref4<statement>(yystack_[0].value.as < val<definition> > ())); }
-#line 2810 "../../mli-root/src/database-parser.cc"
+#line 2938 "../../mli-root/src/database-parser.cc"
     break;
 
   case 53: // theory_body_list: %empty
-#line 979 "../../mli-root/src/database-parser.yy"
+#line 952 "../../mli-root/src/database-parser.yy"
            {}
-#line 2816 "../../mli-root/src/database-parser.cc"
+#line 2944 "../../mli-root/src/database-parser.cc"
     break;
 
   case 54: // theory_body_list: theory_body_list theory_body_item
-#line 980 "../../mli-root/src/database-parser.yy"
+#line 953 "../../mli-root/src/database-parser.yy"
                                       {}
-#line 2822 "../../mli-root/src/database-parser.cc"
+#line 2950 "../../mli-root/src/database-parser.cc"
     break;
 
   case 55: // theory_body_item: theorem
-#line 990 "../../mli-root/src/database-parser.yy"
-               { theory_->insert(ref4<statement>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 2828 "../../mli-root/src/database-parser.cc"
+#line 963 "../../mli-root/src/database-parser.yy"
+               { theory_->insert(ref4<statement>(yystack_[0].value.as < ref4<statement> > ())); }
+#line 2956 "../../mli-root/src/database-parser.cc"
     break;
 
   case 56: // theory_body_item: identifier_declaration
-#line 991 "../../mli-root/src/database-parser.yy"
+#line 964 "../../mli-root/src/database-parser.yy"
                            {}
-#line 2834 "../../mli-root/src/database-parser.cc"
+#line 2962 "../../mli-root/src/database-parser.cc"
     break;
 
   case 57: // theory_body_item: conjecture
-#line 992 "../../mli-root/src/database-parser.yy"
-                  { theory_->insert(ref4<statement>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 2840 "../../mli-root/src/database-parser.cc"
+#line 965 "../../mli-root/src/database-parser.yy"
+                  { theory_->insert(ref4<statement>(yystack_[0].value.as < val<supposition> > ())); }
+#line 2968 "../../mli-root/src/database-parser.cc"
     break;
 
   case 58: // theory_body_item: definition_labelstatement
-#line 994 "../../mli-root/src/database-parser.yy"
+#line 967 "../../mli-root/src/database-parser.yy"
                                  { theory_->insert(ref4<statement>(yystack_[0].value.as < val<definition> > ())); }
-#line 2846 "../../mli-root/src/database-parser.cc"
+#line 2974 "../../mli-root/src/database-parser.cc"
     break;
 
   case 59: // $@7: %empty
-#line 1000 "../../mli-root/src/database-parser.yy"
+#line 973 "../../mli-root/src/database-parser.yy"
         { symbol_table.push_level(); }
-#line 2852 "../../mli-root/src/database-parser.cc"
+#line 2980 "../../mli-root/src/database-parser.cc"
     break;
 
   case 60: // postulate: "postulate" statement_name "." $@7 statement "."
-#line 1001 "../../mli-root/src/database-parser.yy"
+#line 974 "../../mli-root/src/database-parser.yy"
                      {
       symbol_table.pop_level();
-      yylhs.value.as < ref6<unit> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), yystack_[1].value.as < ref6<unit> > (), true);
+      yylhs.value.as < val<supposition> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), yystack_[1].value.as < val<formula> > (), true);
     }
-#line 2861 "../../mli-root/src/database-parser.cc"
+#line 2989 "../../mli-root/src/database-parser.cc"
     break;
 
   case 61: // postulate: conjecture
-#line 1005 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2867 "../../mli-root/src/database-parser.cc"
+#line 978 "../../mli-root/src/database-parser.yy"
+    { yylhs.value.as < val<supposition> > () = yystack_[0].value.as < val<supposition> > (); }
+#line 2995 "../../mli-root/src/database-parser.cc"
     break;
 
   case 62: // $@8: %empty
-#line 1007 "../../mli-root/src/database-parser.yy"
+#line 980 "../../mli-root/src/database-parser.yy"
         { symbol_table.push_level(); }
-#line 2873 "../../mli-root/src/database-parser.cc"
+#line 3001 "../../mli-root/src/database-parser.cc"
     break;
 
   case 63: // postulate: "axiom" statement_name "." $@8 statement "."
-#line 1008 "../../mli-root/src/database-parser.yy"
+#line 981 "../../mli-root/src/database-parser.yy"
                      {
       symbol_table.pop_level();
 
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
+      val<formula> f(yystack_[1].value.as < val<formula> > ());
 
       if (!f->is_axiom())
         throw syntax_error(yystack_[1].location, "Axiom statement not an object formula.");
 
-      yylhs.value.as < ref6<unit> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), f);
+      yylhs.value.as < val<supposition> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), f);
     }
-#line 2888 "../../mli-root/src/database-parser.cc"
+#line 3016 "../../mli-root/src/database-parser.cc"
     break;
 
   case 64: // $@9: %empty
-#line 1019 "../../mli-root/src/database-parser.yy"
+#line 992 "../../mli-root/src/database-parser.yy"
         { symbol_table.push_level(); }
-#line 2894 "../../mli-root/src/database-parser.cc"
+#line 3022 "../../mli-root/src/database-parser.cc"
     break;
 
   case 65: // postulate: "rule" statement_name "." $@9 statement "."
-#line 1020 "../../mli-root/src/database-parser.yy"
+#line 993 "../../mli-root/src/database-parser.yy"
                      {
       symbol_table.pop_level();
 
-      val<formula> f(yystack_[1].value.as < ref6<unit> > ());
+      val<formula> f(yystack_[1].value.as < val<formula> > ());
 
       if (!f->is_rule())
         throw syntax_error(yystack_[1].location, "Rule statement not an inference.");
 
-      yylhs.value.as < ref6<unit> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), f);
+      yylhs.value.as < val<supposition> > () = val<supposition>(make, supposition::postulate_, yystack_[4].value.as < std::string > (), f);
     }
-#line 2909 "../../mli-root/src/database-parser.cc"
+#line 3037 "../../mli-root/src/database-parser.cc"
     break;
 
   case 66: // $@10: %empty
-#line 1035 "../../mli-root/src/database-parser.yy"
+#line 1008 "../../mli-root/src/database-parser.yy"
         { symbol_table.push_level(); }
-#line 2915 "../../mli-root/src/database-parser.cc"
+#line 3043 "../../mli-root/src/database-parser.cc"
     break;
 
   case 67: // conjecture: "conjecture" statement_name "." $@10 statement "."
-#line 1036 "../../mli-root/src/database-parser.yy"
+#line 1009 "../../mli-root/src/database-parser.yy"
                      {
       symbol_table.pop_level();
-      yylhs.value.as < ref6<unit> > () = val<supposition>(make, supposition::conjecture_, yystack_[4].value.as < std::string > (), yystack_[1].value.as < ref6<unit> > (), true);
+      yylhs.value.as < val<supposition> > () = val<supposition>(make, supposition::conjecture_, yystack_[4].value.as < std::string > (), yystack_[1].value.as < val<formula> > (), true);
     }
-#line 2924 "../../mli-root/src/database-parser.cc"
+#line 3052 "../../mli-root/src/database-parser.cc"
     break;
 
   case 68: // $@11: %empty
-#line 1044 "../../mli-root/src/database-parser.yy"
+#line 1017 "../../mli-root/src/database-parser.yy"
         { symbol_table.push_level(); }
-#line 2930 "../../mli-root/src/database-parser.cc"
+#line 3058 "../../mli-root/src/database-parser.cc"
     break;
 
   case 69: // definition_labelstatement: "definition" statement_name "." $@11 definition_statement "."
-#line 1045 "../../mli-root/src/database-parser.yy"
+#line 1018 "../../mli-root/src/database-parser.yy"
                                 {
       symbol_table.pop_level();
-      yylhs.value.as < val<definition> > () = val<definition>(make, yystack_[4].value.as < std::string > (), yystack_[1].value.as < ref6<unit> > ());
+      yylhs.value.as < val<definition> > () = val<definition>(make, yystack_[4].value.as < std::string > (), yystack_[1].value.as < val<formula> > ());
     }
-#line 2939 "../../mli-root/src/database-parser.cc"
+#line 3067 "../../mli-root/src/database-parser.cc"
     break;
 
   case 70: // statement_name: "name"
-#line 1053 "../../mli-root/src/database-parser.yy"
+#line 1026 "../../mli-root/src/database-parser.yy"
               { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2945 "../../mli-root/src/database-parser.cc"
+#line 3073 "../../mli-root/src/database-parser.cc"
     break;
 
   case 71: // statement_name: "label"
-#line 1054 "../../mli-root/src/database-parser.yy"
+#line 1027 "../../mli-root/src/database-parser.yy"
                { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 2951 "../../mli-root/src/database-parser.cc"
+#line 3079 "../../mli-root/src/database-parser.cc"
     break;
 
   case 72: // statement_name: "natural number value"
-#line 1055 "../../mli-root/src/database-parser.yy"
+#line 1028 "../../mli-root/src/database-parser.yy"
                               { yylhs.value.as < std::string > () = yystack_[0].value.as < std::pair<std::string, integer> > ().first; }
-#line 2957 "../../mli-root/src/database-parser.cc"
+#line 3085 "../../mli-root/src/database-parser.cc"
     break;
 
   case 73: // theorem: theorem_statement proof
-#line 1060 "../../mli-root/src/database-parser.yy"
+#line 1033 "../../mli-root/src/database-parser.yy"
                             {
-      yylhs.value.as < ref6<unit> > () = statement_stack_.back();
-      ref4<statement> t(yylhs.value.as < ref6<unit> > ()); // The theorem.
+      yylhs.value.as < ref4<statement> > () = statement_stack_.back();
+      ref4<statement> t(yylhs.value.as < ref4<statement> > ()); // The theorem.
       t->prove(proof_count);     // Attempt to prove the theorem.
       symbol_table.pop_level();
       statement_stack_.pop_back();
     }
-#line 2969 "../../mli-root/src/database-parser.cc"
+#line 3097 "../../mli-root/src/database-parser.cc"
     break;
 
   case 74: // theorem_statement: theorem_head statement
-#line 1071 "../../mli-root/src/database-parser.yy"
+#line 1044 "../../mli-root/src/database-parser.yy"
                                  {
       symbol_table_t::table& top = symbol_table.top();
-      val<theorem> tr(make,  yystack_[1].value.as < std::pair<theorem::type, std::string> > ().first, yystack_[1].value.as < std::pair<theorem::type, std::string> > ().second, yystack_[0].value.as < ref6<unit> > (), theory_, proof_depth);
+      val<theorem> tr(make,  yystack_[1].value.as < std::pair<theorem::type, std::string> > ().first, yystack_[1].value.as < std::pair<theorem::type, std::string> > ().second, yystack_[0].value.as < val<formula> > (), theory_, proof_depth);
       statement_stack_.back() = tr;
       theorem_theory_ = tr->get_theory();
     }
-#line 2980 "../../mli-root/src/database-parser.cc"
+#line 3108 "../../mli-root/src/database-parser.cc"
     break;
 
   case 75: // theorem_head: "theorem" statement_name "."
-#line 1081 "../../mli-root/src/database-parser.yy"
+#line 1054 "../../mli-root/src/database-parser.yy"
                                        {
       yylhs.value.as < std::pair<theorem::type, std::string> > ().second = yystack_[1].value.as < std::string > ();
       yylhs.value.as < std::pair<theorem::type, std::string> > ().first = yystack_[2].value.as < theorem::type > ();
       symbol_table.push_level();
       statement_stack_.push_back(ref4<statement>());
     }
-#line 2991 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 76: // proof: compound-proof
-#line 1091 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 2997 "../../mli-root/src/database-parser.cc"
+#line 3119 "../../mli-root/src/database-parser.cc"
     break;
 
   case 77: // $@12: %empty
-#line 1092 "../../mli-root/src/database-parser.yy"
-                {
+#line 1065 "../../mli-root/src/database-parser.yy"
+    {
       ++proof_depth;
       symbol_table.push_level();
       proofline_stack_.push_level();
     }
-#line 3007 "../../mli-root/src/database-parser.cc"
+#line 3129 "../../mli-root/src/database-parser.cc"
     break;
 
   case 78: // proof: $@12 proof_of_conclusion
-#line 1097 "../../mli-root/src/database-parser.yy"
+#line 1070 "../../mli-root/src/database-parser.yy"
                         {
       --proof_depth;
       symbol_table.pop_level();
       proofline_stack_.pop_level();
     }
-#line 3017 "../../mli-root/src/database-parser.cc"
+#line 3139 "../../mli-root/src/database-parser.cc"
     break;
 
   case 79: // compound-proof: proof_head proof_lines "∎"
-#line 1106 "../../mli-root/src/database-parser.yy"
+#line 1079 "../../mli-root/src/database-parser.yy"
                                {
       --proof_depth;
       symbol_table.pop_level();
       proofline_stack_.pop_level();
     }
-#line 3027 "../../mli-root/src/database-parser.cc"
+#line 3149 "../../mli-root/src/database-parser.cc"
     break;
 
   case 80: // compound-proof: "∎"
-#line 1111 "../../mli-root/src/database-parser.yy"
+#line 1084 "../../mli-root/src/database-parser.yy"
         {}
-#line 3033 "../../mli-root/src/database-parser.cc"
+#line 3155 "../../mli-root/src/database-parser.cc"
     break;
 
   case 81: // proof_head: "proof"
-#line 1116 "../../mli-root/src/database-parser.yy"
+#line 1089 "../../mli-root/src/database-parser.yy"
             {
       ++proof_depth;
       symbol_table.push_level();
       proofline_stack_.push_level();
     }
-#line 3043 "../../mli-root/src/database-parser.cc"
+#line 3165 "../../mli-root/src/database-parser.cc"
     break;
 
   case 82: // proof_lines: %empty
-#line 1125 "../../mli-root/src/database-parser.yy"
+#line 1098 "../../mli-root/src/database-parser.yy"
            {}
-#line 3049 "../../mli-root/src/database-parser.cc"
+#line 3171 "../../mli-root/src/database-parser.cc"
     break;
 
   case 83: // proof_lines: proof_lines proof_line
-#line 1126 "../../mli-root/src/database-parser.yy"
+#line 1099 "../../mli-root/src/database-parser.yy"
                            {}
-#line 3055 "../../mli-root/src/database-parser.cc"
+#line 3177 "../../mli-root/src/database-parser.cc"
     break;
 
   case 84: // statement_label: statement_name "."
-#line 1131 "../../mli-root/src/database-parser.yy"
+#line 1104 "../../mli-root/src/database-parser.yy"
                           {
       yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > ();
       symbol_table.push_level();
     }
-#line 3064 "../../mli-root/src/database-parser.cc"
+#line 3186 "../../mli-root/src/database-parser.cc"
     break;
 
   case 85: // proof_line: statement_label statement "by" find_statement "."
-#line 1139 "../../mli-root/src/database-parser.yy"
+#line 1112 "../../mli-root/src/database-parser.yy"
                                                                {
       // Handles explicit find_statement substitutions A[x⤇e].
       proofline_database_context = false;
@@ -3073,7 +3195,7 @@ namespace mli {
 
       bool concluding = false;
 
-      if (t.get_formula() == yystack_[3].value.as < ref6<unit> > () || head(t) == yystack_[3].value.as < ref6<unit> > ())
+      if (t.get_formula() == yystack_[3].value.as < val<formula> > () || head(t) == yystack_[3].value.as < val<formula> > ())
         concluding = true;
 
       if (!concluding && yystack_[4].value.as < std::string > () == "conclusion")
@@ -3084,7 +3206,7 @@ namespace mli {
 
       ref4<statement> proof_line =
         t.push_back(
-          yystack_[4].value.as < std::string > (), val<formula>(yystack_[3].value.as < ref6<unit> > ()), val<database>(yystack_[1].value.as < ref6<unit> > ()), concluding, proof_depth);
+          yystack_[4].value.as < std::string > (), val<formula>(yystack_[3].value.as < val<formula> > ()), val<database>(yystack_[1].value.as < ref5<level_database> > ()), concluding, proof_depth);
 
       symbol_table.pop_level();
 
@@ -3095,11 +3217,11 @@ namespace mli {
           throw syntax_error(yystack_[4].location, "Proof line name " + yystack_[4].value.as < std::string > ()  + " already given to a proof line.");
       }
     }
-#line 3099 "../../mli-root/src/database-parser.cc"
+#line 3221 "../../mli-root/src/database-parser.cc"
     break;
 
   case 86: // proof_line: subproof_statement compound-proof
-#line 1170 "../../mli-root/src/database-parser.yy"
+#line 1143 "../../mli-root/src/database-parser.yy"
                                          {
     ref4<statement> top = statement_stack_.back();
     symbol_table.pop_level();
@@ -3114,23 +3236,23 @@ namespace mli {
           throw syntax_error(yystack_[1].location, "Proof line name " + yystack_[1].value.as < std::string > ()  + " already given to a proof line.");
       }
     }
-#line 3118 "../../mli-root/src/database-parser.cc"
+#line 3240 "../../mli-root/src/database-parser.cc"
     break;
 
   case 87: // $@13: %empty
-#line 1185 "../../mli-root/src/database-parser.yy"
+#line 1158 "../../mli-root/src/database-parser.yy"
     {}
-#line 3124 "../../mli-root/src/database-parser.cc"
+#line 3246 "../../mli-root/src/database-parser.cc"
     break;
 
   case 88: // proof_line: $@13 identifier_declaration
-#line 1185 "../../mli-root/src/database-parser.yy"
+#line 1158 "../../mli-root/src/database-parser.yy"
                               {}
-#line 3130 "../../mli-root/src/database-parser.cc"
+#line 3252 "../../mli-root/src/database-parser.cc"
     break;
 
   case 89: // proof_line: definition_labelstatement
-#line 1189 "../../mli-root/src/database-parser.yy"
+#line 1162 "../../mli-root/src/database-parser.yy"
                                  {
       theorem& t = dyn_cast<theorem&>(statement_stack_.back());
       ref4<statement> proof_line = t.push_back(ref4<statement>(yystack_[0].value.as < val<definition> > ()));
@@ -3142,175 +3264,175 @@ namespace mli {
           throw syntax_error(yystack_[0].location, "Proof line name " + proof_line->name_  + " already given to a proof line.");
       }
     }
-#line 3146 "../../mli-root/src/database-parser.cc"
+#line 3268 "../../mli-root/src/database-parser.cc"
     break;
 
   case 90: // proof_line: proof_of_conclusion
-#line 1200 "../../mli-root/src/database-parser.yy"
+#line 1173 "../../mli-root/src/database-parser.yy"
                         {}
-#line 3152 "../../mli-root/src/database-parser.cc"
+#line 3274 "../../mli-root/src/database-parser.cc"
     break;
 
   case 91: // subproof_statement: statement_label statement
-#line 1205 "../../mli-root/src/database-parser.yy"
+#line 1178 "../../mli-root/src/database-parser.yy"
                                     {
       yylhs.value.as < std::string > () = yystack_[1].value.as < std::string > ();
       symbol_table_t::table& top = symbol_table.top();
-      val<theorem> tp(make, theorem::claim_, yystack_[1].value.as < std::string > (), yystack_[0].value.as < ref6<unit> > (), theory_, proof_depth);
+      val<theorem> tp(make, theorem::claim_, yystack_[1].value.as < std::string > (), yystack_[0].value.as < val<formula> > (), theory_, proof_depth);
       statement_stack_.push_back(tp);
     }
-#line 3163 "../../mli-root/src/database-parser.cc"
+#line 3285 "../../mli-root/src/database-parser.cc"
     break;
 
   case 92: // proof_of_conclusion: optional-result "by" find_statement "."
-#line 1215 "../../mli-root/src/database-parser.yy"
+#line 1188 "../../mli-root/src/database-parser.yy"
                                                   {
       proofline_database_context = false;
 
       theorem& t = dyn_cast<theorem&>(statement_stack_.back());
       ref4<statement> proof_line =
-        t.push_back(yystack_[3].value.as < std::string > (), t.get_formula(), val<database>(yystack_[1].value.as < ref6<unit> > ()), true, proof_depth);
+        t.push_back(yystack_[3].value.as < std::string > (), t.get_formula(), val<database>(yystack_[1].value.as < ref5<level_database> > ()), true, proof_depth);
     }
-#line 3175 "../../mli-root/src/database-parser.cc"
+#line 3297 "../../mli-root/src/database-parser.cc"
     break;
 
   case 93: // optional-result: %empty
-#line 1226 "../../mli-root/src/database-parser.yy"
+#line 1199 "../../mli-root/src/database-parser.yy"
                   { yylhs.value.as < std::string > () = "result"; }
-#line 3181 "../../mli-root/src/database-parser.cc"
+#line 3303 "../../mli-root/src/database-parser.cc"
     break;
 
   case 94: // optional-result: "result"
-#line 1227 "../../mli-root/src/database-parser.yy"
+#line 1200 "../../mli-root/src/database-parser.yy"
                   { yylhs.value.as < std::string > () = yystack_[0].value.as < std::string > (); }
-#line 3187 "../../mli-root/src/database-parser.cc"
+#line 3309 "../../mli-root/src/database-parser.cc"
     break;
 
   case 95: // find_statement: find_statement_list
-#line 1232 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = ref5<level_database>(make, val<database>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 3193 "../../mli-root/src/database-parser.cc"
+#line 1205 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < ref5<level_database> > () = ref5<level_database>(make, val<database>(yystack_[0].value.as < ref3<sublevel_database> > ())); }
+#line 3315 "../../mli-root/src/database-parser.cc"
     break;
 
   case 96: // find_statement: find_statement ":" find_statement_list
-#line 1233 "../../mli-root/src/database-parser.yy"
+#line 1206 "../../mli-root/src/database-parser.yy"
                                                  {
-      ref5<level_database>(yystack_[2].value.as < ref6<unit> > ())->push_back(val<database>(yystack_[0].value.as < ref6<unit> > ()));
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
+      ref5<level_database>(yystack_[2].value.as < ref5<level_database> > ())->push_back(val<database>(yystack_[0].value.as < ref3<sublevel_database> > ()));
+      yylhs.value.as < ref5<level_database> > () = yystack_[2].value.as < ref5<level_database> > ();
     }
-#line 3202 "../../mli-root/src/database-parser.cc"
+#line 3324 "../../mli-root/src/database-parser.cc"
     break;
 
   case 97: // find_statement_list: find_statement_sequence
-#line 1241 "../../mli-root/src/database-parser.yy"
+#line 1214 "../../mli-root/src/database-parser.yy"
                                {
-      yylhs.value.as < ref6<unit> > () = ref3<sublevel_database>(make, ref2<sequence_database>(yystack_[0].value.as < ref6<unit> > ()));
+      yylhs.value.as < ref3<sublevel_database> > () = ref3<sublevel_database>(make, ref2<sequence_database>(yystack_[0].value.as < ref2<sequence_database> > ()));
     }
-#line 3210 "../../mli-root/src/database-parser.cc"
+#line 3332 "../../mli-root/src/database-parser.cc"
     break;
 
   case 98: // find_statement_list: find_statement_list ";" find_statement_sequence
-#line 1244 "../../mli-root/src/database-parser.yy"
+#line 1217 "../../mli-root/src/database-parser.yy"
                                                           {
-      ref3<sublevel_database>(yystack_[2].value.as < ref6<unit> > ())->push_back(val<database>(yystack_[0].value.as < ref6<unit> > ()));
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
+      ref3<sublevel_database>(yystack_[2].value.as < ref3<sublevel_database> > ())->push_back(val<database>(yystack_[0].value.as < ref2<sequence_database> > ()));
+      yylhs.value.as < ref3<sublevel_database> > () = yystack_[2].value.as < ref3<sublevel_database> > ();
     }
-#line 3219 "../../mli-root/src/database-parser.cc"
+#line 3341 "../../mli-root/src/database-parser.cc"
     break;
 
   case 99: // find_statement_sequence: %empty
-#line 1252 "../../mli-root/src/database-parser.yy"
-                  { yylhs.value.as < ref6<unit> > () = ref2<sequence_database>(make); }
-#line 3225 "../../mli-root/src/database-parser.cc"
+#line 1225 "../../mli-root/src/database-parser.yy"
+                  { yylhs.value.as < ref2<sequence_database> > () = ref2<sequence_database>(make); }
+#line 3347 "../../mli-root/src/database-parser.cc"
     break;
 
   case 100: // find_statement_sequence: find_statement_item
-#line 1253 "../../mli-root/src/database-parser.yy"
+#line 1226 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 3232 "../../mli-root/src/database-parser.cc"
+      yylhs.value.as < ref2<sequence_database> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[0].value.as < ref4<statement> > ())); }
+#line 3354 "../../mli-root/src/database-parser.cc"
     break;
 
   case 101: // find_statement_sequence: find_statement_item "₍" find_definition_sequence "₎"
-#line 1255 "../../mli-root/src/database-parser.yy"
+#line 1228 "../../mli-root/src/database-parser.yy"
                                                                {
-      yylhs.value.as < ref6<unit> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[3].value.as < ref6<unit> > ()));
-      ref2<sequence_database>(yylhs.value.as < ref6<unit> > ())->insert(ref2<sequence_database>(yystack_[1].value.as < ref6<unit> > ()));
+      yylhs.value.as < ref2<sequence_database> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[3].value.as < ref4<statement> > ()));
+      ref2<sequence_database>(yylhs.value.as < ref2<sequence_database> > ())->insert(ref2<sequence_database>(yystack_[1].value.as < ref2<sequence_database> > ()));
     }
-#line 3241 "../../mli-root/src/database-parser.cc"
+#line 3363 "../../mli-root/src/database-parser.cc"
     break;
 
   case 102: // find_statement_sequence: find_statement_sequence "," find_statement_item
-#line 1259 "../../mli-root/src/database-parser.yy"
+#line 1232 "../../mli-root/src/database-parser.yy"
                                                           {
-      ref2<sequence_database>(yystack_[2].value.as < ref6<unit> > ())->insert(ref4<statement>(yystack_[0].value.as < ref6<unit> > ()));
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
+      ref2<sequence_database>(yystack_[2].value.as < ref2<sequence_database> > ())->insert(ref4<statement>(yystack_[0].value.as < ref4<statement> > ()));
+      yylhs.value.as < ref2<sequence_database> > () = yystack_[2].value.as < ref2<sequence_database> > ();
     }
-#line 3250 "../../mli-root/src/database-parser.cc"
+#line 3372 "../../mli-root/src/database-parser.cc"
     break;
 
   case 103: // find_statement_sequence: find_statement_sequence "," find_statement_item "₍" find_definition_sequence "₎"
-#line 1263 "../../mli-root/src/database-parser.yy"
+#line 1236 "../../mli-root/src/database-parser.yy"
                                                                                               {
-      yylhs.value.as < ref6<unit> > () = yystack_[5].value.as < ref6<unit> > ();
-      ref2<sequence_database>(yylhs.value.as < ref6<unit> > ())->insert(ref4<statement>(yystack_[3].value.as < ref6<unit> > ()));
-      ref2<sequence_database>(yylhs.value.as < ref6<unit> > ())->insert(ref2<sequence_database>(yystack_[1].value.as < ref6<unit> > ()));
+      yylhs.value.as < ref2<sequence_database> > () = yystack_[5].value.as < ref2<sequence_database> > ();
+      ref2<sequence_database>(yylhs.value.as < ref2<sequence_database> > ())->insert(ref4<statement>(yystack_[3].value.as < ref4<statement> > ()));
+      ref2<sequence_database>(yylhs.value.as < ref2<sequence_database> > ())->insert(ref2<sequence_database>(yystack_[1].value.as < ref2<sequence_database> > ()));
     }
-#line 3260 "../../mli-root/src/database-parser.cc"
+#line 3382 "../../mli-root/src/database-parser.cc"
     break;
 
   case 104: // find_definition_sequence: find_statement_item
-#line 1272 "../../mli-root/src/database-parser.yy"
+#line 1245 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 3267 "../../mli-root/src/database-parser.cc"
+      yylhs.value.as < ref2<sequence_database> > () = ref2<sequence_database>(make, ref4<statement>(yystack_[0].value.as < ref4<statement> > ())); }
+#line 3389 "../../mli-root/src/database-parser.cc"
     break;
 
   case 105: // find_definition_sequence: find_definition_sequence "," find_statement_item
-#line 1274 "../../mli-root/src/database-parser.yy"
+#line 1247 "../../mli-root/src/database-parser.yy"
                                                            {
-      ref2<sequence_database>(yystack_[2].value.as < ref6<unit> > ())->insert(ref4<statement>(yystack_[0].value.as < ref6<unit> > ()));
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
+      ref2<sequence_database>(yystack_[2].value.as < ref2<sequence_database> > ())->insert(ref4<statement>(yystack_[0].value.as < ref4<statement> > ()));
+      yylhs.value.as < ref2<sequence_database> > () = yystack_[2].value.as < ref2<sequence_database> > ();
     }
-#line 3276 "../../mli-root/src/database-parser.cc"
+#line 3398 "../../mli-root/src/database-parser.cc"
     break;
 
   case 106: // find_statement_item: find_statement_name
-#line 1282 "../../mli-root/src/database-parser.yy"
+#line 1255 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > ();
+      yylhs.value.as < ref4<statement> > () = yystack_[0].value.as < ref4<statement> > ();
     }
-#line 3284 "../../mli-root/src/database-parser.cc"
+#line 3406 "../../mli-root/src/database-parser.cc"
     break;
 
   case 107: // find_statement_item: "premise"
-#line 1285 "../../mli-root/src/database-parser.yy"
+#line 1258 "../../mli-root/src/database-parser.yy"
               {
-      yylhs.value.as < ref6<unit> > () = val<premise>(make, statement_stack_.back());
+      yylhs.value.as < ref4<statement> > () = val<premise>(make, statement_stack_.back());
     }
-#line 3292 "../../mli-root/src/database-parser.cc"
+#line 3414 "../../mli-root/src/database-parser.cc"
     break;
 
   case 108: // find_statement_item: "premise" statement_name
-#line 1288 "../../mli-root/src/database-parser.yy"
+#line 1261 "../../mli-root/src/database-parser.yy"
                                 {
       auto i = statement_stack_.rbegin();
 
       // Search stack from top for statement name:
       for (; i != statement_stack_.rend(); ++i)
         if ((*i)->name() == yystack_[0].value.as < std::string > ()) {
-          yylhs.value.as < ref6<unit> > () = val<premise>(make, *i);
+          yylhs.value.as < ref4<statement> > () = val<premise>(make, *i);
           break;
         }
 
       if (i == statement_stack_.rend())
         throw syntax_error(yystack_[0].location, "Proof line premise " + yystack_[0].value.as < std::string > ()  + " not found.");
     }
-#line 3310 "../../mli-root/src/database-parser.cc"
+#line 3432 "../../mli-root/src/database-parser.cc"
     break;
 
   case 109: // find_statement_item: "premise" statement_name "subscript natural number value"
-#line 1301 "../../mli-root/src/database-parser.yy"
+#line 1274 "../../mli-root/src/database-parser.yy"
                                                                   {
       auto i = statement_stack_.rbegin();
 
@@ -3318,39 +3440,39 @@ namespace mli {
       for (; i != statement_stack_.rend(); ++i)
         if ((*i)->name() == yystack_[1].value.as < std::string > ()) {
           size_type k = (size_type)yystack_[0].value.as < integer > ();
-          yylhs.value.as < ref6<unit> > () = val<premise>(make, *i, k);
+          yylhs.value.as < ref4<statement> > () = val<premise>(make, *i, k);
           break;
         }
 
       if (i == statement_stack_.rend())
         throw syntax_error(yystack_[1].location, "Proof line premise " + yystack_[1].value.as < std::string > ()  + " not found.");
     }
-#line 3329 "../../mli-root/src/database-parser.cc"
+#line 3451 "../../mli-root/src/database-parser.cc"
     break;
 
   case 110: // find_statement_item: "premise" "⊢"
-#line 1315 "../../mli-root/src/database-parser.yy"
+#line 1288 "../../mli-root/src/database-parser.yy"
                   {
       // As the implicit premise is automatically resolved in inference::unify, any
       // formula that does not produce illegal alternatives will suffice:
-      yylhs.value.as < ref6<unit> > () = val<premise>(make);
+      yylhs.value.as < ref4<statement> > () = val<premise>(make);
     }
-#line 3339 "../../mli-root/src/database-parser.cc"
+#line 3461 "../../mli-root/src/database-parser.cc"
     break;
 
   case 111: // find_statement_item: "premise" "⊢" "subscript natural number value"
-#line 1320 "../../mli-root/src/database-parser.yy"
+#line 1293 "../../mli-root/src/database-parser.yy"
                                                     {
       // As the implicit premise is automatically resolved in inference::unify, any
       // formula that does not produce illegal alternatives will suffice:
       size_type k = (size_type)yystack_[0].value.as < integer > ();
-      yylhs.value.as < ref6<unit> > () = val<premise>(make, k);
+      yylhs.value.as < ref4<statement> > () = val<premise>(make, k);
     }
-#line 3350 "../../mli-root/src/database-parser.cc"
+#line 3472 "../../mli-root/src/database-parser.cc"
     break;
 
   case 112: // find_statement_name: statement_name
-#line 1330 "../../mli-root/src/database-parser.yy"
+#line 1303 "../../mli-root/src/database-parser.yy"
                       {
       // Accept also non-proved statements (as actual proving will come later):
       std::optional<ref4<statement>> st;
@@ -3363,14 +3485,14 @@ namespace mli {
         throw syntax_error(yystack_[0].location,
           "statement name " + yystack_[0].value.as < std::string > () + " not found earlier in proof, in premises or theory.");
 
-      yylhs.value.as < ref6<unit> > () = *st;
+      yylhs.value.as < ref4<statement> > () = *st;
     }
-#line 3369 "../../mli-root/src/database-parser.cc"
+#line 3491 "../../mli-root/src/database-parser.cc"
     break;
 
   case 113: // @14: %empty
-#line 1344 "../../mli-root/src/database-parser.yy"
-                                  {
+#line 1317 "../../mli-root/src/database-parser.yy"
+                                       {
       // Accept also non-proved statements (as actual proving will come later):
       std::optional<ref4<statement>> st;
       st = proofline_stack_.find(yystack_[0].value.as < std::string > ());
@@ -3381,7 +3503,7 @@ namespace mli {
         throw syntax_error(yystack_[0].location,
           "statement name " + yystack_[0].value.as < std::string > () + " not found earlier in proof, in premises or theory.");
 
-      yylhs.value.as < ref6<unit> > () = *st;
+      yylhs.value.as < ref4<statement> > () = *st;
       // Find the variables of *st and record them for use in the substitution domain checks:
       ref4<statement> pr = *st;
       statement_variables_.clear();
@@ -3392,17 +3514,17 @@ namespace mli {
       for (auto& i: statement_variables_)
         symbol_table.insert(i->name, {to_token(i->type_), i});
     }
-#line 3396 "../../mli-root/src/database-parser.cc"
+#line 3518 "../../mli-root/src/database-parser.cc"
     break;
 
   case 114: // find_statement_name: statement_name @14 metaformula_substitution_sequence
-#line 1367 "../../mli-root/src/database-parser.yy"
+#line 1340 "../../mli-root/src/database-parser.yy"
                                          {
       // The try-catch checks whether the statement-substitution is legal:
-      ref4<statement> p(yystack_[1].value.as < ref6<unit> > ());
-      val<substitution> s(yystack_[0].value.as < ref6<unit> > ());
+      ref4<statement> p(yystack_[1].value.as < ref4<statement> > ());
+      val<substitution> s(yystack_[0].value.as < val<substitution> > ());
       try {
-        yylhs.value.as < ref6<unit> > () = val<statement_substitution>(make, p, s);
+        yylhs.value.as < ref4<statement> > () = val<statement_substitution>(make, p, s);
       } catch (illegal_substitution&) {
         database_parser::error(yystack_[0].location, "Proposition substitute error.");
         p->write(std::cerr,
@@ -3412,20 +3534,20 @@ namespace mli {
       }
       symbol_table.pop_level();
     }
-#line 3416 "../../mli-root/src/database-parser.cc"
+#line 3538 "../../mli-root/src/database-parser.cc"
     break;
 
   case 115: // statement: metaformula
-#line 1386 "../../mli-root/src/database-parser.yy"
-                   { yylhs.value.as < ref6<unit> > () = dyn_cast<formula&>(yystack_[0].value.as < ref6<unit> > ()).set_bind(); }
-#line 3422 "../../mli-root/src/database-parser.cc"
+#line 1359 "../../mli-root/src/database-parser.yy"
+                   { yylhs.value.as < val<formula> > () = dyn_cast<formula&>(yystack_[0].value.as < val<formula> > ()).set_bind(); }
+#line 3544 "../../mli-root/src/database-parser.cc"
     break;
 
   case 116: // statement: identifier_declaration metaformula
-#line 1387 "../../mli-root/src/database-parser.yy"
+#line 1360 "../../mli-root/src/database-parser.yy"
                                           {
-      val<formula> f(yystack_[0].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = f->set_bind();
+      val<formula> f(yystack_[0].value.as < val<formula> > ());
+      yylhs.value.as < val<formula> > () = f->set_bind();
 
       if (unused_variable != false) {
         std::set<val<variable>> vs;
@@ -3463,85 +3585,85 @@ namespace mli {
         }
       }
     }
-#line 3467 "../../mli-root/src/database-parser.cc"
+#line 3589 "../../mli-root/src/database-parser.cc"
     break;
 
   case 117: // definition_statement: definition
-#line 1431 "../../mli-root/src/database-parser.yy"
-                  { yylhs.value.as < ref6<unit> > () = dyn_cast<formula&>(yystack_[0].value.as < ref6<unit> > ()).set_bind(); }
-#line 3473 "../../mli-root/src/database-parser.cc"
+#line 1404 "../../mli-root/src/database-parser.yy"
+                  { yylhs.value.as < val<formula> > () = dyn_cast<formula&>(yystack_[0].value.as < val<abbreviation> > ()).set_bind(); }
+#line 3595 "../../mli-root/src/database-parser.cc"
     break;
 
   case 118: // definition_statement: identifier_declaration definition
-#line 1432 "../../mli-root/src/database-parser.yy"
+#line 1405 "../../mli-root/src/database-parser.yy"
                                          {
-      yylhs.value.as < ref6<unit> > () = dyn_cast<formula&>(yystack_[0].value.as < ref6<unit> > ()).set_bind();
+      yylhs.value.as < val<formula> > () = dyn_cast<formula&>(yystack_[0].value.as < val<abbreviation> > ()).set_bind();
     }
-#line 3481 "../../mli-root/src/database-parser.cc"
+#line 3603 "../../mli-root/src/database-parser.cc"
     break;
 
   case 119: // identifier_declaration: declarator_list "."
-#line 1439 "../../mli-root/src/database-parser.yy"
+#line 1412 "../../mli-root/src/database-parser.yy"
                         {}
-#line 3487 "../../mli-root/src/database-parser.cc"
+#line 3609 "../../mli-root/src/database-parser.cc"
     break;
 
   case 120: // declarator_list: declarator_identifier_list
-#line 1444 "../../mli-root/src/database-parser.yy"
+#line 1417 "../../mli-root/src/database-parser.yy"
                                {}
-#line 3493 "../../mli-root/src/database-parser.cc"
+#line 3615 "../../mli-root/src/database-parser.cc"
     break;
 
   case 121: // declarator_list: declarator_list declarator_identifier_list
-#line 1445 "../../mli-root/src/database-parser.yy"
+#line 1418 "../../mli-root/src/database-parser.yy"
                                                {}
-#line 3499 "../../mli-root/src/database-parser.cc"
+#line 3621 "../../mli-root/src/database-parser.cc"
     break;
 
   case 122: // declarator_identifier_list: "identifier constant" identifier_constant_list
-#line 1450 "../../mli-root/src/database-parser.yy"
+#line 1423 "../../mli-root/src/database-parser.yy"
                                                      {}
-#line 3505 "../../mli-root/src/database-parser.cc"
+#line 3627 "../../mli-root/src/database-parser.cc"
     break;
 
   case 123: // declarator_identifier_list: "identifier variable" identifier_variable_list
-#line 1451 "../../mli-root/src/database-parser.yy"
+#line 1424 "../../mli-root/src/database-parser.yy"
                                                      {}
-#line 3511 "../../mli-root/src/database-parser.cc"
+#line 3633 "../../mli-root/src/database-parser.cc"
     break;
 
   case 124: // declarator_identifier_list: "identifier function" identifier_function_list
-#line 1452 "../../mli-root/src/database-parser.yy"
+#line 1425 "../../mli-root/src/database-parser.yy"
                                                      {}
-#line 3517 "../../mli-root/src/database-parser.cc"
+#line 3639 "../../mli-root/src/database-parser.cc"
     break;
 
   case 125: // identifier_function_list: identifier_function_name
-#line 1457 "../../mli-root/src/database-parser.yy"
+#line 1430 "../../mli-root/src/database-parser.yy"
                              {}
-#line 3523 "../../mli-root/src/database-parser.cc"
+#line 3645 "../../mli-root/src/database-parser.cc"
     break;
 
   case 126: // identifier_function_list: identifier_function_list "," identifier_function_name
-#line 1458 "../../mli-root/src/database-parser.yy"
+#line 1431 "../../mli-root/src/database-parser.yy"
                                                           {}
-#line 3529 "../../mli-root/src/database-parser.cc"
+#line 3651 "../../mli-root/src/database-parser.cc"
     break;
 
   case 127: // $@15: %empty
-#line 1469 "../../mli-root/src/database-parser.yy"
+#line 1442 "../../mli-root/src/database-parser.yy"
               { current_declared_token = declared_token; }
-#line 3535 "../../mli-root/src/database-parser.cc"
+#line 3657 "../../mli-root/src/database-parser.cc"
     break;
 
   case 128: // $@16: %empty
-#line 1470 "../../mli-root/src/database-parser.yy"
+#line 1443 "../../mli-root/src/database-parser.yy"
         { bound_variable_type = database_parser::token::function_map_variable; }
-#line 3541 "../../mli-root/src/database-parser.cc"
+#line 3663 "../../mli-root/src/database-parser.cc"
     break;
 
   case 129: // identifier_function_name: "name" $@15 ":" $@16 "function map variable" "↦" object_formula
-#line 1471 "../../mli-root/src/database-parser.yy"
+#line 1444 "../../mli-root/src/database-parser.yy"
                                                    {
       // Check if name already has top level definition:
       std::optional<symbol_table_value> x0 = symbol_table.find_top(yystack_[6].value.as < std::string > ());
@@ -3551,25 +3673,25 @@ namespace mli {
       }
 
       symbol_table.insert(yystack_[6].value.as < std::string > (), {current_declared_token,
-        val<function_map>(make, yystack_[2].value.as < val<variable> > (), yystack_[0].value.as < ref6<unit> > ())});
+        val<function_map>(make, yystack_[2].value.as < val<variable> > (), yystack_[0].value.as < val<formula> > ())});
     }
-#line 3557 "../../mli-root/src/database-parser.cc"
+#line 3679 "../../mli-root/src/database-parser.cc"
     break;
 
   case 130: // identifier_constant_list: identifier_constant_name
-#line 1504 "../../mli-root/src/database-parser.yy"
+#line 1477 "../../mli-root/src/database-parser.yy"
                              {}
-#line 3563 "../../mli-root/src/database-parser.cc"
+#line 3685 "../../mli-root/src/database-parser.cc"
     break;
 
   case 131: // identifier_constant_list: identifier_constant_list "," identifier_constant_name
-#line 1505 "../../mli-root/src/database-parser.yy"
+#line 1478 "../../mli-root/src/database-parser.yy"
                                                           {}
-#line 3569 "../../mli-root/src/database-parser.cc"
+#line 3691 "../../mli-root/src/database-parser.cc"
     break;
 
   case 132: // identifier_constant_name: "name"
-#line 1510 "../../mli-root/src/database-parser.yy"
+#line 1483 "../../mli-root/src/database-parser.yy"
               {
       // Check if name already has top level definition:
       std::optional<symbol_table_value> x0 = symbol_table.find_top(yystack_[0].value.as < std::string > ());
@@ -3581,23 +3703,23 @@ namespace mli {
       symbol_table.insert(yystack_[0].value.as < std::string > (), {declared_token,
         val<constant>(make, yystack_[0].value.as < std::string > (), constant::type(declared_type))});
     }
-#line 3585 "../../mli-root/src/database-parser.cc"
+#line 3707 "../../mli-root/src/database-parser.cc"
     break;
 
   case 133: // identifier_variable_list: identifier_variable_name
-#line 1525 "../../mli-root/src/database-parser.yy"
+#line 1498 "../../mli-root/src/database-parser.yy"
                              {}
-#line 3591 "../../mli-root/src/database-parser.cc"
+#line 3713 "../../mli-root/src/database-parser.cc"
     break;
 
   case 134: // identifier_variable_list: identifier_variable_list "," identifier_variable_name
-#line 1526 "../../mli-root/src/database-parser.yy"
+#line 1499 "../../mli-root/src/database-parser.yy"
                                                           {}
-#line 3597 "../../mli-root/src/database-parser.cc"
+#line 3719 "../../mli-root/src/database-parser.cc"
     break;
 
   case 135: // identifier_variable_name: "name"
-#line 1531 "../../mli-root/src/database-parser.yy"
+#line 1504 "../../mli-root/src/database-parser.yy"
               {
       // Check if name already has top level definition:
       std::optional<symbol_table_value> x0 = symbol_table.find_top(yystack_[0].value.as < std::string > ());
@@ -3609,11 +3731,11 @@ namespace mli {
       symbol_table.insert(yystack_[0].value.as < std::string > (), {declared_token,
        val<variable>(make, yystack_[0].value.as < std::string > (), variable::ordinary_, variable::type(declared_type), -1)});
     }
-#line 3613 "../../mli-root/src/database-parser.cc"
+#line 3735 "../../mli-root/src/database-parser.cc"
     break;
 
   case 136: // identifier_variable_name: "°" "name"
-#line 1542 "../../mli-root/src/database-parser.yy"
+#line 1515 "../../mli-root/src/database-parser.yy"
                   {
       // Check if name already has top level definition:
       std::optional<symbol_table_value> x0 = symbol_table.find_top(yystack_[0].value.as < std::string > ());
@@ -3625,11 +3747,11 @@ namespace mli {
       symbol_table.insert(yystack_[0].value.as < std::string > (), {declared_token,
         val<variable>(make, yystack_[0].value.as < std::string > (), variable::limited_, variable::type(declared_type), -1)});
     }
-#line 3629 "../../mli-root/src/database-parser.cc"
+#line 3751 "../../mli-root/src/database-parser.cc"
     break;
 
   case 137: // identifier_variable_name: "•" "name"
-#line 1553 "../../mli-root/src/database-parser.yy"
+#line 1526 "../../mli-root/src/database-parser.yy"
                   {
       // Check if name already has top level definition:
       std::optional<symbol_table_value> x0 = symbol_table.find_top(yystack_[0].value.as < std::string > ());
@@ -3641,132 +3763,133 @@ namespace mli {
       symbol_table.insert(yystack_[0].value.as < std::string > (), {declared_token,
         val<variable>(make, yystack_[0].value.as < std::string > (), variable::term_, variable::type(declared_type), -1)});
     }
-#line 3645 "../../mli-root/src/database-parser.cc"
+#line 3767 "../../mli-root/src/database-parser.cc"
     break;
 
   case 138: // definition: metaformula_definition
-#line 1568 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3651 "../../mli-root/src/database-parser.cc"
+#line 1541 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<abbreviation> > () = yystack_[0].value.as < val<abbreviation> > (); }
+#line 3773 "../../mli-root/src/database-parser.cc"
     break;
 
   case 139: // definition: object_formula_definition
-#line 1569 "../../mli-root/src/database-parser.yy"
-                                 { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3657 "../../mli-root/src/database-parser.cc"
+#line 1542 "../../mli-root/src/database-parser.yy"
+                                 { yylhs.value.as < val<abbreviation> > () = yystack_[0].value.as < val<abbreviation> > (); }
+#line 3779 "../../mli-root/src/database-parser.cc"
     break;
 
   case 140: // definition: term_definition
-#line 1570 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3663 "../../mli-root/src/database-parser.cc"
+#line 1543 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<abbreviation> > () = yystack_[0].value.as < val<abbreviation> > (); }
+#line 3785 "../../mli-root/src/database-parser.cc"
     break;
 
   case 141: // metaformula_definition: pure_metaformula "≔" pure_metaformula
-#line 1575 "../../mli-root/src/database-parser.yy"
+#line 1548 "../../mli-root/src/database-parser.yy"
                                                 {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(),
         formula::logic, formula_definition_oprec);
     }
-#line 3672 "../../mli-root/src/database-parser.cc"
+#line 3794 "../../mli-root/src/database-parser.cc"
     break;
 
   case 142: // metaformula_definition: pure_metaformula "≕" pure_metaformula
-#line 1579 "../../mli-root/src/database-parser.yy"
+#line 1552 "../../mli-root/src/database-parser.yy"
                                                 {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(),
        formula::logic, formula_definition_oprec);
   }
-#line 3681 "../../mli-root/src/database-parser.cc"
+#line 3803 "../../mli-root/src/database-parser.cc"
     break;
 
   case 143: // object_formula_definition: object_formula "≔" object_formula
-#line 1592 "../../mli-root/src/database-parser.yy"
+#line 1565 "../../mli-root/src/database-parser.yy"
                                             {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(),
         formula::logic, formula_definition_oprec);
     }
-#line 3690 "../../mli-root/src/database-parser.cc"
+#line 3812 "../../mli-root/src/database-parser.cc"
     break;
 
   case 144: // object_formula_definition: object_formula "≕" object_formula
-#line 1596 "../../mli-root/src/database-parser.yy"
+#line 1569 "../../mli-root/src/database-parser.yy"
                                             {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(),
         formula::logic, formula_definition_oprec);
   }
-#line 3699 "../../mli-root/src/database-parser.cc"
+#line 3821 "../../mli-root/src/database-parser.cc"
     break;
 
   case 145: // term_definition: term "≔" term
-#line 1609 "../../mli-root/src/database-parser.yy"
+#line 1582 "../../mli-root/src/database-parser.yy"
                         {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(),
         formula::object, term_definition_oprec);
     }
-#line 3708 "../../mli-root/src/database-parser.cc"
+#line 3830 "../../mli-root/src/database-parser.cc"
     break;
 
   case 146: // term_definition: term "≕" term
-#line 1619 "../../mli-root/src/database-parser.yy"
+#line 1592 "../../mli-root/src/database-parser.yy"
                         {
-      yylhs.value.as < ref6<unit> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(),
+      yylhs.value.as < val<abbreviation> > () = val<abbreviation>(make, val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(),
         formula::object, term_definition_oprec);
   }
-#line 3717 "../../mli-root/src/database-parser.cc"
+#line 3839 "../../mli-root/src/database-parser.cc"
     break;
 
   case 147: // metaformula: pure_metaformula
-#line 1627 "../../mli-root/src/database-parser.yy"
-                        { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3723 "../../mli-root/src/database-parser.cc"
+#line 1600 "../../mli-root/src/database-parser.yy"
+                        { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 3845 "../../mli-root/src/database-parser.cc"
     break;
 
   case 148: // metaformula: object_formula
-#line 1628 "../../mli-root/src/database-parser.yy"
-                      { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3729 "../../mli-root/src/database-parser.cc"
+#line 1601 "../../mli-root/src/database-parser.yy"
+                      { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 3851 "../../mli-root/src/database-parser.cc"
     break;
 
   case 149: // pure_metaformula: atomic_metaformula
-#line 1633 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3735 "../../mli-root/src/database-parser.cc"
+#line 1606 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 3857 "../../mli-root/src/database-parser.cc"
     break;
 
   case 150: // pure_metaformula: special_metaformula
-#line 1634 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3741 "../../mli-root/src/database-parser.cc"
+#line 1607 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 3863 "../../mli-root/src/database-parser.cc"
     break;
 
   case 151: // pure_metaformula: "~" metaformula
-#line 1635 "../../mli-root/src/database-parser.yy"
+#line 1608 "../../mli-root/src/database-parser.yy"
                        {
-      yylhs.value.as < ref6<unit> > () = val<metanot>(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      yylhs.value.as < val<formula> > () = val<metanot>(make, val<formula>(yystack_[0].value.as < val<formula> > ()));
     }
-#line 3749 "../../mli-root/src/database-parser.cc"
+#line 3871 "../../mli-root/src/database-parser.cc"
     break;
 
   case 152: // pure_metaformula: metaformula ";" metaformula
-#line 1638 "../../mli-root/src/database-parser.yy"
+#line 1611 "../../mli-root/src/database-parser.yy"
                                       {
-      yylhs.value.as < ref6<unit> > () = concatenate(val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      yylhs.value.as < val<formula> > () = concatenate(val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()));
     }
-#line 3757 "../../mli-root/src/database-parser.cc"
+#line 3879 "../../mli-root/src/database-parser.cc"
     break;
 
   case 153: // pure_metaformula: metaformula "," metaformula
-#line 1641 "../../mli-root/src/database-parser.yy"
+#line 1614 "../../mli-root/src/database-parser.yy"
                                       {
-      yylhs.value.as < ref6<unit> > () = concatenate(val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      yylhs.value.as < val<formula> > () = concatenate(val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()));
     }
-#line 3765 "../../mli-root/src/database-parser.cc"
+#line 3887 "../../mli-root/src/database-parser.cc"
     break;
 
   case 154: // pure_metaformula: metaformula "⊩" optional_superscript_natural_number_value optional_varied_variable_matrix optional_varied_in_reduction_variable_sequence metaformula
-#line 1646 "../../mli-root/src/database-parser.yy"
+#line 1619 "../../mli-root/src/database-parser.yy"
                      {
+
       size_type k = (size_type)yystack_[3].value.as < integer > ();
 
       if (k < 1)
@@ -3774,16 +3897,10 @@ namespace mli {
       else
         k += 2;
 
-      val<inference> i(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[5].value.as < ref6<unit> > ()), metalevel_t(k));
+      val<inference> i(make, val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(yystack_[5].value.as < val<formula> > ()), metalevel_t(k));
 
-      inference* mp = dyn_cast<inference*>(yystack_[2].value.as < ref6<unit> > ());
-      if (mp != nullptr)
-        i->varied_ = mp->varied_;
-
-      inference* mrp = dyn_cast<inference*>(yystack_[1].value.as < ref6<unit> > ());
-      if (mrp != nullptr)
-        i->varied_in_reduction_ = mrp->varied_in_reduction_;
-
+      i->varied_ = yystack_[2].value.as < varied_type > ();
+      i->varied_in_reduction_ = yystack_[1].value.as < varied_sequence_type > ();
 
       // Check that varied and invariable indices given do not exceed
       // exceed the conclusion (head) and premise (body) sizes:
@@ -3818,29 +3935,24 @@ namespace mli {
             + " must be less than the number of premises " + std::to_string(n_body) + ".");
       }
 
-      yylhs.value.as < ref6<unit> > () = i;
+      yylhs.value.as < val<formula> > () = i;
     }
-#line 3824 "../../mli-root/src/database-parser.cc"
+#line 3941 "../../mli-root/src/database-parser.cc"
     break;
 
   case 155: // pure_metaformula: metaformula "⊢" optional_superscript_natural_number_value optional_varied_variable_matrix optional_varied_in_reduction_variable_sequence metaformula
-#line 1714 "../../mli-root/src/database-parser.yy"
+#line 1682 "../../mli-root/src/database-parser.yy"
                      {
+
       size_type k = (size_type)yystack_[3].value.as < integer > ();
 
       if (k < 1)
         k = 1;
 
-      val<inference> i(make, val<formula>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[5].value.as < ref6<unit> > ()), metalevel_t(k));
+      val<inference> i(make, val<formula>(yystack_[0].value.as < val<formula> > ()), val<formula>(yystack_[5].value.as < val<formula> > ()), metalevel_t(k));
 
-      inference* mp = dyn_cast<inference*>(yystack_[2].value.as < ref6<unit> > ());
-      if (mp != nullptr)
-        i->varied_ = mp->varied_;
-
-      inference* mrp = dyn_cast<inference*>(yystack_[1].value.as < ref6<unit> > ());
-      if (mrp != nullptr)
-        i->varied_in_reduction_ = mrp->varied_in_reduction_;
-
+      i->varied_ = yystack_[2].value.as < varied_type > ();
+      i->varied_in_reduction_ = yystack_[1].value.as < varied_sequence_type > ();
 
       // Check that varied and invariable indices given do not exceed
       // exceed the conclusion (head) and premise (body) sizes:
@@ -3875,1502 +3987,1419 @@ namespace mli {
             + " must be less than the number of premises " + std::to_string(n_body) + ".");
       }
 
-      yylhs.value.as < ref6<unit> > () = i;
-    }
-#line 3881 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 156: // pure_metaformula: "⊢" metaformula
-#line 1773 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = val<inference>(make, val<formula>(yystack_[0].value.as < ref6<unit> > ())); }
-#line 3887 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 157: // pure_metaformula: "(" pure_metaformula ")"
-#line 1775 "../../mli-root/src/database-parser.yy"
-                                { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 3893 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 158: // pure_metaformula: simple_metaformula metaformula_substitution_sequence
-#line 1776 "../../mli-root/src/database-parser.yy"
-                                                               {
-      yylhs.value.as < ref6<unit> > () = val<substitution_formula>(make, val<substitution>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[1].value.as < ref6<unit> > ())); }
-#line 3900 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 159: // optional_varied_variable_matrix: %empty
-#line 1782 "../../mli-root/src/database-parser.yy"
-           {}
-#line 3906 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 160: // optional_varied_variable_matrix: "⁽" varied_variable_conclusions "⁾"
-#line 1783 "../../mli-root/src/database-parser.yy"
-                                            { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 3912 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 161: // optional_varied_variable_matrix: "⁽" varied_variable_premises "⁾"
-#line 1784 "../../mli-root/src/database-parser.yy"
-                                            { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 3918 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 162: // optional_varied_variable_matrix: "⁽" varied_variable_set "⁾"
-#line 1785 "../../mli-root/src/database-parser.yy"
-                                            { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 3924 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 163: // varied_variable_conclusions: varied_variable_conclusion
-#line 1789 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3930 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 164: // varied_variable_conclusions: varied_variable_conclusions ";" varied_variable_conclusion
-#line 1790 "../../mli-root/src/database-parser.yy"
-                                                                      {
-      inference& xs = dyn_cast<inference&>(yystack_[2].value.as < ref6<unit> > ());
-      inference& x = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-
-      for (auto& i: x.varied_)
-        for (auto& j: i.second)
-          xs.varied_[i.first][j.first].insert(j.second.begin(), j.second.end());
-
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
-    }
-#line 3945 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 165: // varied_variable_conclusion: "superscript natural number value" varied_variable_premises
-#line 1803 "../../mli-root/src/database-parser.yy"
-                                                                     {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-      size_type k = (size_type)yystack_[1].value.as < integer > ();
-
-      i->varied_[k].insert(xs.varied_[0].begin(), xs.varied_[0].end());
-      yylhs.value.as < ref6<unit> > () = i;
-
-    }
-#line 3959 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 166: // varied_variable_premises: varied_variable_premise
-#line 1815 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 3965 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 167: // varied_variable_premises: varied_variable_premises "," varied_variable_premise
-#line 1816 "../../mli-root/src/database-parser.yy"
-                                                                {
-      inference& xs = dyn_cast<inference&>(yystack_[2].value.as < ref6<unit> > ());
-      inference& x = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-
-      for (auto& j: x.varied_[0])
-        xs.varied_[0][j.first].insert(j.second.begin(), j.second.end());
-
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
-    }
-#line 3979 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 168: // varied_variable_premise: "superscript natural number value" varied_variable_set
-#line 1828 "../../mli-root/src/database-parser.yy"
-                                                                {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-      size_type k = (size_type)yystack_[1].value.as < integer > ();
-
-      i->varied_[0][k].insert(xs.varied_[0][0].begin(), xs.varied_[0][0].end());
-
-      yylhs.value.as < ref6<unit> > () = i;
+      yylhs.value.as < val<formula> > () = i;
     }
 #line 3993 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 169: // varied_variable_set: varied_variable
-#line 1840 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
+  case 156: // pure_metaformula: "⊢" metaformula
+#line 1736 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<formula> > () = val<inference>(make, val<formula>(yystack_[0].value.as < val<formula> > ())); }
 #line 3999 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 170: // varied_variable_set: varied_variable_set varied_variable
-#line 1841 "../../mli-root/src/database-parser.yy"
-                                               {
-      inference& xs = dyn_cast<inference&>(yystack_[1].value.as < ref6<unit> > ());
-      inference& x = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
+  case 157: // pure_metaformula: "(" pure_metaformula ")"
+#line 1738 "../../mli-root/src/database-parser.yy"
+                                { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4005 "../../mli-root/src/database-parser.cc"
+    break;
 
-      xs.varied_[0][0].insert(x.varied_[0][0].begin(), x.varied_[0][0].end());
+  case 158: // pure_metaformula: simple_metaformula metaformula_substitution_sequence
+#line 1740 "../../mli-root/src/database-parser.yy"
+   { yylhs.value.as < val<formula> > () = val<substitution_formula>(make, val<substitution>(yystack_[0].value.as < val<substitution> > ()), val<formula>(yystack_[1].value.as < val<formula> > ())); }
+#line 4011 "../../mli-root/src/database-parser.cc"
+    break;
 
-      yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > ();
+  case 159: // optional_varied_variable_matrix: %empty
+#line 1745 "../../mli-root/src/database-parser.yy"
+           {}
+#line 4017 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 160: // optional_varied_variable_matrix: "⁽" varied_variable_conclusions "⁾"
+#line 1746 "../../mli-root/src/database-parser.yy"
+                                            { yylhs.value.as < varied_type > () = yystack_[1].value.as < varied_type > (); }
+#line 4023 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 161: // optional_varied_variable_matrix: "⁽" varied_variable_premises "⁾"
+#line 1747 "../../mli-root/src/database-parser.yy"
+                                            { yylhs.value.as < varied_type > ()[0].insert(yystack_[1].value.as < varied_sequence_type > ().begin(), yystack_[1].value.as < varied_sequence_type > ().end()); }
+#line 4029 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 162: // optional_varied_variable_matrix: "⁽" varied_variable_set "⁾"
+#line 1748 "../../mli-root/src/database-parser.yy"
+                                            { yylhs.value.as < varied_type > ()[0][0].insert(yystack_[1].value.as < variable::set > ().begin(), yystack_[1].value.as < variable::set > ().end()); }
+#line 4035 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 163: // varied_variable_conclusions: varied_variable_conclusion
+#line 1752 "../../mli-root/src/database-parser.yy"
+                                  { yylhs.value.as < varied_type > ().emplace(yystack_[0].value.as < std::pair<size_type, varied_sequence_type> > ()); }
+#line 4041 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 164: // varied_variable_conclusions: varied_variable_conclusions ";" varied_variable_conclusion
+#line 1754 "../../mli-root/src/database-parser.yy"
+  { yylhs.value.as < varied_type > () = yystack_[2].value.as < varied_type > (); yylhs.value.as < varied_type > ().emplace(yystack_[0].value.as < std::pair<size_type, varied_sequence_type> > ()); }
+#line 4047 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 165: // varied_variable_conclusion: "superscript natural number value" varied_variable_premises
+#line 1759 "../../mli-root/src/database-parser.yy"
+    { yylhs.value.as < std::pair<size_type, varied_sequence_type> > () = std::make_pair((size_type)yystack_[1].value.as < integer > (), yystack_[0].value.as < varied_sequence_type > ()); }
+#line 4053 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 166: // varied_variable_premises: varied_variable_premise
+#line 1763 "../../mli-root/src/database-parser.yy"
+                               {
+      yylhs.value.as < varied_sequence_type > ().emplace(yystack_[0].value.as < std::pair<size_type, variable::set> > ());
     }
-#line 4012 "../../mli-root/src/database-parser.cc"
+#line 4061 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 167: // varied_variable_premises: varied_variable_premises "," varied_variable_premise
+#line 1766 "../../mli-root/src/database-parser.yy"
+                                                                { yylhs.value.as < varied_sequence_type > () = yystack_[2].value.as < varied_sequence_type > (); yylhs.value.as < varied_sequence_type > ().emplace(yystack_[0].value.as < std::pair<size_type, variable::set> > ()); }
+#line 4067 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 168: // varied_variable_premise: "superscript natural number value" varied_variable_set
+#line 1771 "../../mli-root/src/database-parser.yy"
+    { yylhs.value.as < std::pair<size_type, variable::set> > () = std::make_pair((size_type)yystack_[1].value.as < integer > (), yystack_[0].value.as < variable::set > ()); }
+#line 4073 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 169: // varied_variable_set: varied_variable
+#line 1775 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < variable::set > ().emplace(yystack_[0].value.as < val<variable> > ()); }
+#line 4079 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 170: // varied_variable_set: varied_variable_set varied_variable
+#line 1776 "../../mli-root/src/database-parser.yy"
+                                               { yylhs.value.as < variable::set > () = yystack_[1].value.as < variable::set > (); yylhs.value.as < variable::set > ().insert(yystack_[0].value.as < val<variable> > ()); }
+#line 4085 "../../mli-root/src/database-parser.cc"
     break;
 
   case 171: // varied_variable: "object variable"
-#line 1852 "../../mli-root/src/database-parser.yy"
-                       {
-      val<inference> i(make);
-      i->varied_[0][0].insert(yystack_[0].value.as < val<variable> > ());
-      yylhs.value.as < ref6<unit> > () = i;
-    }
-#line 4022 "../../mli-root/src/database-parser.cc"
+#line 1780 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4091 "../../mli-root/src/database-parser.cc"
     break;
 
   case 172: // varied_variable: "metaformula variable"
-#line 1857 "../../mli-root/src/database-parser.yy"
-                            {
-      val<inference> i(make);
-      i->varied_[0][0].insert(yystack_[0].value.as < val<variable> > ());
-      yylhs.value.as < ref6<unit> > () = i;
-    }
-#line 4032 "../../mli-root/src/database-parser.cc"
+#line 1781 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4097 "../../mli-root/src/database-parser.cc"
     break;
 
   case 173: // optional_varied_in_reduction_variable_sequence: %empty
-#line 1867 "../../mli-root/src/database-parser.yy"
+#line 1786 "../../mli-root/src/database-parser.yy"
            {}
-#line 4038 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 174: // optional_varied_in_reduction_variable_sequence: "₍" varied_in_reduction_variable_conclusions "₎"
-#line 1868 "../../mli-root/src/database-parser.yy"
-                                                         { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4044 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 175: // optional_varied_in_reduction_variable_sequence: "₍" varied_in_reduction_variable_set "₎"
-#line 1869 "../../mli-root/src/database-parser.yy"
-                                                         { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4050 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 176: // varied_in_reduction_variable_conclusions: varied_in_reduction_variable_conclusion
-#line 1873 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4056 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 177: // varied_in_reduction_variable_conclusions: varied_in_reduction_variable_conclusions ";" varied_in_reduction_variable_conclusion
-#line 1874 "../../mli-root/src/database-parser.yy"
-                                                                                                {
-      inference& xs = dyn_cast<inference&>(yystack_[2].value.as < ref6<unit> > ());
-      inference& x = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-
-      for (auto& i: x.varied_in_reduction_)
-        xs.varied_in_reduction_[i.first].insert(i.second.begin(), i.second.end());
-
-      yylhs.value.as < ref6<unit> > () = yystack_[2].value.as < ref6<unit> > ();
-    }
-#line 4070 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 178: // varied_in_reduction_variable_conclusion: "subscript natural number value" varied_in_reduction_variable_set
-#line 1886 "../../mli-root/src/database-parser.yy"
-                                                                           {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-      size_type k = (size_type)yystack_[1].value.as < integer > ();
-
-      i->varied_in_reduction_[k].insert(xs.varied_in_reduction_[0].begin(), xs.varied_in_reduction_[0].end());
-      yylhs.value.as < ref6<unit> > () = i;
-
-    }
-#line 4084 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 179: // varied_in_reduction_variable_set: varied_in_reduction_variable
-#line 1899 "../../mli-root/src/database-parser.yy"
-    { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4090 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 180: // varied_in_reduction_variable_set: varied_in_reduction_variable_set varied_in_reduction_variable
-#line 1900 "../../mli-root/src/database-parser.yy"
-                                                                         {
-      inference& xs = dyn_cast<inference&>(yystack_[1].value.as < ref6<unit> > ());
-      inference& x = dyn_cast<inference&>(yystack_[0].value.as < ref6<unit> > ());
-
-      xs.varied_in_reduction_[0].insert(x.varied_in_reduction_[0].begin(), x.varied_in_reduction_[0].end());
-
-      yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > ();
-    }
 #line 4103 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 174: // optional_varied_in_reduction_variable_sequence: "₍" varied_in_reduction_variable_conclusions "₎"
+#line 1787 "../../mli-root/src/database-parser.yy"
+                                                         { yylhs.value.as < varied_sequence_type > () = yystack_[1].value.as < varied_sequence_type > (); }
+#line 4109 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 175: // optional_varied_in_reduction_variable_sequence: "₍" varied_in_reduction_variable_set "₎"
+#line 1788 "../../mli-root/src/database-parser.yy"
+                                                         { yylhs.value.as < varied_sequence_type > ()[0].insert(yystack_[1].value.as < variable::set > ().begin(), yystack_[1].value.as < variable::set > ().end()); }
+#line 4115 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 176: // varied_in_reduction_variable_conclusions: varied_in_reduction_variable_conclusion
+#line 1792 "../../mli-root/src/database-parser.yy"
+                                               { yylhs.value.as < varied_sequence_type > ().emplace(yystack_[0].value.as < std::pair<size_type, variable::set> > ()); }
+#line 4121 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 177: // varied_in_reduction_variable_conclusions: varied_in_reduction_variable_conclusions ";" varied_in_reduction_variable_conclusion
+#line 1794 "../../mli-root/src/database-parser.yy"
+    { yylhs.value.as < varied_sequence_type > () = yystack_[2].value.as < varied_sequence_type > (); yylhs.value.as < varied_sequence_type > ().emplace(yystack_[0].value.as < std::pair<size_type, variable::set> > ()); }
+#line 4127 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 178: // varied_in_reduction_variable_conclusion: "subscript natural number value" varied_in_reduction_variable_set
+#line 1799 "../../mli-root/src/database-parser.yy"
+    { yylhs.value.as < std::pair<size_type, variable::set> > () = std::make_pair((size_type)yystack_[1].value.as < integer > (), yystack_[0].value.as < variable::set > ()); }
+#line 4133 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 179: // varied_in_reduction_variable_set: varied_in_reduction_variable
+#line 1804 "../../mli-root/src/database-parser.yy"
+                                    { yylhs.value.as < variable::set > ().emplace(yystack_[0].value.as < val<variable> > ()); }
+#line 4139 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 180: // varied_in_reduction_variable_set: varied_in_reduction_variable_set varied_in_reduction_variable
+#line 1805 "../../mli-root/src/database-parser.yy"
+                                                                         { yylhs.value.as < variable::set > () = yystack_[1].value.as < variable::set > (); yylhs.value.as < variable::set > ().emplace(yystack_[0].value.as < val<variable> > ()); }
+#line 4145 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 181: // varied_in_reduction_variable: "object variable"
-#line 1911 "../../mli-root/src/database-parser.yy"
-                       {
-      val<inference> i(make);
-      i->varied_in_reduction_[0].insert(yystack_[0].value.as < val<variable> > ());
-      yylhs.value.as < ref6<unit> > () = i;
-    }
-#line 4113 "../../mli-root/src/database-parser.cc"
+#line 1809 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4151 "../../mli-root/src/database-parser.cc"
     break;
 
   case 182: // varied_in_reduction_variable: "metaformula variable"
-#line 1916 "../../mli-root/src/database-parser.yy"
-                            {
-      val<inference> i(make);
-      i->varied_in_reduction_[0].insert(yystack_[0].value.as < val<variable> > ());
-      yylhs.value.as < ref6<unit> > () = i;
-    }
-#line 4123 "../../mli-root/src/database-parser.cc"
+#line 1810 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4157 "../../mli-root/src/database-parser.cc"
     break;
 
   case 183: // simple_metaformula: "metaformula variable"
-#line 1925 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4129 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 184: // simple_metaformula: "(" pure_metaformula ")"
-#line 1926 "../../mli-root/src/database-parser.yy"
-                                { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4135 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 185: // atomic_metaformula: "metaformula variable"
-#line 1931 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4141 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 186: // atomic_metaformula: metapredicate
-#line 1932 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4147 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 187: // special_metaformula: meta_object_free "≢" meta_object_free
-#line 1944 "../../mli-root/src/database-parser.yy"
-                                                {
-      yylhs.value.as < ref6<unit> > () = val<objectidentical>(make, val<variable>(yystack_[2].value.as < ref6<unit> > ()), val<variable>(yystack_[0].value.as < ref6<unit> > ()), false);
-    }
-#line 4155 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 188: // special_metaformula: meta_object_free "free in" object_formula
-#line 1947 "../../mli-root/src/database-parser.yy"
-                                                    {
-      yylhs.value.as < ref6<unit> > () = val<free_in_object>(make, val<variable>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
-    }
+#line 1815 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
 #line 4163 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 189: // special_metaformula: meta_object_free "free in" term
-#line 1950 "../../mli-root/src/database-parser.yy"
-                                          {
-      yylhs.value.as < ref6<unit> > () = val<free_in_object>(make, val<variable>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
-    }
-#line 4171 "../../mli-root/src/database-parser.cc"
+  case 184: // simple_metaformula: "(" pure_metaformula ")"
+#line 1816 "../../mli-root/src/database-parser.yy"
+                                { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4169 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 190: // special_metaformula: meta_object_free "not" "free in" object_formula
-#line 1953 "../../mli-root/src/database-parser.yy"
-                                                          {
-      yylhs.value.as < ref6<unit> > () = val<free_in_object>(make, val<variable>(yystack_[3].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), false);
-    }
-#line 4179 "../../mli-root/src/database-parser.cc"
+  case 185: // atomic_metaformula: "metaformula variable"
+#line 1821 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4175 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 191: // special_metaformula: meta_object_free "not" "free in" term
-#line 1956 "../../mli-root/src/database-parser.yy"
+  case 186: // atomic_metaformula: metapredicate
+#line 1822 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4181 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 187: // special_metaformula: meta_object_free "≢" meta_object_free
+#line 1834 "../../mli-root/src/database-parser.yy"
                                                 {
-      yylhs.value.as < ref6<unit> > () = val<free_in_object>(make, val<variable>(yystack_[3].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), false);
+      yylhs.value.as < val<formula> > () = val<objectidentical>(make, val<variable>(yystack_[2].value.as < val<variable> > ()), val<variable>(yystack_[0].value.as < val<variable> > ()), false);
     }
-#line 4187 "../../mli-root/src/database-parser.cc"
+#line 4189 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 192: // special_metaformula: term "free for" meta_object_free "in" object_formula
-#line 1959 "../../mli-root/src/database-parser.yy"
-                                                                  {
-      yylhs.value.as < ref6<unit> > () = val<free_for_object>(make, 
-        val<formula>(yystack_[4].value.as < ref6<unit> > ()), val<variable>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
+  case 188: // special_metaformula: meta_object_free "free in" object_formula
+#line 1837 "../../mli-root/src/database-parser.yy"
+                                                    {
+      yylhs.value.as < val<formula> > () = val<free_in_object>(make, val<variable>(yystack_[2].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
     }
-#line 4196 "../../mli-root/src/database-parser.cc"
+#line 4197 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 193: // special_metaformula: term "free for" meta_object_free "in" term
-#line 1963 "../../mli-root/src/database-parser.yy"
-                                                        {
-      yylhs.value.as < ref6<unit> > () = val<free_for_object>(make, 
-        val<formula>(yystack_[4].value.as < ref6<unit> > ()), val<variable>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
+  case 189: // special_metaformula: meta_object_free "free in" term
+#line 1840 "../../mli-root/src/database-parser.yy"
+                                          {
+      yylhs.value.as < val<formula> > () = val<free_in_object>(make, val<variable>(yystack_[2].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
     }
 #line 4205 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 190: // special_metaformula: meta_object_free "not" "free in" object_formula
+#line 1843 "../../mli-root/src/database-parser.yy"
+                                                          {
+      yylhs.value.as < val<formula> > () = val<free_in_object>(make, val<variable>(yystack_[3].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), false);
+    }
+#line 4213 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 191: // special_metaformula: meta_object_free "not" "free in" term
+#line 1846 "../../mli-root/src/database-parser.yy"
+                                                {
+      yylhs.value.as < val<formula> > () = val<free_in_object>(make, val<variable>(yystack_[3].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), false);
+    }
+#line 4221 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 192: // special_metaformula: term "free for" meta_object_free "in" object_formula
+#line 1849 "../../mli-root/src/database-parser.yy"
+                                                                  {
+      yylhs.value.as < val<formula> > () = val<free_for_object>(make, 
+        val<formula>(yystack_[4].value.as < val<formula> > ()), val<variable>(yystack_[2].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
+    }
+#line 4230 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 193: // special_metaformula: term "free for" meta_object_free "in" term
+#line 1853 "../../mli-root/src/database-parser.yy"
+                                                        {
+      yylhs.value.as < val<formula> > () = val<free_for_object>(make, 
+        val<formula>(yystack_[4].value.as < val<formula> > ()), val<variable>(yystack_[2].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
+    }
+#line 4239 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 194: // meta_object_free: "object variable"
-#line 1971 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4211 "../../mli-root/src/database-parser.cc"
+#line 1861 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4245 "../../mli-root/src/database-parser.cc"
     break;
 
   case 195: // metapredicate: metapredicate_function
-#line 1976 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4217 "../../mli-root/src/database-parser.cc"
+#line 1866 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<structure> > (); }
+#line 4251 "../../mli-root/src/database-parser.cc"
     break;
 
   case 196: // metapredicate: object_formula "≣" object_formula
-#line 1977 "../../mli-root/src/database-parser.yy"
+#line 1867 "../../mli-root/src/database-parser.yy"
                                             {
-      yylhs.value.as < ref6<unit> > () = val<identical>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
+      yylhs.value.as < val<formula> > () = val<identical>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
     }
-#line 4225 "../../mli-root/src/database-parser.cc"
+#line 4259 "../../mli-root/src/database-parser.cc"
     break;
 
   case 197: // metapredicate: object_formula "≣̷" object_formula
-#line 1980 "../../mli-root/src/database-parser.yy"
+#line 1870 "../../mli-root/src/database-parser.yy"
                                             {
-      yylhs.value.as < ref6<unit> > () = val<identical>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), false);
-    }
-#line 4233 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 198: // metapredicate: term "≣" term
-#line 1983 "../../mli-root/src/database-parser.yy"
-                        {
-      yylhs.value.as < ref6<unit> > () = val<identical>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), true);
-    }
-#line 4241 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 199: // metapredicate: term "≣̷" term
-#line 1986 "../../mli-root/src/database-parser.yy"
-                        {
-      yylhs.value.as < ref6<unit> > () = val<identical>(make, val<formula>(yystack_[2].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), false);
-    }
-#line 4249 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 200: // metapredicate_function: "metapredicate constant" metapredicate_argument
-#line 1993 "../../mli-root/src/database-parser.yy"
-                                                        {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > (),
-        structure::predicate, 1_ml, structure::postargument, precedence_t());
-    }
-#line 4258 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 201: // metapredicate_function: "metaformula variable" metapredicate_argument
-#line 1997 "../../mli-root/src/database-parser.yy"
-                                                      {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, val<formula>(yystack_[1].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()),
-        structure::predicate, 1_ml, structure::postargument, precedence_t());
+      yylhs.value.as < val<formula> > () = val<identical>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), false);
     }
 #line 4267 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 198: // metapredicate: term "≣" term
+#line 1873 "../../mli-root/src/database-parser.yy"
+                        {
+      yylhs.value.as < val<formula> > () = val<identical>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), true);
+    }
+#line 4275 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 199: // metapredicate: term "≣̷" term
+#line 1876 "../../mli-root/src/database-parser.yy"
+                        {
+      yylhs.value.as < val<formula> > () = val<identical>(make, val<formula>(yystack_[2].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), false);
+    }
+#line 4283 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 200: // metapredicate_function: "metapredicate constant" metapredicate_argument
+#line 1883 "../../mli-root/src/database-parser.yy"
+                                                        {
+      yylhs.value.as < val<structure> > () = val<structure>(make, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > (),
+        structure::predicate, 1_ml, structure::postargument, precedence_t());
+    }
+#line 4292 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 201: // metapredicate_function: "metaformula variable" metapredicate_argument
+#line 1887 "../../mli-root/src/database-parser.yy"
+                                                      {
+      yylhs.value.as < val<structure> > () = val<structure>(make, val<formula>(yystack_[1].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()),
+        structure::predicate, 1_ml, structure::postargument, precedence_t());
+    }
+#line 4301 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 202: // metapredicate_argument: "(" metapredicate_argument_body ")"
-#line 2005 "../../mli-root/src/database-parser.yy"
+#line 1895 "../../mli-root/src/database-parser.yy"
                                            { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<sequence> > (); }
-#line 4273 "../../mli-root/src/database-parser.cc"
+#line 4307 "../../mli-root/src/database-parser.cc"
     break;
 
   case 203: // metapredicate_argument_body: object_formula
-#line 2010 "../../mli-root/src/database-parser.yy"
+#line 1900 "../../mli-root/src/database-parser.yy"
                       {
       yylhs.value.as < val<sequence> > ()->type_ = sequence::tuple;
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
     }
-#line 4282 "../../mli-root/src/database-parser.cc"
+#line 4316 "../../mli-root/src/database-parser.cc"
     break;
 
   case 204: // metapredicate_argument_body: metapredicate_argument_body "," object_formula
-#line 2014 "../../mli-root/src/database-parser.yy"
+#line 1904 "../../mli-root/src/database-parser.yy"
                                                          {
       yylhs.value.as < val<sequence> > () = yystack_[2].value.as < val<sequence> > ();
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
     }
-#line 4291 "../../mli-root/src/database-parser.cc"
+#line 4325 "../../mli-root/src/database-parser.cc"
     break;
 
   case 205: // object_formula: atomic_formula
-#line 2022 "../../mli-root/src/database-parser.yy"
-                      { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4297 "../../mli-root/src/database-parser.cc"
+#line 1912 "../../mli-root/src/database-parser.yy"
+                      { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4331 "../../mli-root/src/database-parser.cc"
     break;
 
   case 206: // object_formula: very_simple_formula formula_substitution_sequence
-#line 2023 "../../mli-root/src/database-parser.yy"
-                                                            {
-      yylhs.value.as < ref6<unit> > () = val<substitution_formula>(make, val<substitution>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[1].value.as < ref6<unit> > ()));
-    }
-#line 4305 "../../mli-root/src/database-parser.cc"
+#line 1913 "../../mli-root/src/database-parser.yy"
+                                                            { yylhs.value.as < val<formula> > () = val<substitution_formula>(make, yystack_[0].value.as < val<substitution> > (), yystack_[1].value.as < val<formula> > ()); }
+#line 4337 "../../mli-root/src/database-parser.cc"
     break;
 
   case 207: // object_formula: predicate_function_application
-#line 2026 "../../mli-root/src/database-parser.yy"
-                                      { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4311 "../../mli-root/src/database-parser.cc"
+#line 1914 "../../mli-root/src/database-parser.yy"
+                                      { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<function_application> > (); }
+#line 4343 "../../mli-root/src/database-parser.cc"
     break;
 
   case 208: // object_formula: logic_formula
-#line 2027 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4317 "../../mli-root/src/database-parser.cc"
+#line 1915 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4349 "../../mli-root/src/database-parser.cc"
     break;
 
   case 209: // object_formula: "(" object_formula ")"
-#line 2028 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4323 "../../mli-root/src/database-parser.cc"
+#line 1916 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4355 "../../mli-root/src/database-parser.cc"
     break;
 
   case 210: // object_formula: quantized_formula
-#line 2029 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4329 "../../mli-root/src/database-parser.cc"
+#line 1917 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<bound_formula> > (); }
+#line 4361 "../../mli-root/src/database-parser.cc"
     break;
 
   case 211: // object_formula: hoare_triple
-#line 2030 "../../mli-root/src/database-parser.yy"
+#line 1918 "../../mli-root/src/database-parser.yy"
                  {}
-#line 4335 "../../mli-root/src/database-parser.cc"
+#line 4367 "../../mli-root/src/database-parser.cc"
     break;
 
   case 212: // hoare_triple: "{" object_formula "}" code_sequence "{" object_formula "}"
-#line 2035 "../../mli-root/src/database-parser.yy"
-                                                              { yylhs.value.as < ref6<unit> > () = val<formula>(); }
-#line 4341 "../../mli-root/src/database-parser.cc"
+#line 1923 "../../mli-root/src/database-parser.yy"
+                                                              { yylhs.value.as < val<formula> > () = val<formula>(); }
+#line 4373 "../../mli-root/src/database-parser.cc"
     break;
 
   case 213: // code_statement: code_term
-#line 2046 "../../mli-root/src/database-parser.yy"
+#line 1934 "../../mli-root/src/database-parser.yy"
               {}
-#line 4347 "../../mli-root/src/database-parser.cc"
+#line 4379 "../../mli-root/src/database-parser.cc"
     break;
 
   case 214: // code_statement: "{" code_sequence "}"
-#line 2047 "../../mli-root/src/database-parser.yy"
+#line 1935 "../../mli-root/src/database-parser.yy"
                           {}
-#line 4353 "../../mli-root/src/database-parser.cc"
+#line 4385 "../../mli-root/src/database-parser.cc"
     break;
 
   case 215: // code_sequence: %empty
-#line 2052 "../../mli-root/src/database-parser.yy"
+#line 1940 "../../mli-root/src/database-parser.yy"
            {}
-#line 4359 "../../mli-root/src/database-parser.cc"
+#line 4391 "../../mli-root/src/database-parser.cc"
     break;
 
   case 216: // code_sequence: code_term
-#line 2053 "../../mli-root/src/database-parser.yy"
+#line 1941 "../../mli-root/src/database-parser.yy"
               {}
-#line 4365 "../../mli-root/src/database-parser.cc"
+#line 4397 "../../mli-root/src/database-parser.cc"
     break;
 
   case 217: // code_sequence: code_sequence ";" code_term
-#line 2054 "../../mli-root/src/database-parser.yy"
+#line 1942 "../../mli-root/src/database-parser.yy"
                                 {}
-#line 4371 "../../mli-root/src/database-parser.cc"
+#line 4403 "../../mli-root/src/database-parser.cc"
     break;
 
   case 218: // code_term: "code variable"
-#line 2059 "../../mli-root/src/database-parser.yy"
+#line 1947 "../../mli-root/src/database-parser.yy"
                  {}
-#line 4377 "../../mli-root/src/database-parser.cc"
+#line 4409 "../../mli-root/src/database-parser.cc"
     break;
 
   case 219: // code_term: "∅"
-#line 2060 "../../mli-root/src/database-parser.yy"
+#line 1948 "../../mli-root/src/database-parser.yy"
        {}
-#line 4383 "../../mli-root/src/database-parser.cc"
+#line 4415 "../../mli-root/src/database-parser.cc"
     break;
 
   case 220: // code_term: "object variable" "≔" term
-#line 2061 "../../mli-root/src/database-parser.yy"
+#line 1949 "../../mli-root/src/database-parser.yy"
                             {}
-#line 4389 "../../mli-root/src/database-parser.cc"
+#line 4421 "../../mli-root/src/database-parser.cc"
     break;
 
   case 221: // code_term: "if" object_formula "then" code_statement "else" code_statement
-#line 2062 "../../mli-root/src/database-parser.yy"
+#line 1950 "../../mli-root/src/database-parser.yy"
                                                                    {}
-#line 4395 "../../mli-root/src/database-parser.cc"
+#line 4427 "../../mli-root/src/database-parser.cc"
     break;
 
   case 222: // code_term: "while" object_formula "do" code_statement
-#line 2063 "../../mli-root/src/database-parser.yy"
+#line 1951 "../../mli-root/src/database-parser.yy"
                                               {}
-#line 4401 "../../mli-root/src/database-parser.cc"
+#line 4433 "../../mli-root/src/database-parser.cc"
     break;
 
   case 223: // very_simple_formula: "object formula variable"
-#line 2068 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4407 "../../mli-root/src/database-parser.cc"
+#line 1956 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4439 "../../mli-root/src/database-parser.cc"
     break;
 
   case 224: // very_simple_formula: "atom variable"
-#line 2069 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4413 "../../mli-root/src/database-parser.cc"
+#line 1957 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4445 "../../mli-root/src/database-parser.cc"
     break;
 
   case 225: // very_simple_formula: "(" object_formula ")"
-#line 2070 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4419 "../../mli-root/src/database-parser.cc"
+#line 1958 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4451 "../../mli-root/src/database-parser.cc"
     break;
 
   case 226: // quantized_formula: quantizer_declaration quantized_body
-#line 2075 "../../mli-root/src/database-parser.yy"
+#line 1963 "../../mli-root/src/database-parser.yy"
                                                {
       symbol_table.pop_level();
-      variable_list& vsr = dyn_cast<variable_list&>(yystack_[1].value.as < ref6<unit> > ());
-      val<bound_formula> bf(make, vsr, val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      variable_list& vsr = dyn_cast<variable_list&>(yystack_[1].value.as < val<variable_list> > ());
+      val<bound_formula> bf(make, vsr, yystack_[0].value.as < val<formula> > ());
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
-      yylhs.value.as < ref6<unit> > () = bf;
+      yylhs.value.as < val<bound_formula> > () = bf;
     }
-#line 4431 "../../mli-root/src/database-parser.cc"
+#line 4463 "../../mli-root/src/database-parser.cc"
     break;
 
   case 227: // quantized_formula: quantizer_declaration optional_in_term ":" object_formula
-#line 2082 "../../mli-root/src/database-parser.yy"
+#line 1970 "../../mli-root/src/database-parser.yy"
                                                                        {
       symbol_table.pop_level();
-      variable_list& vsr = dyn_cast<variable_list&>(yystack_[3].value.as < ref6<unit> > ());
-      val<bound_formula> bf(make, vsr, yystack_[2].value.as < ref6<unit> > (), val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      variable_list& vsr = dyn_cast<variable_list&>(yystack_[3].value.as < val<variable_list> > ());
+      val<bound_formula> bf(make, vsr, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
-      yylhs.value.as < ref6<unit> > () = bf;
+      yylhs.value.as < val<bound_formula> > () = bf;
     }
-#line 4443 "../../mli-root/src/database-parser.cc"
+#line 4475 "../../mli-root/src/database-parser.cc"
     break;
 
   case 228: // quantized_formula: quantizer_declaration optional_in_term quantized_formula
-#line 2089 "../../mli-root/src/database-parser.yy"
+#line 1977 "../../mli-root/src/database-parser.yy"
                                                                       {
       symbol_table.pop_level();
-      variable_list& vsr = dyn_cast<variable_list&>(yystack_[2].value.as < ref6<unit> > ());
-      val<bound_formula> bf(make, vsr, yystack_[1].value.as < ref6<unit> > (), val<formula>(yystack_[0].value.as < ref6<unit> > ()));
+      variable_list& vsr = dyn_cast<variable_list&>(yystack_[2].value.as < val<variable_list> > ());
+      val<bound_formula> bf(make, vsr, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<bound_formula> > ());
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
-      yylhs.value.as < ref6<unit> > () = bf;
+      yylhs.value.as < val<bound_formula> > () = bf;
     }
-#line 4455 "../../mli-root/src/database-parser.cc"
+#line 4487 "../../mli-root/src/database-parser.cc"
     break;
 
   case 229: // simple_formula: "object formula variable"
-#line 2100 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4461 "../../mli-root/src/database-parser.cc"
+#line 1988 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4493 "../../mli-root/src/database-parser.cc"
     break;
 
   case 230: // simple_formula: "atom variable"
-#line 2101 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4467 "../../mli-root/src/database-parser.cc"
+#line 1989 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4499 "../../mli-root/src/database-parser.cc"
     break;
 
   case 231: // simple_formula: predicate_expression
-#line 2102 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4473 "../../mli-root/src/database-parser.cc"
+#line 1990 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<structure> > (); }
+#line 4505 "../../mli-root/src/database-parser.cc"
     break;
 
   case 232: // simple_formula: "(" object_formula ")"
-#line 2103 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4479 "../../mli-root/src/database-parser.cc"
+#line 1991 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4511 "../../mli-root/src/database-parser.cc"
     break;
 
   case 233: // simple_formula: quantized_formula
-#line 2104 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4485 "../../mli-root/src/database-parser.cc"
+#line 1992 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<bound_formula> > (); }
+#line 4517 "../../mli-root/src/database-parser.cc"
     break;
 
   case 234: // quantized_body: atomic_formula
-#line 2110 "../../mli-root/src/database-parser.yy"
-                      { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4491 "../../mli-root/src/database-parser.cc"
+#line 1998 "../../mli-root/src/database-parser.yy"
+                      { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4523 "../../mli-root/src/database-parser.cc"
     break;
 
   case 235: // quantized_body: "(" object_formula ")"
-#line 2111 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 4497 "../../mli-root/src/database-parser.cc"
+#line 1999 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 4529 "../../mli-root/src/database-parser.cc"
     break;
 
   case 236: // atomic_formula: "atom constant"
-#line 2115 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<constant> > (); }
-#line 4503 "../../mli-root/src/database-parser.cc"
+#line 2003 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<constant> > (); }
+#line 4535 "../../mli-root/src/database-parser.cc"
     break;
 
   case 237: // atomic_formula: "object formula variable"
-#line 2116 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4509 "../../mli-root/src/database-parser.cc"
+#line 2004 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4541 "../../mli-root/src/database-parser.cc"
     break;
 
   case 238: // atomic_formula: "atom variable"
-#line 2117 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4515 "../../mli-root/src/database-parser.cc"
+#line 2005 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4547 "../../mli-root/src/database-parser.cc"
     break;
 
   case 239: // atomic_formula: predicate
-#line 2118 "../../mli-root/src/database-parser.yy"
-                 { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4521 "../../mli-root/src/database-parser.cc"
+#line 2006 "../../mli-root/src/database-parser.yy"
+                 { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4553 "../../mli-root/src/database-parser.cc"
     break;
 
   case 240: // predicate: predicate_expression
-#line 2124 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4527 "../../mli-root/src/database-parser.cc"
+#line 2012 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<structure> > (); }
+#line 4559 "../../mli-root/src/database-parser.cc"
     break;
 
   case 241: // predicate: term "=" term
-#line 2125 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4533 "../../mli-root/src/database-parser.cc"
+#line 2013 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4565 "../../mli-root/src/database-parser.cc"
     break;
 
   case 242: // predicate: term "≠" term
-#line 2126 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4539 "../../mli-root/src/database-parser.cc"
+#line 2014 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4571 "../../mli-root/src/database-parser.cc"
     break;
 
   case 243: // predicate: term "∣" term
-#line 2129 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4545 "../../mli-root/src/database-parser.cc"
+#line 2017 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4577 "../../mli-root/src/database-parser.cc"
     break;
 
   case 244: // predicate: term "∤" term
-#line 2130 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4551 "../../mli-root/src/database-parser.cc"
+#line 2018 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4583 "../../mli-root/src/database-parser.cc"
     break;
 
   case 245: // predicate: term "<" term
-#line 2133 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, less_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4557 "../../mli-root/src/database-parser.cc"
+#line 2021 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, less_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4589 "../../mli-root/src/database-parser.cc"
     break;
 
   case 246: // predicate: term ">" term
-#line 2134 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, greater_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4563 "../../mli-root/src/database-parser.cc"
+#line 2022 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, greater_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4595 "../../mli-root/src/database-parser.cc"
     break;
 
   case 247: // predicate: term "≤" term
-#line 2135 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, less_or_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4569 "../../mli-root/src/database-parser.cc"
+#line 2023 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, less_or_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4601 "../../mli-root/src/database-parser.cc"
     break;
 
   case 248: // predicate: term "≥" term
-#line 2136 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, greater_or_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4575 "../../mli-root/src/database-parser.cc"
+#line 2024 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, greater_or_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4607 "../../mli-root/src/database-parser.cc"
     break;
 
   case 249: // predicate: term "≮" term
-#line 2137 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_less_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4581 "../../mli-root/src/database-parser.cc"
+#line 2025 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_less_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4613 "../../mli-root/src/database-parser.cc"
     break;
 
   case 250: // predicate: term "≯" term
-#line 2138 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_greater_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4587 "../../mli-root/src/database-parser.cc"
+#line 2026 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_greater_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4619 "../../mli-root/src/database-parser.cc"
     break;
 
   case 251: // predicate: term "≰" term
-#line 2139 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_less_or_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4593 "../../mli-root/src/database-parser.cc"
+#line 2027 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_less_or_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4625 "../../mli-root/src/database-parser.cc"
     break;
 
   case 252: // predicate: term "≱" term
-#line 2140 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_greater_or_equal_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4599 "../../mli-root/src/database-parser.cc"
+#line 2028 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_greater_or_equal_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4631 "../../mli-root/src/database-parser.cc"
     break;
 
   case 253: // predicate: term "∈" term
-#line 2142 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, in_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4605 "../../mli-root/src/database-parser.cc"
+#line 2030 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, in_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4637 "../../mli-root/src/database-parser.cc"
     break;
 
   case 254: // predicate: term "∉" term
-#line 2143 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_in_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4611 "../../mli-root/src/database-parser.cc"
+#line 2031 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, not_in_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4643 "../../mli-root/src/database-parser.cc"
     break;
 
   case 255: // predicate: term "⊆" term
-#line 2144 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, subset_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4617 "../../mli-root/src/database-parser.cc"
+#line 2032 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, subset_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4649 "../../mli-root/src/database-parser.cc"
     break;
 
   case 256: // predicate: term "⊊" term
-#line 2145 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, proper_subset_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4623 "../../mli-root/src/database-parser.cc"
+#line 2033 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, proper_subset_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4655 "../../mli-root/src/database-parser.cc"
     break;
 
   case 257: // predicate: term "⊇" term
-#line 2146 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, superset_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4629 "../../mli-root/src/database-parser.cc"
+#line 2034 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, superset_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4661 "../../mli-root/src/database-parser.cc"
     break;
 
   case 258: // predicate: term "⊋" term
-#line 2147 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, proper_superset_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ()); }
-#line 4635 "../../mli-root/src/database-parser.cc"
+#line 2035 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::predicate, 0_ml, structure::infix, proper_superset_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ()); }
+#line 4667 "../../mli-root/src/database-parser.cc"
     break;
 
   case 259: // $@17: %empty
-#line 2148 "../../mli-root/src/database-parser.yy"
+#line 2036 "../../mli-root/src/database-parser.yy"
           { symbol_table.push_level(false); bound_variable_type = database_parser::token::is_set_variable; }
-#line 4641 "../../mli-root/src/database-parser.cc"
+#line 4673 "../../mli-root/src/database-parser.cc"
     break;
 
   case 260: // $@18: %empty
-#line 2149 "../../mli-root/src/database-parser.yy"
+#line 2037 "../../mli-root/src/database-parser.yy"
                                { bound_variable_type = free_variable_context; }
-#line 4647 "../../mli-root/src/database-parser.cc"
+#line 4679 "../../mli-root/src/database-parser.cc"
     break;
 
   case 261: // predicate: "Set" $@17 "₍" "Set variable" "₎" $@18 simple_formula
-#line 2150 "../../mli-root/src/database-parser.yy"
+#line 2038 "../../mli-root/src/database-parser.yy"
                        {
       symbol_table.pop_level();
-      yylhs.value.as < ref6<unit> > () = val<bound_formula>(make,
-        val<variable>(yystack_[3].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < ref6<unit> > ()), bound_formula::is_set_);
+      yylhs.value.as < val<formula> > () = val<bound_formula>(make,
+        val<variable>(yystack_[3].value.as < val<variable> > ()), val<formula>(yystack_[0].value.as < val<formula> > ()), bound_formula::is_set_);
     }
-#line 4657 "../../mli-root/src/database-parser.cc"
+#line 4689 "../../mli-root/src/database-parser.cc"
     break;
 
   case 262: // predicate_expression: predicate_identifier tuple
-#line 2159 "../../mli-root/src/database-parser.yy"
+#line 2047 "../../mli-root/src/database-parser.yy"
                                      {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < val<formula> > (), val<formula>(yystack_[0].value.as < val<sequence> > ()),
-        structure::predicate, 0_ml, structure::postargument, precedence_t());
+      yylhs.value.as < val<structure> > () = val<structure>(make, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<sequence> > (), structure::predicate, 0_ml, structure::postargument, precedence_t());
     }
-#line 4666 "../../mli-root/src/database-parser.cc"
+#line 4697 "../../mli-root/src/database-parser.cc"
     break;
 
   case 263: // predicate_identifier: "predicate constant"
-#line 2167 "../../mli-root/src/database-parser.yy"
+#line 2054 "../../mli-root/src/database-parser.yy"
                           { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<constant> > ();  }
-#line 4672 "../../mli-root/src/database-parser.cc"
+#line 4703 "../../mli-root/src/database-parser.cc"
     break;
 
   case 264: // predicate_identifier: "predicate variable"
-#line 2168 "../../mli-root/src/database-parser.yy"
+#line 2055 "../../mli-root/src/database-parser.yy"
                           { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > ();  }
-#line 4678 "../../mli-root/src/database-parser.cc"
+#line 4709 "../../mli-root/src/database-parser.cc"
     break;
 
   case 265: // optional_superscript_natural_number_value: %empty
-#line 2173 "../../mli-root/src/database-parser.yy"
+#line 2060 "../../mli-root/src/database-parser.yy"
            {}
-#line 4684 "../../mli-root/src/database-parser.cc"
+#line 4715 "../../mli-root/src/database-parser.cc"
     break;
 
   case 266: // optional_superscript_natural_number_value: "superscript natural number value"
-#line 2174 "../../mli-root/src/database-parser.yy"
+#line 2061 "../../mli-root/src/database-parser.yy"
     { yylhs.value.as < integer > () = yystack_[0].value.as < integer > (); }
-#line 4690 "../../mli-root/src/database-parser.cc"
+#line 4721 "../../mli-root/src/database-parser.cc"
     break;
 
   case 267: // logic_formula: "¬" optional_superscript_natural_number_value object_formula
-#line 2186 "../../mli-root/src/database-parser.yy"
+#line 2073 "../../mli-root/src/database-parser.yy"
                                                                           {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::prefix, logical_not_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::prefix, logical_not_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 4701 "../../mli-root/src/database-parser.cc"
+#line 4732 "../../mli-root/src/database-parser.cc"
     break;
 
   case 268: // logic_formula: object_formula "∨" optional_superscript_natural_number_value object_formula
-#line 2192 "../../mli-root/src/database-parser.yy"
+#line 2079 "../../mli-root/src/database-parser.yy"
                                                                                             {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::infix, logical_or_oprec, yystack_[3].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::infix, logical_or_oprec, yystack_[3].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4712 "../../mli-root/src/database-parser.cc"
+#line 4743 "../../mli-root/src/database-parser.cc"
     break;
 
   case 269: // logic_formula: object_formula "∧" optional_superscript_natural_number_value object_formula
-#line 2198 "../../mli-root/src/database-parser.yy"
+#line 2085 "../../mli-root/src/database-parser.yy"
                                                                                             {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::infix, logical_and_oprec, yystack_[3].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::infix, logical_and_oprec, yystack_[3].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4723 "../../mli-root/src/database-parser.cc"
+#line 4754 "../../mli-root/src/database-parser.cc"
     break;
 
   case 270: // logic_formula: object_formula "⇒" optional_superscript_natural_number_value object_formula
-#line 2204 "../../mli-root/src/database-parser.yy"
+#line 2091 "../../mli-root/src/database-parser.yy"
                                                                                             {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::infix, implies_oprec, yystack_[3].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::infix, implies_oprec, yystack_[3].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4734 "../../mli-root/src/database-parser.cc"
+#line 4765 "../../mli-root/src/database-parser.cc"
     break;
 
   case 271: // logic_formula: object_formula "⇐" optional_superscript_natural_number_value object_formula
-#line 2210 "../../mli-root/src/database-parser.yy"
+#line 2097 "../../mli-root/src/database-parser.yy"
                                                                                             {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::infix, impliedby_oprec, yystack_[3].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::infix, impliedby_oprec, yystack_[3].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4745 "../../mli-root/src/database-parser.cc"
+#line 4776 "../../mli-root/src/database-parser.cc"
     break;
 
   case 272: // logic_formula: object_formula "⇔" optional_superscript_natural_number_value object_formula
-#line 2216 "../../mli-root/src/database-parser.yy"
+#line 2103 "../../mli-root/src/database-parser.yy"
                                                                                             {
       size_type k = (size_type)yystack_[1].value.as < integer > ();
 
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
-        structure::infix, equivalent_oprec, yystack_[3].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[2].value.as < std::string > (), structure::logic, metalevel_t(k),
+        structure::infix, equivalent_oprec, yystack_[3].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4756 "../../mli-root/src/database-parser.cc"
+#line 4787 "../../mli-root/src/database-parser.cc"
     break;
 
   case 273: // logic_formula: prefix_logic_formula
-#line 2222 "../../mli-root/src/database-parser.yy"
-                            { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > ();  }
-#line 4762 "../../mli-root/src/database-parser.cc"
+#line 2109 "../../mli-root/src/database-parser.yy"
+                            { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > ();  }
+#line 4793 "../../mli-root/src/database-parser.cc"
     break;
 
   case 274: // prefix_logic_formula: "prefix formula variable"
-#line 2227 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 4768 "../../mli-root/src/database-parser.cc"
+#line 2114 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 4799 "../../mli-root/src/database-parser.cc"
     break;
 
   case 275: // prefix_logic_formula: prefix_not_key prefix_logic_formula
-#line 2228 "../../mli-root/src/database-parser.yy"
+#line 2115 "../../mli-root/src/database-parser.yy"
                                               {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, "¬", structure::logic, 0_ml,
-        structure::prefix, logical_not_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, "¬", structure::logic, 0_ml,
+        structure::prefix, logical_not_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 4777 "../../mli-root/src/database-parser.cc"
+#line 4808 "../../mli-root/src/database-parser.cc"
     break;
 
   case 276: // prefix_logic_formula: prefix_or_key prefix_logic_formula prefix_logic_formula
-#line 2232 "../../mli-root/src/database-parser.yy"
+#line 2119 "../../mli-root/src/database-parser.yy"
                                                                      {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, "∨", structure::logic, 0_ml,
-        structure::infix, logical_or_oprec, yystack_[1].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, "∨", structure::logic, 0_ml,
+        structure::infix, logical_or_oprec, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4786 "../../mli-root/src/database-parser.cc"
+#line 4817 "../../mli-root/src/database-parser.cc"
     break;
 
   case 277: // prefix_logic_formula: prefix_and_key prefix_logic_formula prefix_logic_formula
-#line 2236 "../../mli-root/src/database-parser.yy"
+#line 2123 "../../mli-root/src/database-parser.yy"
                                                                       {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, "∧", structure::logic, 0_ml,
-        structure::infix, logical_and_oprec, yystack_[1].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, "∧", structure::logic, 0_ml,
+        structure::infix, logical_and_oprec, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4795 "../../mli-root/src/database-parser.cc"
+#line 4826 "../../mli-root/src/database-parser.cc"
     break;
 
   case 278: // prefix_logic_formula: prefix_implies_key prefix_logic_formula prefix_logic_formula
-#line 2240 "../../mli-root/src/database-parser.yy"
+#line 2127 "../../mli-root/src/database-parser.yy"
                                                                           {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, "⇒", structure::logic, 0_ml,
-        structure::infix, implies_oprec, yystack_[1].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, "⇒", structure::logic, 0_ml,
+        structure::infix, implies_oprec, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 4804 "../../mli-root/src/database-parser.cc"
+#line 4835 "../../mli-root/src/database-parser.cc"
     break;
 
   case 279: // prefix_logic_formula: prefix_equivalent_key prefix_logic_formula prefix_logic_formula
-#line 2244 "../../mli-root/src/database-parser.yy"
+#line 2131 "../../mli-root/src/database-parser.yy"
                                                                              {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, "⇔", structure::logic, 0_ml,
-        structure::infix, equivalent_oprec, yystack_[1].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, "⇔", structure::logic, 0_ml,
+        structure::infix, equivalent_oprec, yystack_[1].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
  }
-#line 4813 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 280: // quantizer_declaration: quantized_variable_list
-#line 2252 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4819 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 281: // quantized_variable_list: all_variable_list
-#line 2256 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4825 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 282: // quantized_variable_list: exist_variable_list
-#line 2257 "../../mli-root/src/database-parser.yy"
-                           { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4831 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 283: // all_variable_list: "∀" exclusion_set all_identifier_list
-#line 2262 "../../mli-root/src/database-parser.yy"
-                                                 {
-      auto bfp = dyn_cast<bound_formula*>(yystack_[1].value.as < ref6<unit> > ());
-      if (bfp != nullptr) {
-        variable_list& vsr = dyn_cast<variable_list&>(yystack_[0].value.as < ref6<unit> > ());
-        vsr.excluded1_.insert(bfp->excluded1_.begin(), bfp->excluded1_.end());
-      }
-      yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > ();
-    }
 #line 4844 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 284: // exist_variable_list: "∃" exclusion_set exist_identifier_list
-#line 2274 "../../mli-root/src/database-parser.yy"
-                                                   {
-      auto bfp = dyn_cast<bound_formula*>(yystack_[1].value.as < ref6<unit> > ());
+  case 280: // quantizer_declaration: quantized_variable_list
+#line 2139 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<variable_list> > () = yystack_[0].value.as < val<variable_list> > (); }
+#line 4850 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 281: // quantized_variable_list: all_variable_list
+#line 2143 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<variable_list> > () = yystack_[0].value.as < val<variable_list> > (); }
+#line 4856 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 282: // quantized_variable_list: exist_variable_list
+#line 2144 "../../mli-root/src/database-parser.yy"
+                           { yylhs.value.as < val<variable_list> > () = yystack_[0].value.as < val<variable_list> > (); }
+#line 4862 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 283: // all_variable_list: "∀" exclusion_set all_identifier_list
+#line 2149 "../../mli-root/src/database-parser.yy"
+                                                 {
+      auto bfp = dyn_cast<bound_formula*>(yystack_[1].value.as < val<variable_list> > ());
       if (bfp != nullptr) {
-        variable_list& vsr = dyn_cast<variable_list&>(yystack_[0].value.as < ref6<unit> > ());
+        variable_list& vsr = dyn_cast<variable_list&>(yystack_[0].value.as < val<variable_list> > ());
         vsr.excluded1_.insert(bfp->excluded1_.begin(), bfp->excluded1_.end());
       }
-      yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > ();
+      yylhs.value.as < val<variable_list> > () = yystack_[0].value.as < val<variable_list> > ();
     }
-#line 4857 "../../mli-root/src/database-parser.cc"
+#line 4875 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 284: // exist_variable_list: "∃" exclusion_set exist_identifier_list
+#line 2161 "../../mli-root/src/database-parser.yy"
+                                                   {
+      auto bfp = dyn_cast<bound_formula*>(yystack_[1].value.as < val<variable_list> > ());
+      if (bfp != nullptr) {
+        variable_list& vsr = dyn_cast<variable_list&>(yystack_[0].value.as < val<variable_list> > ());
+        vsr.excluded1_.insert(bfp->excluded1_.begin(), bfp->excluded1_.end());
+      }
+      yylhs.value.as < val<variable_list> > () = yystack_[0].value.as < val<variable_list> > ();
+    }
+#line 4888 "../../mli-root/src/database-parser.cc"
     break;
 
   case 285: // exclusion_set: %empty
-#line 2286 "../../mli-root/src/database-parser.yy"
+#line 2173 "../../mli-root/src/database-parser.yy"
            {}
-#line 4863 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 286: // $@19: %empty
-#line 2287 "../../mli-root/src/database-parser.yy"
-        { bound_variable_type = free_variable_context; }
-#line 4869 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 287: // exclusion_set: "ₓ" $@19 "₍" exclusion_list "₎"
-#line 2288 "../../mli-root/src/database-parser.yy"
-                               {
-      bound_variable_type = database_parser::token::exist_variable;
-      yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > ();
-    }
-#line 4878 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 288: // exclusion_list: "object variable"
-#line 2295 "../../mli-root/src/database-parser.yy"
-                       { val<bound_formula> vr(make); vr->excluded1_.insert(yystack_[0].value.as < val<variable> > ()); yylhs.value.as < ref6<unit> > () = vr; }
-#line 4884 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 289: // exclusion_list: exclusion_list "object variable"
-#line 2296 "../../mli-root/src/database-parser.yy"
-                                           {
-      val<bound_formula> vr = yystack_[1].value.as < ref6<unit> > ();
-      vr->excluded1_.insert(yystack_[0].value.as < val<variable> > ());
-      yylhs.value.as < ref6<unit> > () = vr;
-    }
 #line 4894 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 290: // all_identifier_list: "all variable"
-#line 2306 "../../mli-root/src/database-parser.yy"
-                    {
-      bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::all_);
-    }
-#line 4903 "../../mli-root/src/database-parser.cc"
+  case 286: // $@19: %empty
+#line 2174 "../../mli-root/src/database-parser.yy"
+        { bound_variable_type = free_variable_context; }
+#line 4900 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 291: // $@20: %empty
-#line 2310 "../../mli-root/src/database-parser.yy"
-                           { bound_variable_type = token::all_variable; }
+  case 287: // exclusion_set: "ₓ" $@19 "₍" exclusion_list "₎"
+#line 2175 "../../mli-root/src/database-parser.yy"
+                               {
+      bound_variable_type = database_parser::token::exist_variable;
+      yylhs.value.as < val<variable_list> > () = yystack_[1].value.as < val<variable_list> > ();
+    }
 #line 4909 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 292: // all_identifier_list: all_identifier_list $@20 "," "all variable"
-#line 2311 "../../mli-root/src/database-parser.yy"
-                          {
-      bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = yystack_[3].value.as < ref6<unit> > ();
-      dyn_cast<variable_list&>(yylhs.value.as < ref6<unit> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::all_);
-    }
-#line 4919 "../../mli-root/src/database-parser.cc"
+  case 288: // exclusion_list: "object variable"
+#line 2182 "../../mli-root/src/database-parser.yy"
+                       { val<bound_formula> vr(make); vr->excluded1_.insert(yystack_[0].value.as < val<variable> > ()); yylhs.value.as < val<variable_list> > () = vr; }
+#line 4915 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 293: // exist_identifier_list: "exist variable"
-#line 2320 "../../mli-root/src/database-parser.yy"
-                      {
-      bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::exist_);
+  case 289: // exclusion_list: exclusion_list "object variable"
+#line 2183 "../../mli-root/src/database-parser.yy"
+                                           {
+      val<bound_formula> vr = yystack_[1].value.as < val<variable_list> > ();
+      vr->excluded1_.insert(yystack_[0].value.as < val<variable> > ());
+      yylhs.value.as < val<variable_list> > () = vr;
     }
-#line 4928 "../../mli-root/src/database-parser.cc"
+#line 4925 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 294: // $@21: %empty
-#line 2324 "../../mli-root/src/database-parser.yy"
-                             { bound_variable_type = database_parser::token::exist_variable; }
+  case 290: // all_identifier_list: "all variable"
+#line 2193 "../../mli-root/src/database-parser.yy"
+                    {
+      bound_variable_type = free_variable_context;
+      yylhs.value.as < val<variable_list> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::all_);
+    }
 #line 4934 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 295: // exist_identifier_list: exist_identifier_list $@21 "," "exist variable"
-#line 2325 "../../mli-root/src/database-parser.yy"
-                            {
-      bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = yystack_[3].value.as < ref6<unit> > ();
-      dyn_cast<variable_list&>(yylhs.value.as < ref6<unit> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::exist_);
-    }
-#line 4944 "../../mli-root/src/database-parser.cc"
+  case 291: // $@20: %empty
+#line 2197 "../../mli-root/src/database-parser.yy"
+                           { bound_variable_type = token::all_variable; }
+#line 4940 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 296: // optional_in_term: %empty
-#line 2335 "../../mli-root/src/database-parser.yy"
-           { yylhs.value.as < ref6<unit> > () = val<formula>(make); }
+  case 292: // all_identifier_list: all_identifier_list $@20 "," "all variable"
+#line 2198 "../../mli-root/src/database-parser.yy"
+                          {
+      bound_variable_type = free_variable_context;
+      yylhs.value.as < val<variable_list> > () = yystack_[3].value.as < val<variable_list> > ();
+      dyn_cast<variable_list&>(yylhs.value.as < val<variable_list> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::all_);
+    }
 #line 4950 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 293: // exist_identifier_list: "exist variable"
+#line 2207 "../../mli-root/src/database-parser.yy"
+                      {
+      bound_variable_type = free_variable_context;
+      yylhs.value.as < val<variable_list> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::exist_);
+    }
+#line 4959 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 294: // $@21: %empty
+#line 2211 "../../mli-root/src/database-parser.yy"
+                             { bound_variable_type = database_parser::token::exist_variable; }
+#line 4965 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 295: // exist_identifier_list: exist_identifier_list $@21 "," "exist variable"
+#line 2212 "../../mli-root/src/database-parser.yy"
+                            {
+      bound_variable_type = free_variable_context;
+      yylhs.value.as < val<variable_list> > () = yystack_[3].value.as < val<variable_list> > ();
+      dyn_cast<variable_list&>(yylhs.value.as < val<variable_list> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::exist_);
+    }
+#line 4975 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 296: // optional_in_term: %empty
+#line 2222 "../../mli-root/src/database-parser.yy"
+           { yylhs.value.as < val<formula> > () = val<formula>(make); }
+#line 4981 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 297: // optional_in_term: "∈" term
-#line 2336 "../../mli-root/src/database-parser.yy"
-                { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4956 "../../mli-root/src/database-parser.cc"
+#line 2223 "../../mli-root/src/database-parser.yy"
+                { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 4987 "../../mli-root/src/database-parser.cc"
     break;
 
   case 298: // tuple: "(" tuple_body ")"
-#line 2343 "../../mli-root/src/database-parser.yy"
+#line 2230 "../../mli-root/src/database-parser.yy"
                           { yylhs.value.as < val<sequence> > () = yystack_[1].value.as < val<sequence> > (); }
-#line 4962 "../../mli-root/src/database-parser.cc"
+#line 4993 "../../mli-root/src/database-parser.cc"
     break;
 
   case 299: // tuple_body: term
-#line 2348 "../../mli-root/src/database-parser.yy"
+#line 2235 "../../mli-root/src/database-parser.yy"
             {
       yylhs.value.as < val<sequence> > ()->type_ = sequence::tuple;
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
     }
-#line 4971 "../../mli-root/src/database-parser.cc"
+#line 5002 "../../mli-root/src/database-parser.cc"
     break;
 
   case 300: // tuple_body: tuple_body "," term
-#line 2352 "../../mli-root/src/database-parser.yy"
+#line 2239 "../../mli-root/src/database-parser.yy"
                               {
       yylhs.value.as < val<sequence> > () = yystack_[2].value.as < val<sequence> > ();
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
     }
-#line 4980 "../../mli-root/src/database-parser.cc"
+#line 5011 "../../mli-root/src/database-parser.cc"
     break;
 
   case 301: // term: simple_term
-#line 2360 "../../mli-root/src/database-parser.yy"
-                   { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4986 "../../mli-root/src/database-parser.cc"
+#line 2247 "../../mli-root/src/database-parser.yy"
+                   { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 5017 "../../mli-root/src/database-parser.cc"
     break;
 
   case 302: // term: function_term
-#line 2361 "../../mli-root/src/database-parser.yy"
-                     { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 4992 "../../mli-root/src/database-parser.cc"
+#line 2248 "../../mli-root/src/database-parser.yy"
+                     { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 5023 "../../mli-root/src/database-parser.cc"
     break;
 
   case 303: // term: simple_term term_substitution_sequence
-#line 2362 "../../mli-root/src/database-parser.yy"
+#line 2249 "../../mli-root/src/database-parser.yy"
                                                  {
-      yylhs.value.as < ref6<unit> > () = val<substitution_formula>(make, val<substitution>(yystack_[0].value.as < ref6<unit> > ()), val<formula>(yystack_[1].value.as < ref6<unit> > ()));
+      yylhs.value.as < val<formula> > () = val<substitution_formula>(make, val<substitution>(yystack_[0].value.as < val<substitution> > ()), val<formula>(yystack_[1].value.as < val<formula> > ()));
     }
-#line 5000 "../../mli-root/src/database-parser.cc"
+#line 5031 "../../mli-root/src/database-parser.cc"
     break;
 
   case 304: // term: set_term
-#line 2365 "../../mli-root/src/database-parser.yy"
-                { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 5006 "../../mli-root/src/database-parser.cc"
+#line 2252 "../../mli-root/src/database-parser.yy"
+                { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<formula> > (); }
+#line 5037 "../../mli-root/src/database-parser.cc"
     break;
 
   case 305: // simple_term: "term constant"
-#line 2370 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<constant> > (); }
-#line 5012 "../../mli-root/src/database-parser.cc"
+#line 2257 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<constant> > (); }
+#line 5043 "../../mli-root/src/database-parser.cc"
     break;
 
   case 306: // simple_term: "natural number value"
-#line 2371 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = val<integer>(make, yystack_[0].value.as < std::pair<std::string, integer> > ().second); }
-#line 5018 "../../mli-root/src/database-parser.cc"
+#line 2258 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<formula> > () = val<integer>(make, yystack_[0].value.as < std::pair<std::string, integer> > ().second); }
+#line 5049 "../../mli-root/src/database-parser.cc"
     break;
 
   case 307: // simple_term: "integer value"
-#line 2372 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = val<integer>(make, yystack_[0].value.as < integer > ()); }
-#line 5024 "../../mli-root/src/database-parser.cc"
+#line 2259 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<formula> > () = val<integer>(make, yystack_[0].value.as < integer > ()); }
+#line 5055 "../../mli-root/src/database-parser.cc"
     break;
 
   case 308: // simple_term: term_identifier
-#line 2373 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 5030 "../../mli-root/src/database-parser.cc"
+#line 2260 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5061 "../../mli-root/src/database-parser.cc"
     break;
 
   case 309: // simple_term: "(" term ")"
-#line 2374 "../../mli-root/src/database-parser.yy"
-                       { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 5036 "../../mli-root/src/database-parser.cc"
+#line 2261 "../../mli-root/src/database-parser.yy"
+                       { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<formula> > (); }
+#line 5067 "../../mli-root/src/database-parser.cc"
     break;
 
   case 310: // term_identifier: "object variable" variable_exclusion_set
-#line 2379 "../../mli-root/src/database-parser.yy"
+#line 2266 "../../mli-root/src/database-parser.yy"
                                                     {
-      val<variable> xr = yystack_[1].value.as < val<variable> > ();
-      val<variable> vr = yystack_[0].value.as < ref6<unit> > ();
-      xr->excluded_.insert(vr->excluded_.begin(), vr->excluded_.end());
-      yylhs.value.as < ref6<unit> > () = xr;
+      yylhs.value.as < val<variable> > () = yystack_[1].value.as < val<variable> > ();
+      yylhs.value.as < val<variable> > ()->excluded_.insert(yystack_[0].value.as < variable::set > ().begin(), yystack_[0].value.as < variable::set > ().end());
     }
-#line 5047 "../../mli-root/src/database-parser.cc"
+#line 5076 "../../mli-root/src/database-parser.cc"
     break;
 
   case 311: // term_identifier: "function variable"
-#line 2385 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5053 "../../mli-root/src/database-parser.cc"
+#line 2270 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5082 "../../mli-root/src/database-parser.cc"
     break;
 
   case 312: // term_identifier: "function map variable"
-#line 2386 "../../mli-root/src/database-parser.yy"
-                              { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5059 "../../mli-root/src/database-parser.cc"
+#line 2271 "../../mli-root/src/database-parser.yy"
+                              { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5088 "../../mli-root/src/database-parser.cc"
     break;
 
   case 313: // term_identifier: "all variable"
-#line 2387 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5065 "../../mli-root/src/database-parser.cc"
+#line 2272 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5094 "../../mli-root/src/database-parser.cc"
     break;
 
   case 314: // term_identifier: "exist variable"
-#line 2388 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5071 "../../mli-root/src/database-parser.cc"
+#line 2273 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5100 "../../mli-root/src/database-parser.cc"
     break;
 
   case 315: // term_identifier: "Set variable"
-#line 2389 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5077 "../../mli-root/src/database-parser.cc"
+#line 2274 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5106 "../../mli-root/src/database-parser.cc"
     break;
 
   case 316: // term_identifier: "set variable"
-#line 2390 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5083 "../../mli-root/src/database-parser.cc"
+#line 2275 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5112 "../../mli-root/src/database-parser.cc"
     break;
 
   case 317: // term_identifier: "implicit set variable"
-#line 2391 "../../mli-root/src/database-parser.yy"
-                             { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5089 "../../mli-root/src/database-parser.cc"
+#line 2276 "../../mli-root/src/database-parser.yy"
+                             { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5118 "../../mli-root/src/database-parser.cc"
     break;
 
   case 318: // variable_exclusion_set: %empty
-#line 2396 "../../mli-root/src/database-parser.yy"
-           { yylhs.value.as < ref6<unit> > () = val<variable>(make);  }
-#line 5095 "../../mli-root/src/database-parser.cc"
+#line 2281 "../../mli-root/src/database-parser.yy"
+           { yylhs.value.as< variable::set > ().clear(); }
+#line 5124 "../../mli-root/src/database-parser.cc"
     break;
 
   case 319: // variable_exclusion_set: "ₓ" "₍" variable_exclusion_list "₎"
-#line 2397 "../../mli-root/src/database-parser.yy"
-                                            { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < ref6<unit> > (); }
-#line 5101 "../../mli-root/src/database-parser.cc"
+#line 2282 "../../mli-root/src/database-parser.yy"
+                                            { yylhs.value.as < variable::set > () = yystack_[1].value.as < variable::set > (); }
+#line 5130 "../../mli-root/src/database-parser.cc"
     break;
 
   case 320: // variable_exclusion_list: bound_variable
-#line 2402 "../../mli-root/src/database-parser.yy"
-                      { val<variable> vr(make); vr->excluded_.insert(yystack_[0].value.as < ref6<unit> > ()); yylhs.value.as < ref6<unit> > () = vr; }
-#line 5107 "../../mli-root/src/database-parser.cc"
+#line 2287 "../../mli-root/src/database-parser.yy"
+                      { yylhs.value.as < variable::set > ().emplace(yystack_[0].value.as < val<variable> > ()); }
+#line 5136 "../../mli-root/src/database-parser.cc"
     break;
 
   case 321: // variable_exclusion_list: variable_exclusion_list bound_variable
-#line 2403 "../../mli-root/src/database-parser.yy"
+#line 2288 "../../mli-root/src/database-parser.yy"
                                                    {
-      val<variable> vr = yystack_[1].value.as < ref6<unit> > ();
-      vr->excluded_.insert(yystack_[0].value.as < ref6<unit> > ());
-      yylhs.value.as < ref6<unit> > () = vr;
+      yylhs.value.as < variable::set > () = yystack_[1].value.as < variable::set > ();
+      yylhs.value.as < variable::set > ().insert(yystack_[0].value.as < val<variable> > ());
     }
-#line 5117 "../../mli-root/src/database-parser.cc"
+#line 5145 "../../mli-root/src/database-parser.cc"
     break;
 
   case 322: // bound_variable: "all variable"
-#line 2412 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5123 "../../mli-root/src/database-parser.cc"
+#line 2296 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5151 "../../mli-root/src/database-parser.cc"
     break;
 
   case 323: // bound_variable: "exist variable"
-#line 2413 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5129 "../../mli-root/src/database-parser.cc"
+#line 2297 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5157 "../../mli-root/src/database-parser.cc"
     break;
 
   case 324: // bound_variable: "Set variable"
-#line 2414 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5135 "../../mli-root/src/database-parser.cc"
+#line 2298 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5163 "../../mli-root/src/database-parser.cc"
     break;
 
   case 325: // bound_variable: "set variable"
-#line 2415 "../../mli-root/src/database-parser.yy"
-                          { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5141 "../../mli-root/src/database-parser.cc"
+#line 2299 "../../mli-root/src/database-parser.yy"
+                          { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5169 "../../mli-root/src/database-parser.cc"
     break;
 
   case 326: // bound_variable: "implicit set variable"
-#line 2416 "../../mli-root/src/database-parser.yy"
-                             { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5147 "../../mli-root/src/database-parser.cc"
+#line 2300 "../../mli-root/src/database-parser.yy"
+                             { yylhs.value.as < val<variable> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5175 "../../mli-root/src/database-parser.cc"
     break;
 
   case 327: // function_term: function_term_identifier tuple
-#line 2421 "../../mli-root/src/database-parser.yy"
+#line 2305 "../../mli-root/src/database-parser.yy"
                                          {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, val<formula>(yystack_[1].value.as < ref6<unit> > ()), val<formula>(yystack_[0].value.as < val<sequence> > ()),
+      yylhs.value.as < val<formula> > () = val<structure>(make, val<formula>(yystack_[1].value.as < val<formula> > ()), val<formula>(yystack_[0].value.as < val<sequence> > ()),
         structure::function, 0_ml, structure::postargument, precedence_t()); }
-#line 5155 "../../mli-root/src/database-parser.cc"
+#line 5183 "../../mli-root/src/database-parser.cc"
     break;
 
   case 328: // function_term: term_function_application
-#line 2424 "../../mli-root/src/database-parser.yy"
-                                 { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < ref6<unit> > (); }
-#line 5161 "../../mli-root/src/database-parser.cc"
+#line 2308 "../../mli-root/src/database-parser.yy"
+                                 { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<function_application> > (); }
+#line 5189 "../../mli-root/src/database-parser.cc"
     break;
 
   case 329: // function_term: term "!"
-#line 2425 "../../mli-root/src/database-parser.yy"
+#line 2309 "../../mli-root/src/database-parser.yy"
                    {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[0].value.as < std::string > (), structure::function, 0_ml,
-        structure::postfix, factorial_oprec, yystack_[1].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[0].value.as < std::string > (), structure::function, 0_ml,
+        structure::postfix, factorial_oprec, yystack_[1].value.as < val<formula> > ());
     }
-#line 5170 "../../mli-root/src/database-parser.cc"
+#line 5198 "../../mli-root/src/database-parser.cc"
     break;
 
   case 330: // function_term: term "+" term
-#line 2429 "../../mli-root/src/database-parser.yy"
+#line 2313 "../../mli-root/src/database-parser.yy"
                            { // $$ = val<integer_addition>(make, val<formula>($x), val<formula>($y));
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, plus_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, plus_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5179 "../../mli-root/src/database-parser.cc"
+#line 5207 "../../mli-root/src/database-parser.cc"
     break;
 
   case 331: // function_term: term "-" term
-#line 2433 "../../mli-root/src/database-parser.yy"
+#line 2317 "../../mli-root/src/database-parser.yy"
                            { // $$ = val<integer_addition>(make, val<formula>($x), val<integer_negative>(make, val<formula>($y)));
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, minus_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, minus_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5188 "../../mli-root/src/database-parser.cc"
+#line 5216 "../../mli-root/src/database-parser.cc"
     break;
 
   case 332: // function_term: "-" term
-#line 2437 "../../mli-root/src/database-parser.yy"
+#line 2321 "../../mli-root/src/database-parser.yy"
                                       { // $$ = val<integer_negative>(make, val<formula>($x)); }
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::prefix, unary_minus_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::prefix, unary_minus_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 5197 "../../mli-root/src/database-parser.cc"
+#line 5225 "../../mli-root/src/database-parser.cc"
     break;
 
   case 333: // function_term: term "⋅" term
-#line 2441 "../../mli-root/src/database-parser.yy"
+#line 2325 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, mult_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, mult_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5206 "../../mli-root/src/database-parser.cc"
+#line 5234 "../../mli-root/src/database-parser.cc"
     break;
 
   case 334: // function_term: term "/" term
-#line 2445 "../../mli-root/src/database-parser.yy"
+#line 2329 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, divide_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, divide_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5215 "../../mli-root/src/database-parser.cc"
+#line 5243 "../../mli-root/src/database-parser.cc"
     break;
 
   case 335: // set_term: "{" "}"
-#line 2453 "../../mli-root/src/database-parser.yy"
-            { yylhs.value.as < ref6<unit> > () = val<sequence>(make, sequence::member_list_set); }
-#line 5221 "../../mli-root/src/database-parser.cc"
+#line 2337 "../../mli-root/src/database-parser.yy"
+            { yylhs.value.as < val<formula> > () = val<sequence>(make, sequence::member_list_set); }
+#line 5249 "../../mli-root/src/database-parser.cc"
     break;
 
   case 336: // set_term: "∅"
-#line 2454 "../../mli-root/src/database-parser.yy"
-        { yylhs.value.as < ref6<unit> > () = val<constant>(make, "∅", constant::object); }
-#line 5227 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 337: // set_term: "{" set_member_list "}"
-#line 2455 "../../mli-root/src/database-parser.yy"
-                               { yylhs.value.as < ref6<unit> > () = yystack_[1].value.as < val<sequence> > (); }
-#line 5233 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 338: // set_term: "{" "set variable definition" optional_in_term "|" object_formula "}"
-#line 2456 "../../mli-root/src/database-parser.yy"
-                                                                                 {
-      symbol_table.pop_level();
-      yylhs.value.as < ref6<unit> > () = val<bound_formula>(make, yystack_[4].value.as < val<variable> > (), yystack_[3].value.as < ref6<unit> > (), yystack_[1].value.as < ref6<unit> > (), bound_formula::set_);
-    }
-#line 5242 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 339: // set_term: "{" "₍" implicit_set_identifier_list optional_in_term "₎" term "|" object_formula "}"
-#line 2460 "../../mli-root/src/database-parser.yy"
-                                                                                                      {
-      symbol_table.pop_level();
-      variable_list& vs = dyn_cast<variable_list&>(yystack_[6].value.as < ref6<unit> > ());
-      val<sequence> sp(make, val<formula>(yystack_[3].value.as < ref6<unit> > ()), sequence::implicit_set);
-      sp->push_back(val<formula>(yystack_[1].value.as < ref6<unit> > ()));
-      yylhs.value.as < ref6<unit> > () =
-        val<bound_formula>(make, vs, yystack_[5].value.as < ref6<unit> > (), val<formula>(sp));
-    }
+#line 2338 "../../mli-root/src/database-parser.yy"
+        { yylhs.value.as < val<formula> > () = val<constant>(make, "∅", constant::object); }
 #line 5255 "../../mli-root/src/database-parser.cc"
     break;
 
-  case 340: // set_term: term "∪" term
-#line 2468 "../../mli-root/src/database-parser.yy"
-                           {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, set_union_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+  case 337: // set_term: "{" set_member_list "}"
+#line 2339 "../../mli-root/src/database-parser.yy"
+                               { yylhs.value.as < val<formula> > () = yystack_[1].value.as < val<sequence> > (); }
+#line 5261 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 338: // set_term: "{" "set variable definition" optional_in_term "|" object_formula "}"
+#line 2340 "../../mli-root/src/database-parser.yy"
+                                                                                 {
+      symbol_table.pop_level();
+      yylhs.value.as < val<formula> > () = val<bound_formula>(make, yystack_[4].value.as < val<variable> > (), yystack_[3].value.as < val<formula> > (), yystack_[1].value.as < val<formula> > (), bound_formula::set_);
     }
-#line 5264 "../../mli-root/src/database-parser.cc"
+#line 5270 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 339: // set_term: "{" "₍" implicit_set_identifier_list optional_in_term "₎" term "|" object_formula "}"
+#line 2344 "../../mli-root/src/database-parser.yy"
+                                                                                                      {
+      symbol_table.pop_level();
+      variable_list& vs = dyn_cast<variable_list&>(yystack_[6].value.as < val<variable_list> > ());
+      val<sequence> sp(make, val<formula>(yystack_[3].value.as < val<formula> > ()), sequence::implicit_set);
+      sp->push_back(val<formula>(yystack_[1].value.as < val<formula> > ()));
+      yylhs.value.as < val<formula> > () =
+        val<bound_formula>(make, vs, yystack_[5].value.as < val<formula> > (), val<formula>(sp));
+    }
+#line 5283 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 340: // set_term: term "∪" term
+#line 2352 "../../mli-root/src/database-parser.yy"
+                           {
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, set_union_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
+    }
+#line 5292 "../../mli-root/src/database-parser.cc"
     break;
 
   case 341: // set_term: term "∩" term
-#line 2472 "../../mli-root/src/database-parser.yy"
+#line 2356 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, set_intersection_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, set_intersection_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5273 "../../mli-root/src/database-parser.cc"
+#line 5301 "../../mli-root/src/database-parser.cc"
     break;
 
   case 342: // set_term: term "∖" term
-#line 2476 "../../mli-root/src/database-parser.yy"
+#line 2360 "../../mli-root/src/database-parser.yy"
                            {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::infix, set_difference_oprec, yystack_[2].value.as < ref6<unit> > (), yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::infix, set_difference_oprec, yystack_[2].value.as < val<formula> > (), yystack_[0].value.as < val<formula> > ());
     }
-#line 5282 "../../mli-root/src/database-parser.cc"
+#line 5310 "../../mli-root/src/database-parser.cc"
     break;
 
   case 343: // set_term: "∁" term
-#line 2480 "../../mli-root/src/database-parser.yy"
+#line 2364 "../../mli-root/src/database-parser.yy"
                    {
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::prefix, set_complement_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::prefix, set_complement_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 5291 "../../mli-root/src/database-parser.cc"
+#line 5319 "../../mli-root/src/database-parser.cc"
     break;
 
   case 344: // set_term: "⋃" term
-#line 2484 "../../mli-root/src/database-parser.yy"
+#line 2368 "../../mli-root/src/database-parser.yy"
                    { /* prefix union operator  */
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::prefix, set_union_operator_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::prefix, set_union_operator_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 5300 "../../mli-root/src/database-parser.cc"
+#line 5328 "../../mli-root/src/database-parser.cc"
     break;
 
   case 345: // set_term: "∩" term
-#line 2488 "../../mli-root/src/database-parser.yy"
+#line 2372 "../../mli-root/src/database-parser.yy"
                    { /* prefix intersection operator  */
-      yylhs.value.as < ref6<unit> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
-        structure::prefix, set_intersection_operator_oprec, yystack_[0].value.as < ref6<unit> > ());
+      yylhs.value.as < val<formula> > () = val<structure>(make, yystack_[1].value.as < std::string > (), structure::function, 0_ml,
+        structure::prefix, set_intersection_operator_oprec, yystack_[0].value.as < val<formula> > ());
     }
-#line 5309 "../../mli-root/src/database-parser.cc"
+#line 5337 "../../mli-root/src/database-parser.cc"
     break;
 
   case 346: // $@22: %empty
-#line 2496 "../../mli-root/src/database-parser.yy"
+#line 2380 "../../mli-root/src/database-parser.yy"
     { symbol_table.push_level(false); bound_variable_type = database_parser::token::is_set_variable; }
-#line 5315 "../../mli-root/src/database-parser.cc"
+#line 5343 "../../mli-root/src/database-parser.cc"
     break;
 
   case 347: // implicit_set_identifier_list: $@22 "Set variable"
-#line 2497 "../../mli-root/src/database-parser.yy"
+#line 2381 "../../mli-root/src/database-parser.yy"
                        {
       bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::implicit_set);
+      yylhs.value.as < val<variable_list> > () = val<variable_list>(make, val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::implicit_set);
     }
-#line 5324 "../../mli-root/src/database-parser.cc"
+#line 5352 "../../mli-root/src/database-parser.cc"
     break;
 
   case 348: // $@23: %empty
-#line 2501 "../../mli-root/src/database-parser.yy"
+#line 2385 "../../mli-root/src/database-parser.yy"
                                     { bound_variable_type = database_parser::token::is_set_variable; }
-#line 5330 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 349: // implicit_set_identifier_list: implicit_set_identifier_list $@23 "," "Set variable"
-#line 2502 "../../mli-root/src/database-parser.yy"
-                             {
-      bound_variable_type = free_variable_context;
-      yylhs.value.as < ref6<unit> > () = yystack_[3].value.as < ref6<unit> > ();
-      dyn_cast<variable_list&>(yylhs.value.as < ref6<unit> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::implicit_set);
-    }
-#line 5340 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 350: // set_member_list: term
-#line 2511 "../../mli-root/src/database-parser.yy"
-            {
-      yylhs.value.as < val<sequence> > ()->type_ = sequence::member_list_set;
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
-    }
-#line 5349 "../../mli-root/src/database-parser.cc"
-    break;
-
-  case 351: // set_member_list: set_member_list "," term
-#line 2515 "../../mli-root/src/database-parser.yy"
-                                   {
-      yylhs.value.as < val<sequence> > () = yystack_[2].value.as < val<sequence> > ();
-      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < ref6<unit> > ());
-    }
 #line 5358 "../../mli-root/src/database-parser.cc"
     break;
 
+  case 349: // implicit_set_identifier_list: implicit_set_identifier_list $@23 "," "Set variable"
+#line 2386 "../../mli-root/src/database-parser.yy"
+                             {
+      bound_variable_type = free_variable_context;
+      yylhs.value.as < val<variable_list> > () = yystack_[3].value.as < val<variable_list> > ();
+      dyn_cast<variable_list&>(yylhs.value.as < val<variable_list> > ()).push_back(val<variable>(yystack_[0].value.as < val<variable> > ()), bound_formula::implicit_set);
+    }
+#line 5368 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 350: // set_member_list: term
+#line 2395 "../../mli-root/src/database-parser.yy"
+            {
+      yylhs.value.as < val<sequence> > () = val<sequence>();
+      yylhs.value.as < val<sequence> > ()->type_ = sequence::member_list_set;
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
+    }
+#line 5378 "../../mli-root/src/database-parser.cc"
+    break;
+
+  case 351: // set_member_list: set_member_list "," term
+#line 2400 "../../mli-root/src/database-parser.yy"
+                                   {
+      yylhs.value.as < val<sequence> > () = yystack_[2].value.as < val<sequence> > ();
+      yylhs.value.as < val<sequence> > ()->push_back(yystack_[0].value.as < val<formula> > ());
+    }
+#line 5387 "../../mli-root/src/database-parser.cc"
+    break;
+
   case 352: // function_term_identifier: "function constant"
-#line 2523 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<constant> > (); }
-#line 5364 "../../mli-root/src/database-parser.cc"
+#line 2408 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<constant> > (); }
+#line 5393 "../../mli-root/src/database-parser.cc"
     break;
 
   case 353: // function_term_identifier: "function variable"
-#line 2524 "../../mli-root/src/database-parser.yy"
-                         { yylhs.value.as < ref6<unit> > () = yystack_[0].value.as < val<variable> > (); }
-#line 5370 "../../mli-root/src/database-parser.cc"
+#line 2409 "../../mli-root/src/database-parser.yy"
+                         { yylhs.value.as < val<formula> > () = yystack_[0].value.as < val<variable> > (); }
+#line 5399 "../../mli-root/src/database-parser.cc"
     break;
 
 
-#line 5374 "../../mli-root/src/database-parser.cc"
+#line 5403 "../../mli-root/src/database-parser.cc"
 
             default:
               break;
@@ -6663,42 +6692,42 @@ namespace mli {
   const short
   database_parser::yyrline_[] =
   {
-       0,   782,   782,   783,   784,   793,   794,   799,   799,   804,
-     805,   812,   813,   814,   819,   828,   829,   836,   837,   842,
-     847,   852,   861,   862,   869,   878,   881,   881,   884,   889,
-     892,   892,   895,   901,   900,   919,   920,   925,   926,   930,
-     942,   943,   948,   949,   955,   954,   959,   958,   966,   967,
-     972,   973,   974,   979,   980,   990,   991,   992,   994,  1000,
-     999,  1005,  1007,  1006,  1019,  1018,  1035,  1034,  1044,  1043,
-    1053,  1054,  1055,  1060,  1071,  1081,  1091,  1092,  1092,  1106,
-    1111,  1116,  1125,  1126,  1131,  1139,  1170,  1185,  1185,  1189,
-    1200,  1205,  1215,  1226,  1227,  1232,  1233,  1241,  1244,  1252,
-    1253,  1255,  1259,  1263,  1272,  1274,  1282,  1285,  1288,  1301,
-    1315,  1320,  1330,  1344,  1344,  1386,  1387,  1431,  1432,  1439,
-    1444,  1445,  1450,  1451,  1452,  1457,  1458,  1469,  1470,  1469,
-    1504,  1505,  1510,  1525,  1526,  1531,  1542,  1553,  1568,  1569,
-    1570,  1575,  1579,  1592,  1596,  1609,  1619,  1627,  1628,  1633,
-    1634,  1635,  1638,  1641,  1644,  1712,  1773,  1775,  1776,  1782,
-    1783,  1784,  1785,  1789,  1790,  1803,  1815,  1816,  1828,  1840,
-    1841,  1852,  1857,  1867,  1868,  1869,  1873,  1874,  1886,  1899,
-    1900,  1911,  1916,  1925,  1926,  1931,  1932,  1944,  1947,  1950,
-    1953,  1956,  1959,  1963,  1971,  1976,  1977,  1980,  1983,  1986,
-    1993,  1997,  2005,  2010,  2014,  2022,  2023,  2026,  2027,  2028,
-    2029,  2030,  2035,  2046,  2047,  2052,  2053,  2054,  2059,  2060,
-    2061,  2062,  2063,  2068,  2069,  2070,  2075,  2082,  2089,  2100,
-    2101,  2102,  2103,  2104,  2110,  2111,  2115,  2116,  2117,  2118,
-    2124,  2125,  2126,  2129,  2130,  2133,  2134,  2135,  2136,  2137,
-    2138,  2139,  2140,  2142,  2143,  2144,  2145,  2146,  2147,  2148,
-    2149,  2148,  2159,  2167,  2168,  2173,  2174,  2186,  2192,  2198,
-    2204,  2210,  2216,  2222,  2227,  2228,  2232,  2236,  2240,  2244,
-    2252,  2256,  2257,  2262,  2274,  2286,  2287,  2287,  2295,  2296,
-    2306,  2310,  2310,  2320,  2324,  2324,  2335,  2336,  2343,  2348,
-    2352,  2360,  2361,  2362,  2365,  2370,  2371,  2372,  2373,  2374,
-    2379,  2385,  2386,  2387,  2388,  2389,  2390,  2391,  2396,  2397,
-    2402,  2403,  2412,  2413,  2414,  2415,  2416,  2421,  2424,  2425,
-    2429,  2433,  2437,  2441,  2445,  2453,  2454,  2455,  2456,  2460,
-    2468,  2472,  2476,  2480,  2484,  2488,  2496,  2496,  2501,  2501,
-    2511,  2515,  2523,  2524
+       0,   781,   781,   782,   783,   792,   793,   798,   798,   803,
+     804,   809,   810,   811,   816,   821,   822,   827,   828,   833,
+     834,   835,   840,   841,   846,   851,   854,   854,   857,   862,
+     865,   865,   868,   874,   873,   892,   893,   898,   899,   903,
+     915,   916,   921,   922,   928,   927,   932,   931,   939,   940,
+     945,   946,   947,   952,   953,   963,   964,   965,   967,   973,
+     972,   978,   980,   979,   992,   991,  1008,  1007,  1017,  1016,
+    1026,  1027,  1028,  1033,  1044,  1054,  1064,  1065,  1065,  1079,
+    1084,  1089,  1098,  1099,  1104,  1112,  1143,  1158,  1158,  1162,
+    1173,  1178,  1188,  1199,  1200,  1205,  1206,  1214,  1217,  1225,
+    1226,  1228,  1232,  1236,  1245,  1247,  1255,  1258,  1261,  1274,
+    1288,  1293,  1303,  1317,  1317,  1359,  1360,  1404,  1405,  1412,
+    1417,  1418,  1423,  1424,  1425,  1430,  1431,  1442,  1443,  1442,
+    1477,  1478,  1483,  1498,  1499,  1504,  1515,  1526,  1541,  1542,
+    1543,  1548,  1552,  1565,  1569,  1582,  1592,  1600,  1601,  1606,
+    1607,  1608,  1611,  1614,  1617,  1680,  1736,  1738,  1739,  1745,
+    1746,  1747,  1748,  1752,  1753,  1758,  1763,  1766,  1770,  1775,
+    1776,  1780,  1781,  1786,  1787,  1788,  1792,  1793,  1798,  1804,
+    1805,  1809,  1810,  1815,  1816,  1821,  1822,  1834,  1837,  1840,
+    1843,  1846,  1849,  1853,  1861,  1866,  1867,  1870,  1873,  1876,
+    1883,  1887,  1895,  1900,  1904,  1912,  1913,  1914,  1915,  1916,
+    1917,  1918,  1923,  1934,  1935,  1940,  1941,  1942,  1947,  1948,
+    1949,  1950,  1951,  1956,  1957,  1958,  1963,  1970,  1977,  1988,
+    1989,  1990,  1991,  1992,  1998,  1999,  2003,  2004,  2005,  2006,
+    2012,  2013,  2014,  2017,  2018,  2021,  2022,  2023,  2024,  2025,
+    2026,  2027,  2028,  2030,  2031,  2032,  2033,  2034,  2035,  2036,
+    2037,  2036,  2047,  2054,  2055,  2060,  2061,  2073,  2079,  2085,
+    2091,  2097,  2103,  2109,  2114,  2115,  2119,  2123,  2127,  2131,
+    2139,  2143,  2144,  2149,  2161,  2173,  2174,  2174,  2182,  2183,
+    2193,  2197,  2197,  2207,  2211,  2211,  2222,  2223,  2230,  2235,
+    2239,  2247,  2248,  2249,  2252,  2257,  2258,  2259,  2260,  2261,
+    2266,  2270,  2271,  2272,  2273,  2274,  2275,  2276,  2281,  2282,
+    2287,  2288,  2296,  2297,  2298,  2299,  2300,  2305,  2308,  2309,
+    2313,  2317,  2321,  2325,  2329,  2337,  2338,  2339,  2340,  2344,
+    2352,  2356,  2360,  2364,  2368,  2372,  2380,  2380,  2385,  2385,
+    2395,  2400,  2408,  2409
   };
 
   void
@@ -6793,9 +6822,9 @@ namespace mli {
 
 #line 25 "../../mli-root/src/database-parser.yy"
 } // mli
-#line 6797 "../../mli-root/src/database-parser.cc"
+#line 6826 "../../mli-root/src/database-parser.cc"
 
-#line 2528 "../../mli-root/src/database-parser.yy"
+#line 2413 "../../mli-root/src/database-parser.yy"
 
 
   extern std::istream::pos_type line_position;

@@ -56,8 +56,6 @@
   #include "location-type.hh"
 
 
-  // #define YYERROR_VERBOSE 1
-
   #ifndef yyFlexLexer
     #define yyFlexLexer mliFlexLexer
 
@@ -72,7 +70,7 @@
   } // namespace mli
 
 
-#line 76 "../../mli-root/src/database-parser.hh"
+#line 74 "../../mli-root/src/database-parser.hh"
 
 
 # include <cstdlib> // std::abort
@@ -216,7 +214,7 @@
 
 #line 25 "../../mli-root/src/database-parser.yy"
 namespace mli {
-#line 220 "../../mli-root/src/database-parser.hh"
+#line 218 "../../mli-root/src/database-parser.hh"
 
 
 
@@ -420,121 +418,37 @@ namespace mli {
       // optional_superscript_natural_number_value
       char dummy1[sizeof (integer)];
 
-      // metaformula_substitution_sequence
-      // substitution_for_metaformula
-      // metaformula_substitution
-      // formula_substitution_sequence
-      // substitution_for_formula
-      // formula_substitution
-      // term_substitution_sequence
-      // term_substitution
-      // predicate_function_application
-      // term_function_application
-      // theory
-      // include_theories
-      // include_theory
-      // theory_body
-      // formal_system
-      // formal_system_body
-      // formal_system_body_item
-      // theory_body_list
-      // theory_body_item
-      // postulate
-      // conjecture
-      // theorem
-      // theorem_statement
-      // proof
-      // $@12
-      // compound-proof
-      // proof_head
-      // proof_lines
-      // proof_line
-      // proof_of_conclusion
-      // find_statement
-      // find_statement_list
       // find_statement_sequence
       // find_definition_sequence
+      char dummy2[sizeof (ref2<sequence_database>)];
+
+      // find_statement_list
+      char dummy3[sizeof (ref3<sublevel_database>)];
+
+      // theorem
       // find_statement_item
       // find_statement_name
       // @14
-      // statement
-      // definition_statement
-      // identifier_declaration
-      // declarator_list
-      // declarator_identifier_list
-      // identifier_function_list
-      // identifier_function_name
-      // identifier_constant_list
-      // identifier_constant_name
-      // identifier_variable_list
-      // identifier_variable_name
-      // definition
-      // metaformula_definition
-      // object_formula_definition
-      // term_definition
-      // metaformula
-      // pure_metaformula
-      // optional_varied_variable_matrix
-      // varied_variable_conclusions
-      // varied_variable_conclusion
-      // varied_variable_premises
+      char dummy4[sizeof (ref4<statement>)];
+
+      // find_statement
+      char dummy5[sizeof (ref5<level_database>)];
+
       // varied_variable_premise
-      // varied_variable_set
-      // varied_variable
-      // optional_varied_in_reduction_variable_sequence
-      // varied_in_reduction_variable_conclusions
       // varied_in_reduction_variable_conclusion
-      // varied_in_reduction_variable_set
-      // varied_in_reduction_variable
-      // simple_metaformula
-      // atomic_metaformula
-      // special_metaformula
-      // meta_object_free
-      // metapredicate
-      // metapredicate_function
-      // object_formula
-      // hoare_triple
-      // code_statement
-      // code_sequence
-      // code_term
-      // very_simple_formula
-      // quantized_formula
-      // simple_formula
-      // quantized_body
-      // atomic_formula
-      // predicate
-      // predicate_expression
-      // logic_formula
-      // prefix_logic_formula
-      // quantizer_declaration
-      // quantized_variable_list
-      // all_variable_list
-      // exist_variable_list
-      // exclusion_set
-      // exclusion_list
-      // all_identifier_list
-      // exist_identifier_list
-      // optional_in_term
-      // term
-      // simple_term
-      // term_identifier
-      // variable_exclusion_set
-      // variable_exclusion_list
-      // bound_variable
-      // function_term
-      // set_term
-      // implicit_set_identifier_list
-      // function_term_identifier
-      char dummy2[sizeof (ref6<unit>)];
+      char dummy6[sizeof (std::pair<size_type, variable::set>)];
+
+      // varied_variable_conclusion
+      char dummy7[sizeof (std::pair<size_type, varied_sequence_type>)];
 
       // end_theory_name
-      char dummy3[sizeof (std::pair<std::string, bool>)];
+      char dummy8[sizeof (std::pair<std::string, bool>)];
 
       // "natural number value"
-      char dummy4[sizeof (std::pair<std::string, integer>)];
+      char dummy9[sizeof (std::pair<std::string, integer>)];
 
       // theorem_head
-      char dummy5[sizeof (std::pair<theorem::type, std::string>)];
+      char dummy10[sizeof (std::pair<theorem::type, std::string>)];
 
       // "result"
       // "name"
@@ -583,34 +497,93 @@ namespace mli {
       // statement_label
       // subproof_statement
       // optional-result
-      char dummy6[sizeof (std::string)];
+      char dummy11[sizeof (std::string)];
 
       // "theorem"
-      char dummy7[sizeof (theorem::type)];
+      char dummy12[sizeof (theorem::type)];
+
+      // definition
+      // metaformula_definition
+      // object_formula_definition
+      // term_definition
+      char dummy13[sizeof (val<abbreviation>)];
+
+      // quantized_formula
+      char dummy14[sizeof (val<bound_formula>)];
 
       // "predicate constant"
       // "atom constant"
       // "function constant"
       // "term constant"
-      char dummy8[sizeof (val<constant>)];
+      char dummy15[sizeof (val<constant>)];
 
       // definition_labelstatement
-      char dummy9[sizeof (val<definition>)];
+      char dummy16[sizeof (val<definition>)];
+
+      // metaformula_substitution
+      // formula_substitution
+      // term_substitution
+      char dummy17[sizeof (val<explicit_substitution>)];
 
       // "metapredicate constant"
+      // statement
+      // definition_statement
+      // metaformula
+      // pure_metaformula
+      // simple_metaformula
+      // atomic_metaformula
+      // special_metaformula
+      // metapredicate
       // metapredicate_argument
+      // object_formula
+      // hoare_triple
+      // code_statement
+      // code_sequence
+      // code_term
+      // very_simple_formula
+      // simple_formula
+      // quantized_body
+      // atomic_formula
+      // predicate
       // predicate_identifier
-      char dummy10[sizeof (val<formula>)];
+      // logic_formula
+      // prefix_logic_formula
+      // optional_in_term
+      // term
+      // simple_term
+      // function_term
+      // set_term
+      // function_term_identifier
+      char dummy18[sizeof (val<formula>)];
 
       // "function"
       // "predicate"
-      char dummy11[sizeof (val<function>)];
+      char dummy19[sizeof (val<function>)];
+
+      // predicate_function_application
+      // term_function_application
+      char dummy20[sizeof (val<function_application>)];
 
       // metapredicate_argument_body
       // tuple
       // tuple_body
       // set_member_list
-      char dummy12[sizeof (val<sequence>)];
+      char dummy21[sizeof (val<sequence>)];
+
+      // metapredicate_function
+      // predicate_expression
+      char dummy22[sizeof (val<structure>)];
+
+      // metaformula_substitution_sequence
+      // substitution_for_metaformula
+      // formula_substitution_sequence
+      // substitution_for_formula
+      // term_substitution_sequence
+      char dummy23[sizeof (val<substitution>)];
+
+      // postulate
+      // conjecture
+      char dummy24[sizeof (val<supposition>)];
 
       // "metaformula variable"
       // "object formula variable"
@@ -627,7 +600,38 @@ namespace mli {
       // "set variable"
       // "set variable definition"
       // "implicit set variable"
-      char dummy13[sizeof (val<variable>)];
+      // varied_variable
+      // varied_in_reduction_variable
+      // meta_object_free
+      // term_identifier
+      // bound_variable
+      char dummy25[sizeof (val<variable>)];
+
+      // quantizer_declaration
+      // quantized_variable_list
+      // all_variable_list
+      // exist_variable_list
+      // exclusion_set
+      // exclusion_list
+      // all_identifier_list
+      // exist_identifier_list
+      // implicit_set_identifier_list
+      char dummy26[sizeof (val<variable_list>)];
+
+      // varied_variable_set
+      // varied_in_reduction_variable_set
+      // variable_exclusion_set
+      // variable_exclusion_list
+      char dummy27[sizeof (variable::set)];
+
+      // varied_variable_premises
+      // optional_varied_in_reduction_variable_sequence
+      // varied_in_reduction_variable_conclusions
+      char dummy28[sizeof (varied_sequence_type)];
+
+      // optional_varied_variable_matrix
+      // varied_variable_conclusions
+      char dummy29[sizeof (varied_type)];
     };
 
     /// The size of the largest semantic type.
@@ -1193,112 +1197,33 @@ namespace mli {
         value.move< integer > (std::move (that.value));
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.move< ref2<sequence_database> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.move< ref3<sublevel_database> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.move< ref4<statement> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.move< ref5<level_database> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.move< ref6<unit> > (std::move (that.value));
+        value.move< std::pair<size_type, variable::set> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.move< std::pair<size_type, varied_sequence_type> > (std::move (that.value));
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1367,6 +1292,17 @@ namespace mli {
         value.move< theorem::type > (std::move (that.value));
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.move< val<abbreviation> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.move< val<bound_formula> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1378,9 +1314,41 @@ namespace mli {
         value.move< val<definition> > (std::move (that.value));
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.move< val<explicit_substitution> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.move< val<formula> > (std::move (that.value));
         break;
 
@@ -1389,11 +1357,34 @@ namespace mli {
         value.move< val<function> > (std::move (that.value));
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.move< val<function_application> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.move< val<sequence> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.move< val<structure> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.move< val<substitution> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.move< val<supposition> > (std::move (that.value));
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1411,7 +1402,42 @@ namespace mli {
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.move< val<variable> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.move< val<variable_list> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.move< variable::set > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.move< varied_sequence_type > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.move< varied_type > (std::move (that.value));
         break;
 
       default:
@@ -1452,13 +1478,83 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
-      basic_symbol (typename Base::kind_type t, ref6<unit>&& v, location_type&& l)
+      basic_symbol (typename Base::kind_type t, ref2<sequence_database>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
         , location (std::move (l))
       {}
 #else
-      basic_symbol (typename Base::kind_type t, const ref6<unit>& v, const location_type& l)
+      basic_symbol (typename Base::kind_type t, const ref2<sequence_database>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, ref3<sublevel_database>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const ref3<sublevel_database>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, ref4<statement>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const ref4<statement>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, ref5<level_database>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const ref5<level_database>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, std::pair<size_type, variable::set>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const std::pair<size_type, variable::set>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, std::pair<size_type, varied_sequence_type>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const std::pair<size_type, varied_sequence_type>& v, const location_type& l)
         : Base (t)
         , value (v)
         , location (l)
@@ -1536,6 +1632,34 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<abbreviation>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<abbreviation>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<bound_formula>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<bound_formula>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, val<constant>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1557,6 +1681,20 @@ namespace mli {
       {}
 #else
       basic_symbol (typename Base::kind_type t, const val<definition>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<explicit_substitution>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<explicit_substitution>& v, const location_type& l)
         : Base (t)
         , value (v)
         , location (l)
@@ -1592,6 +1730,20 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<function_application>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<function_application>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, val<sequence>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1606,6 +1758,48 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<structure>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<structure>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<substitution>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<substitution>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<supposition>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<supposition>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, val<variable>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1613,6 +1807,62 @@ namespace mli {
       {}
 #else
       basic_symbol (typename Base::kind_type t, const val<variable>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<variable_list>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<variable_list>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, variable::set&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const variable::set& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, varied_sequence_type&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const varied_sequence_type& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, varied_type&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const varied_type& v, const location_type& l)
         : Base (t)
         , value (v)
         , location (l)
@@ -1652,112 +1902,33 @@ switch (yykind)
         value.template destroy< integer > ();
         break;
 
-      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
-      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
-      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
-      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
-      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
-      case symbol_kind::S_formula_substitution: // formula_substitution
-      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
-      case symbol_kind::S_term_substitution: // term_substitution
-      case symbol_kind::S_predicate_function_application: // predicate_function_application
-      case symbol_kind::S_term_function_application: // term_function_application
-      case symbol_kind::S_theory: // theory
-      case symbol_kind::S_include_theories: // include_theories
-      case symbol_kind::S_include_theory: // include_theory
-      case symbol_kind::S_theory_body: // theory_body
-      case symbol_kind::S_formal_system: // formal_system
-      case symbol_kind::S_formal_system_body: // formal_system_body
-      case symbol_kind::S_formal_system_body_item: // formal_system_body_item
-      case symbol_kind::S_theory_body_list: // theory_body_list
-      case symbol_kind::S_theory_body_item: // theory_body_item
-      case symbol_kind::S_postulate: // postulate
-      case symbol_kind::S_conjecture: // conjecture
-      case symbol_kind::S_theorem: // theorem
-      case symbol_kind::S_theorem_statement: // theorem_statement
-      case symbol_kind::S_proof: // proof
-      case symbol_kind::S_200_12: // $@12
-      case symbol_kind::S_201_compound_proof: // compound-proof
-      case symbol_kind::S_proof_head: // proof_head
-      case symbol_kind::S_proof_lines: // proof_lines
-      case symbol_kind::S_proof_line: // proof_line
-      case symbol_kind::S_proof_of_conclusion: // proof_of_conclusion
-      case symbol_kind::S_find_statement: // find_statement
-      case symbol_kind::S_find_statement_list: // find_statement_list
       case symbol_kind::S_find_statement_sequence: // find_statement_sequence
       case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.template destroy< ref2<sequence_database> > ();
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.template destroy< ref3<sublevel_database> > ();
+        break;
+
+      case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
-      case symbol_kind::S_statement: // statement
-      case symbol_kind::S_definition_statement: // definition_statement
-      case symbol_kind::S_identifier_declaration: // identifier_declaration
-      case symbol_kind::S_declarator_list: // declarator_list
-      case symbol_kind::S_declarator_identifier_list: // declarator_identifier_list
-      case symbol_kind::S_identifier_function_list: // identifier_function_list
-      case symbol_kind::S_identifier_function_name: // identifier_function_name
-      case symbol_kind::S_identifier_constant_list: // identifier_constant_list
-      case symbol_kind::S_identifier_constant_name: // identifier_constant_name
-      case symbol_kind::S_identifier_variable_list: // identifier_variable_list
-      case symbol_kind::S_identifier_variable_name: // identifier_variable_name
-      case symbol_kind::S_definition: // definition
-      case symbol_kind::S_metaformula_definition: // metaformula_definition
-      case symbol_kind::S_object_formula_definition: // object_formula_definition
-      case symbol_kind::S_term_definition: // term_definition
-      case symbol_kind::S_metaformula: // metaformula
-      case symbol_kind::S_pure_metaformula: // pure_metaformula
-      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
-      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
-      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
-      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+        value.template destroy< ref4<statement> > ();
+        break;
+
+      case symbol_kind::S_find_statement: // find_statement
+        value.template destroy< ref5<level_database> > ();
+        break;
+
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
-      case symbol_kind::S_varied_variable_set: // varied_variable_set
-      case symbol_kind::S_varied_variable: // varied_variable
-      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
-      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
       case symbol_kind::S_varied_in_reduction_variable_conclusion: // varied_in_reduction_variable_conclusion
-      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
-      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
-      case symbol_kind::S_simple_metaformula: // simple_metaformula
-      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
-      case symbol_kind::S_special_metaformula: // special_metaformula
-      case symbol_kind::S_meta_object_free: // meta_object_free
-      case symbol_kind::S_metapredicate: // metapredicate
-      case symbol_kind::S_metapredicate_function: // metapredicate_function
-      case symbol_kind::S_object_formula: // object_formula
-      case symbol_kind::S_hoare_triple: // hoare_triple
-      case symbol_kind::S_code_statement: // code_statement
-      case symbol_kind::S_code_sequence: // code_sequence
-      case symbol_kind::S_code_term: // code_term
-      case symbol_kind::S_very_simple_formula: // very_simple_formula
-      case symbol_kind::S_quantized_formula: // quantized_formula
-      case symbol_kind::S_simple_formula: // simple_formula
-      case symbol_kind::S_quantized_body: // quantized_body
-      case symbol_kind::S_atomic_formula: // atomic_formula
-      case symbol_kind::S_predicate: // predicate
-      case symbol_kind::S_predicate_expression: // predicate_expression
-      case symbol_kind::S_logic_formula: // logic_formula
-      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
-      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
-      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
-      case symbol_kind::S_all_variable_list: // all_variable_list
-      case symbol_kind::S_exist_variable_list: // exist_variable_list
-      case symbol_kind::S_exclusion_set: // exclusion_set
-      case symbol_kind::S_exclusion_list: // exclusion_list
-      case symbol_kind::S_all_identifier_list: // all_identifier_list
-      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
-      case symbol_kind::S_optional_in_term: // optional_in_term
-      case symbol_kind::S_term: // term
-      case symbol_kind::S_simple_term: // simple_term
-      case symbol_kind::S_term_identifier: // term_identifier
-      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
-      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
-      case symbol_kind::S_bound_variable: // bound_variable
-      case symbol_kind::S_function_term: // function_term
-      case symbol_kind::S_set_term: // set_term
-      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
-      case symbol_kind::S_function_term_identifier: // function_term_identifier
-        value.template destroy< ref6<unit> > ();
+        value.template destroy< std::pair<size_type, variable::set> > ();
+        break;
+
+      case symbol_kind::S_varied_variable_conclusion: // varied_variable_conclusion
+        value.template destroy< std::pair<size_type, varied_sequence_type> > ();
         break;
 
       case symbol_kind::S_end_theory_name: // end_theory_name
@@ -1826,6 +1997,17 @@ switch (yykind)
         value.template destroy< theorem::type > ();
         break;
 
+      case symbol_kind::S_definition: // definition
+      case symbol_kind::S_metaformula_definition: // metaformula_definition
+      case symbol_kind::S_object_formula_definition: // object_formula_definition
+      case symbol_kind::S_term_definition: // term_definition
+        value.template destroy< val<abbreviation> > ();
+        break;
+
+      case symbol_kind::S_quantized_formula: // quantized_formula
+        value.template destroy< val<bound_formula> > ();
+        break;
+
       case symbol_kind::S_predicate_constant: // "predicate constant"
       case symbol_kind::S_atom_constant: // "atom constant"
       case symbol_kind::S_function_constant: // "function constant"
@@ -1837,9 +2019,41 @@ switch (yykind)
         value.template destroy< val<definition> > ();
         break;
 
+      case symbol_kind::S_metaformula_substitution: // metaformula_substitution
+      case symbol_kind::S_formula_substitution: // formula_substitution
+      case symbol_kind::S_term_substitution: // term_substitution
+        value.template destroy< val<explicit_substitution> > ();
+        break;
+
       case symbol_kind::S_metapredicate_constant: // "metapredicate constant"
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_definition_statement: // definition_statement
+      case symbol_kind::S_metaformula: // metaformula
+      case symbol_kind::S_pure_metaformula: // pure_metaformula
+      case symbol_kind::S_simple_metaformula: // simple_metaformula
+      case symbol_kind::S_atomic_metaformula: // atomic_metaformula
+      case symbol_kind::S_special_metaformula: // special_metaformula
+      case symbol_kind::S_metapredicate: // metapredicate
       case symbol_kind::S_metapredicate_argument: // metapredicate_argument
+      case symbol_kind::S_object_formula: // object_formula
+      case symbol_kind::S_hoare_triple: // hoare_triple
+      case symbol_kind::S_code_statement: // code_statement
+      case symbol_kind::S_code_sequence: // code_sequence
+      case symbol_kind::S_code_term: // code_term
+      case symbol_kind::S_very_simple_formula: // very_simple_formula
+      case symbol_kind::S_simple_formula: // simple_formula
+      case symbol_kind::S_quantized_body: // quantized_body
+      case symbol_kind::S_atomic_formula: // atomic_formula
+      case symbol_kind::S_predicate: // predicate
       case symbol_kind::S_predicate_identifier: // predicate_identifier
+      case symbol_kind::S_logic_formula: // logic_formula
+      case symbol_kind::S_prefix_logic_formula: // prefix_logic_formula
+      case symbol_kind::S_optional_in_term: // optional_in_term
+      case symbol_kind::S_term: // term
+      case symbol_kind::S_simple_term: // simple_term
+      case symbol_kind::S_function_term: // function_term
+      case symbol_kind::S_set_term: // set_term
+      case symbol_kind::S_function_term_identifier: // function_term_identifier
         value.template destroy< val<formula> > ();
         break;
 
@@ -1848,11 +2062,34 @@ switch (yykind)
         value.template destroy< val<function> > ();
         break;
 
+      case symbol_kind::S_predicate_function_application: // predicate_function_application
+      case symbol_kind::S_term_function_application: // term_function_application
+        value.template destroy< val<function_application> > ();
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
       case symbol_kind::S_set_member_list: // set_member_list
         value.template destroy< val<sequence> > ();
+        break;
+
+      case symbol_kind::S_metapredicate_function: // metapredicate_function
+      case symbol_kind::S_predicate_expression: // predicate_expression
+        value.template destroy< val<structure> > ();
+        break;
+
+      case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
+      case symbol_kind::S_substitution_for_metaformula: // substitution_for_metaformula
+      case symbol_kind::S_formula_substitution_sequence: // formula_substitution_sequence
+      case symbol_kind::S_substitution_for_formula: // substitution_for_formula
+      case symbol_kind::S_term_substitution_sequence: // term_substitution_sequence
+        value.template destroy< val<substitution> > ();
+        break;
+
+      case symbol_kind::S_postulate: // postulate
+      case symbol_kind::S_conjecture: // conjecture
+        value.template destroy< val<supposition> > ();
         break;
 
       case symbol_kind::S_metaformula_variable: // "metaformula variable"
@@ -1870,7 +2107,42 @@ switch (yykind)
       case symbol_kind::S_set_variable: // "set variable"
       case symbol_kind::S_set_variable_definition: // "set variable definition"
       case symbol_kind::S_implicit_set_variable: // "implicit set variable"
+      case symbol_kind::S_varied_variable: // varied_variable
+      case symbol_kind::S_varied_in_reduction_variable: // varied_in_reduction_variable
+      case symbol_kind::S_meta_object_free: // meta_object_free
+      case symbol_kind::S_term_identifier: // term_identifier
+      case symbol_kind::S_bound_variable: // bound_variable
         value.template destroy< val<variable> > ();
+        break;
+
+      case symbol_kind::S_quantizer_declaration: // quantizer_declaration
+      case symbol_kind::S_quantized_variable_list: // quantized_variable_list
+      case symbol_kind::S_all_variable_list: // all_variable_list
+      case symbol_kind::S_exist_variable_list: // exist_variable_list
+      case symbol_kind::S_exclusion_set: // exclusion_set
+      case symbol_kind::S_exclusion_list: // exclusion_list
+      case symbol_kind::S_all_identifier_list: // all_identifier_list
+      case symbol_kind::S_exist_identifier_list: // exist_identifier_list
+      case symbol_kind::S_implicit_set_identifier_list: // implicit_set_identifier_list
+        value.template destroy< val<variable_list> > ();
+        break;
+
+      case symbol_kind::S_varied_variable_set: // varied_variable_set
+      case symbol_kind::S_varied_in_reduction_variable_set: // varied_in_reduction_variable_set
+      case symbol_kind::S_variable_exclusion_set: // variable_exclusion_set
+      case symbol_kind::S_variable_exclusion_list: // variable_exclusion_list
+        value.template destroy< variable::set > ();
+        break;
+
+      case symbol_kind::S_varied_variable_premises: // varied_variable_premises
+      case symbol_kind::S_optional_varied_in_reduction_variable_sequence: // optional_varied_in_reduction_variable_sequence
+      case symbol_kind::S_varied_in_reduction_variable_conclusions: // varied_in_reduction_variable_conclusions
+        value.template destroy< varied_sequence_type > ();
+        break;
+
+      case symbol_kind::S_optional_varied_variable_matrix: // optional_varied_variable_matrix
+      case symbol_kind::S_varied_variable_conclusions: // varied_variable_conclusions
+        value.template destroy< varied_type > ();
         break;
 
       default:
@@ -4770,11 +5042,11 @@ switch (yykind)
 
 #line 25 "../../mli-root/src/database-parser.yy"
 } // mli
-#line 4774 "../../mli-root/src/database-parser.hh"
+#line 5046 "../../mli-root/src/database-parser.hh"
 
 
 // "%code provides" blocks.
-#line 72 "../../mli-root/src/database-parser.yy"
+#line 70 "../../mli-root/src/database-parser.yy"
 
   namespace mli {
     class database_lexer : public yyFlexLexer {
@@ -4823,7 +5095,7 @@ switch (yykind)
   } // namespace mli
 
 
-#line 4827 "../../mli-root/src/database-parser.hh"
+#line 5099 "../../mli-root/src/database-parser.hh"
 
 
 #endif // !YY_MLI_MLI_ROOT_SRC_DATABASE_PARSER_HH_INCLUDED

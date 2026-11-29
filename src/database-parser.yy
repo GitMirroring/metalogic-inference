@@ -51,8 +51,6 @@
   #include "location-type.hh"
 
 
-  // #define YYERROR_VERBOSE 1
-
   #ifndef yyFlexLexer
     #define yyFlexLexer mliFlexLexer
 
@@ -578,135 +576,136 @@
 %nterm file
 %nterm file_contents
 %nterm command
-%nterm <ref6<unit>> metaformula_substitution_sequence
-%nterm <ref6<unit>> substitution_for_metaformula
-%nterm <ref6<unit>> metaformula_substitution
-%nterm <ref6<unit>> formula_substitution_sequence
-%nterm <ref6<unit>> substitution_for_formula
-%nterm <ref6<unit>> formula_substitution
-%nterm <ref6<unit>> term_substitution_sequence
-%nterm <ref6<unit>> term_substitution
-%nterm <ref6<unit>> predicate_function_application
-%nterm <ref6<unit>> term_function_application
-%nterm <ref6<unit>> theory
+%nterm <val<substitution>> metaformula_substitution_sequence
+%nterm <val<substitution>> substitution_for_metaformula
+%nterm <val<explicit_substitution>> metaformula_substitution
+%nterm <val<substitution>> formula_substitution_sequence
+%nterm <val<substitution>> substitution_for_formula
+%nterm <val<explicit_substitution>> formula_substitution
+%nterm <val<substitution>> term_substitution_sequence
+%nterm <val<explicit_substitution>> term_substitution
+%nterm <val<function_application>> predicate_function_application
+%nterm <val<function_application>> term_function_application
+%nterm theory
 %nterm <std::pair<std::string, bool>> end_theory_name
-%nterm <ref6<unit>> include_theories
-%nterm <ref6<unit>> include_theory
+%nterm include_theories
+%nterm include_theory
 %nterm <std::string> theory_name
-%nterm <ref6<unit>> theory_body
-%nterm <ref6<unit>> formal_system
-%nterm <ref6<unit>> formal_system_body
-%nterm <ref6<unit>> formal_system_body_item
-%nterm <ref6<unit>> theory_body_list
-%nterm <ref6<unit>> theory_body_item
-%nterm <ref6<unit>> postulate
-%nterm <ref6<unit>> conjecture
+%nterm theory_body
+%nterm formal_system
+%nterm formal_system_body
+%nterm formal_system_body_item
+%nterm theory_body_list
+%nterm theory_body_item
+%nterm <val<supposition>> postulate
+%nterm <val<supposition>> conjecture
 %nterm <val<definition>> definition_labelstatement
 %nterm <std::string> statement_name
-%nterm <ref6<unit>> theorem
-%nterm <ref6<unit>> theorem_statement
+%nterm <ref4<statement>> theorem
+%nterm theorem_statement
 %nterm <std::pair<theorem::type, std::string>> theorem_head
-%nterm <ref6<unit>> proof
-%nterm <ref6<unit>> compound-proof
-%nterm <ref6<unit>> proof_head
-%nterm <ref6<unit>> proof_lines
+%nterm proof
+%nterm compound-proof
+%nterm proof_head
+%nterm proof_lines
 %nterm <std::string> statement_label
-%nterm <ref6<unit>> proof_line
+%nterm proof_line
 %nterm <std::string> subproof_statement
-%nterm <ref6<unit>> proof_of_conclusion
+%nterm proof_of_conclusion
 %nterm <std::string> optional-result
-%nterm <ref6<unit>> find_statement
-%nterm <ref6<unit>> find_statement_list
-%nterm <ref6<unit>> find_statement_sequence
-%nterm <ref6<unit>> find_definition_sequence
-%nterm <ref6<unit>> find_statement_item
-%nterm <ref6<unit>> find_statement_name
-%nterm <ref6<unit>> statement
-%nterm <ref6<unit>> definition_statement
-%nterm <ref6<unit>> identifier_declaration
-%nterm <ref6<unit>> declarator_list
-%nterm <ref6<unit>> declarator_identifier_list
-%nterm <ref6<unit>> identifier_function_list
-%nterm <ref6<unit>> identifier_function_name
+%nterm <ref5<level_database>> find_statement
+%nterm <ref3<sublevel_database>> find_statement_list
+%nterm <ref2<sequence_database>> find_statement_sequence
+%nterm <ref2<sequence_database>> find_definition_sequence
+%nterm <ref4<statement>> find_statement_item
+%nterm <ref4<statement>> find_statement_name
+%nterm <val<formula>> statement
+%nterm <val<formula>> definition_statement
+%nterm identifier_declaration
+%nterm declarator_list
+%nterm declarator_identifier_list
+%nterm identifier_function_list
+%nterm identifier_function_name
 /*
-%nterm <ref6<unit>> constant_identifier_declaration
-%nterm <ref6<unit>> constant_declarator_list
-%nterm <ref6<unit>> constant_declarator_identifier_list
+%nterm constant_identifier_declaration
+%nterm constant_declarator_list
+%nterm constant_declarator_identifier_list
 */
-%nterm <ref6<unit>> identifier_constant_list
-%nterm <ref6<unit>> identifier_constant_name
-%nterm <ref6<unit>> identifier_variable_list
-%nterm <ref6<unit>> identifier_variable_name
-%nterm <ref6<unit>> definition
-%nterm <ref6<unit>> metaformula_definition
-%nterm <ref6<unit>> object_formula_definition
-%nterm <ref6<unit>> term_definition
-%nterm <ref6<unit>> metaformula
-%nterm <ref6<unit>> pure_metaformula
-%nterm <ref6<unit>> optional_varied_variable_matrix
-%nterm <ref6<unit>> varied_variable_conclusions
-%nterm <ref6<unit>> varied_variable_conclusion
-%nterm <ref6<unit>> varied_variable_premises
-%nterm <ref6<unit>> varied_variable_premise
-%nterm <ref6<unit>> varied_variable_set
-%nterm <ref6<unit>> varied_variable
-%nterm <ref6<unit>> optional_varied_in_reduction_variable_sequence
-%nterm <ref6<unit>> varied_in_reduction_variable_conclusions
-%nterm <ref6<unit>> varied_in_reduction_variable_conclusion
-%nterm <ref6<unit>> varied_in_reduction_variable_set
-%nterm <ref6<unit>> varied_in_reduction_variable
-%nterm <ref6<unit>> simple_metaformula
-%nterm <ref6<unit>> atomic_metaformula
-%nterm <ref6<unit>> special_metaformula
-%nterm <ref6<unit>> meta_object_free
-%nterm <ref6<unit>> metapredicate
-%nterm <ref6<unit>> metapredicate_function
+%nterm identifier_constant_list
+%nterm identifier_constant_name
+%nterm identifier_variable_list
+%nterm identifier_variable_name
+%nterm <val<abbreviation>> definition
+%nterm <val<abbreviation>> metaformula_definition
+%nterm <val<abbreviation>> object_formula_definition
+%nterm <val<abbreviation>> term_definition
+%nterm <val<formula>> metaformula
+%nterm <val<formula>> pure_metaformula
+%nterm <varied_type> optional_varied_variable_matrix
+%nterm <varied_type> varied_variable_conclusions
+%nterm <std::pair<size_type, varied_sequence_type>> varied_variable_conclusion
+%nterm <varied_sequence_type> varied_variable_premises
+%nterm <std::pair<size_type, variable::set>> varied_variable_premise
+%nterm <variable::set> varied_variable_set
+%nterm <val<variable>> varied_variable
+%nterm <varied_sequence_type> optional_varied_in_reduction_variable_sequence
+%nterm <varied_sequence_type> varied_in_reduction_variable_conclusions
+%nterm <std::pair<size_type, variable::set>> varied_in_reduction_variable_conclusion
+%nterm <variable::set> varied_in_reduction_variable_set
+%nterm <val<variable>> varied_in_reduction_variable
+%nterm <val<formula>> simple_metaformula
+%nterm <val<formula>> atomic_metaformula
+%nterm <val<formula>> special_metaformula
+%nterm <val<variable>> meta_object_free
+%nterm <val<formula>> metapredicate
+%nterm <val<structure>> metapredicate_function
 %nterm <val<formula>> metapredicate_argument
 %nterm <val<sequence>> metapredicate_argument_body
-%nterm <ref6<unit>> object_formula
-%nterm <ref6<unit>> hoare_triple
+%nterm <val<formula>> object_formula
+%nterm <val<formula>> hoare_triple
 /*
-%nterm <ref6<unit>> code
+%nterm <val<formula>> code
 */
-%nterm <ref6<unit>> code_statement
-%nterm <ref6<unit>> code_sequence
-%nterm <ref6<unit>> code_term
-%nterm <ref6<unit>> very_simple_formula
-%nterm <ref6<unit>> quantized_formula
-%nterm <ref6<unit>> simple_formula
-%nterm <ref6<unit>> quantized_body
-%nterm <ref6<unit>> atomic_formula
-%nterm <ref6<unit>> predicate
-%nterm <ref6<unit>> predicate_expression
+%nterm <val<formula>> code_statement
+%nterm <val<formula>> code_sequence
+%nterm <val<formula>> code_term
+%nterm <val<formula>> very_simple_formula
+%nterm <val<bound_formula>> quantized_formula
+%nterm <val<formula>> simple_formula
+%nterm <val<formula>> quantized_body
+%nterm <val<formula>> atomic_formula
+%nterm <val<formula>> predicate
+%nterm <val<structure>> predicate_expression
 %nterm <val<formula>> predicate_identifier
 %nterm <integer> optional_superscript_natural_number_value
 /*
-%nterm <ref6<unit>> optional_subscript_natural_number_value
+%nterm <integer> optional_subscript_natural_number_value
 */
-%nterm <ref6<unit>> logic_formula
-%nterm <ref6<unit>> prefix_logic_formula
-%nterm <ref6<unit>> quantizer_declaration
-%nterm <ref6<unit>> quantized_variable_list
-%nterm <ref6<unit>> all_variable_list
-%nterm <ref6<unit>> exist_variable_list
-%nterm <ref6<unit>> exclusion_set
-%nterm <ref6<unit>> exclusion_list
-%nterm <ref6<unit>> all_identifier_list
-%nterm <ref6<unit>> exist_identifier_list
-%nterm <ref6<unit>> optional_in_term
+%nterm <val<formula>> logic_formula
+%nterm <val<formula>> prefix_logic_formula
+%nterm <val<variable_list>> quantizer_declaration
+%nterm <val<variable_list>> quantized_variable_list
+%nterm <val<variable_list>> all_variable_list
+%nterm <val<variable_list>> exist_variable_list
+%nterm <val<variable_list>> exclusion_set
+%nterm <val<variable_list>> exclusion_list
+%nterm <val<variable_list>> all_identifier_list
+%nterm <val<variable_list>> exist_identifier_list
+%nterm <val<formula>> optional_in_term
 %nterm <val<sequence>> tuple
 %nterm <val<sequence>> tuple_body
-%nterm <ref6<unit>> term
-%nterm <ref6<unit>> simple_term
-%nterm <ref6<unit>> term_identifier
-%nterm <ref6<unit>> variable_exclusion_set
-%nterm <ref6<unit>> variable_exclusion_list
-%nterm <ref6<unit>> bound_variable
-%nterm <ref6<unit>> function_term
-%nterm <ref6<unit>> set_term
-%nterm <ref6<unit>> implicit_set_identifier_list
+%nterm <val<formula>> term
+%nterm <val<formula>> simple_term
+%nterm <val<variable>> term_identifier
+%nterm <variable::set> variable_exclusion_set
+%nterm <variable::set> variable_exclusion_list
+
+%nterm <val<variable>> bound_variable
+%nterm <val<formula>> function_term
+%nterm <val<formula>> set_term
+%nterm <val<variable_list>> implicit_set_identifier_list
 %nterm <val<sequence>> set_member_list
-%nterm <ref6<unit>> function_term_identifier
+%nterm <val<formula>> function_term_identifier
 
 
 /* Precedence rules: Lower to higher; values used for writing.
@@ -802,9 +801,7 @@ command:
 
 metaformula_substitution_sequence:
     substitution_for_metaformula[x] { $$ = $x; }
-  | metaformula_substitution_sequence[x] substitution_for_metaformula[y] {
-      $$ =  val<substitution>($x) * val<substitution>($y);
-    }
+  | metaformula_substitution_sequence[x] substitution_for_metaformula[y] { $$ = $x * $y; }
 ;
 
 
@@ -816,19 +813,13 @@ substitution_for_metaformula:
 
 
 metaformula_substitution:
-    "[" metaformula_variable[x] "⤇" metaformula[y] "]" {
-      val<variable> v($x);
-      val<formula> f($y);
-      $$ = val<explicit_substitution>(make, v, f);
-    }
+    "[" metaformula_variable[x] "⤇" metaformula[y] "]" { $$ = val<explicit_substitution>(make, $x, $y); }
 ;
 
 
 formula_substitution_sequence:
     substitution_for_formula[x] { $$ = $x; }
-  | formula_substitution_sequence[x] substitution_for_formula[y] {
-      $$ = val<substitution>($x) * val<substitution>($y);
-    }
+  | formula_substitution_sequence[x] substitution_for_formula[y] { $$ = $x * $y; }
 ;
 
 
@@ -839,38 +830,20 @@ substitution_for_formula:
 
 
 formula_substitution:
-    "[" object_formula_variable[x] "⤇" object_formula[y] "]" {
-      val<variable> v($x);
-      val<formula> f($y);
-      $$ = val<explicit_substitution>(make, v, f);
-    }
-  | "[" predicate_variable[x] "⤇" predicate[y] "]" {
-      val<variable> v($x);
-      val<formula> f($y);
-      $$ = val<explicit_substitution>(make, v, f);
-    }
-  | "[" atom_variable[x] "⤇" atom_constant[y] "]" {
-      val<variable> v($x);
-      val<formula> f($y);
-      $$ = val<explicit_substitution>(make, v, f);
-    }
+    "[" object_formula_variable[x] "⤇" object_formula[y] "]" { $$ = val<explicit_substitution>(make, $x, $y); }
+  | "[" predicate_variable[x] "⤇" predicate[y] "]" { $$ = val<explicit_substitution>(make, $x, $y); }
+  | "[" atom_variable[x] "⤇" atom_constant[y] "]" { $$ = val<explicit_substitution>(make, $x, $y); }
 ;
 
 
 term_substitution_sequence:
     term_substitution[x] { $$ = $x; }
-  | term_substitution_sequence[x] term_substitution[y] {
-      $$ = val<substitution>($x) * val<substitution>($y);
-    }
+  | term_substitution_sequence[x] term_substitution[y] { $$ = $x * $y; }
 ;
 
 
 term_substitution:
-    "[" term_identifier[x] "⤇" term[y] "]" {
-      val<variable> v($x);
-      val<formula> f($y);
-      $$ = val<explicit_substitution>(make, v, f);
-    }
+    "[" term_identifier[x] "⤇" term[y] "]" { $$ = val<explicit_substitution>(make, $x, $y); }
 ;
 
 
@@ -1089,7 +1062,7 @@ theorem_head:
 
 proof:
     compound-proof
-  | <ref6<unit>>{
+  | {
       ++proof_depth;
       symbol_table.push_level();
       proofline_stack_.push_level();
@@ -1341,7 +1314,7 @@ find_statement_name:
 
       $$ = *st;
     }
-  | statement_name[x] <ref6<unit>>{
+  | statement_name[x] <ref4<statement>>{
       // Accept also non-proved statements (as actual proving will come later):
       std::optional<ref4<statement>> st;
       st = proofline_stack_.find($x);
@@ -1644,6 +1617,7 @@ pure_metaformula:
   | metaformula[x] "⊩" optional_superscript_natural_number_value[k]
       optional_varied_variable_matrix[m] optional_varied_in_reduction_variable_sequence[mr]
       metaformula[y] {
+
       size_type k = (size_type)$k;
 
       if (k < 1)
@@ -1653,14 +1627,8 @@ pure_metaformula:
 
       val<inference> i(make, val<formula>($y), val<formula>($x), metalevel_t(k));
 
-      inference* mp = dyn_cast<inference*>($m);
-      if (mp != nullptr)
-        i->varied_ = mp->varied_;
-
-      inference* mrp = dyn_cast<inference*>($mr);
-      if (mrp != nullptr)
-        i->varied_in_reduction_ = mrp->varied_in_reduction_;
-
+      i->varied_ = $m;
+      i->varied_in_reduction_ = $mr;
 
       // Check that varied and invariable indices given do not exceed
       // exceed the conclusion (head) and premise (body) sizes:
@@ -1712,6 +1680,7 @@ pure_metaformula:
   | metaformula[x] "⊢" optional_superscript_natural_number_value[k]
       optional_varied_variable_matrix[m] optional_varied_in_reduction_variable_sequence[mr]
       metaformula[y] {
+
       size_type k = (size_type)$k;
 
       if (k < 1)
@@ -1719,14 +1688,8 @@ pure_metaformula:
 
       val<inference> i(make, val<formula>($y), val<formula>($x), metalevel_t(k));
 
-      inference* mp = dyn_cast<inference*>($m);
-      if (mp != nullptr)
-        i->varied_ = mp->varied_;
-
-      inference* mrp = dyn_cast<inference*>($mr);
-      if (mrp != nullptr)
-        i->varied_in_reduction_ = mrp->varied_in_reduction_;
-
+      i->varied_ = $m;
+      i->varied_in_reduction_ = $mr;
 
       // Check that varied and invariable indices given do not exceed
       // exceed the conclusion (head) and premise (body) sizes:
@@ -1773,151 +1736,78 @@ pure_metaformula:
   | "⊢" metaformula[x] { $$ = val<inference>(make, val<formula>($x)); }
 
   | "(" pure_metaformula[x] ")" { $$ = $x; }
-  | simple_metaformula[x] metaformula_substitution_sequence[y] {
-      $$ = val<substitution_formula>(make, val<substitution>($y), val<formula>($x)); }
+  | simple_metaformula[x] metaformula_substitution_sequence[y]
+   { $$ = val<substitution_formula>(make, val<substitution>($y), val<formula>($x)); }
 ;
 
 
 optional_varied_variable_matrix:
     %empty {}
   | "⁽" varied_variable_conclusions[cs] "⁾" { $$ = $cs; }
-  | "⁽" varied_variable_premises[ps] "⁾"    { $$ = $ps; }
-  | "⁽" varied_variable_set[vs] "⁾"         { $$ = $vs; }
+  | "⁽" varied_variable_premises[ps] "⁾"    { $$[0].insert($ps.begin(), $ps.end()); }
+  | "⁽" varied_variable_set[vs] "⁾"         { $$[0][0].insert($vs.begin(), $vs.end()); }
 ;
 
 varied_variable_conclusions:
-    varied_variable_conclusion
-  | varied_variable_conclusions[xs] ";" varied_variable_conclusion[x] {
-      inference& xs = dyn_cast<inference&>($xs);
-      inference& x = dyn_cast<inference&>($x);
-
-      for (auto& i: x.varied_)
-        for (auto& j: i.second)
-          xs.varied_[i.first][j.first].insert(j.second.begin(), j.second.end());
-
-      $$ = $xs;
-    }
+    varied_variable_conclusion[x] { $$.emplace($x); }
+  | varied_variable_conclusions[xs] ";" varied_variable_conclusion[x]
+  { $$ = $xs; $$.emplace($x); }
 ;
 
 varied_variable_conclusion:
-    superscript_natural_number_value[k] varied_variable_premises[xs] {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>($xs);
-      size_type k = (size_type)$k;
-
-      i->varied_[k].insert(xs.varied_[0].begin(), xs.varied_[0].end());
-      $$ = i;
-
-    }
+    superscript_natural_number_value[k] varied_variable_premises[xs]
+    { $$ = std::make_pair((size_type)$k, $xs); }
 ;
 
 varied_variable_premises:
-    varied_variable_premise
-  | varied_variable_premises[xs] "," varied_variable_premise[x] {
-      inference& xs = dyn_cast<inference&>($xs);
-      inference& x = dyn_cast<inference&>($x);
-
-      for (auto& j: x.varied_[0])
-        xs.varied_[0][j.first].insert(j.second.begin(), j.second.end());
-
-      $$ = $xs;
+    varied_variable_premise[x] {
+      $$.emplace($x);
     }
+  | varied_variable_premises[xs] "," varied_variable_premise[x] { $$ = $xs; $$.emplace($x); }
 ;
 
 varied_variable_premise:
-    superscript_natural_number_value[k] varied_variable_set[xs] {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>($xs);
-      size_type k = (size_type)$k;
-
-      i->varied_[0][k].insert(xs.varied_[0][0].begin(), xs.varied_[0][0].end());
-
-      $$ = i;
-    }
+    superscript_natural_number_value[k] varied_variable_set[xs]
+    { $$ = std::make_pair((size_type)$k, $xs); }
 ;
 
 varied_variable_set:
-    varied_variable
-  | varied_variable_set[xs] varied_variable[x] {
-      inference& xs = dyn_cast<inference&>($xs);
-      inference& x = dyn_cast<inference&>($x);
-
-      xs.varied_[0][0].insert(x.varied_[0][0].begin(), x.varied_[0][0].end());
-
-      $$ = $xs;
-    }
+    varied_variable[x] { $$.emplace($x); }
+  | varied_variable_set[xs] varied_variable[x] { $$ = $xs; $$.insert($x); }
 ;
 
 varied_variable:
-    object_variable[x] {
-      val<inference> i(make);
-      i->varied_[0][0].insert($x);
-      $$ = i;
-    }
-  | metaformula_variable[x] {
-      val<inference> i(make);
-      i->varied_[0][0].insert($x);
-      $$ = i;
-    }
+    object_variable[x] { $$ = $x; }
+  | metaformula_variable[x] { $$ = $x; }
 ;
-
 
 
 optional_varied_in_reduction_variable_sequence:
     %empty {}
   | "₍" varied_in_reduction_variable_conclusions[cs] "₎" { $$ = $cs; }
-  | "₍" varied_in_reduction_variable_set[vs] "₎"         { $$ = $vs; }
+  | "₍" varied_in_reduction_variable_set[vs] "₎"         { $$[0].insert($vs.begin(), $vs.end()); }
 ;
 
 varied_in_reduction_variable_conclusions:
-    varied_in_reduction_variable_conclusion
-  | varied_in_reduction_variable_conclusions[xs] ";" varied_in_reduction_variable_conclusion[x] {
-      inference& xs = dyn_cast<inference&>($xs);
-      inference& x = dyn_cast<inference&>($x);
-
-      for (auto& i: x.varied_in_reduction_)
-        xs.varied_in_reduction_[i.first].insert(i.second.begin(), i.second.end());
-
-      $$ = $xs;
-    }
+    varied_in_reduction_variable_conclusion[x] { $$.emplace($x); }
+  | varied_in_reduction_variable_conclusions[xs] ";" varied_in_reduction_variable_conclusion[x]
+    { $$ = $xs; $$.emplace($x); }
 ;
 
 varied_in_reduction_variable_conclusion:
-    subscript_natural_number_value[k] varied_in_reduction_variable_set[xs] {
-      val<inference> i(make);
-      inference& xs = dyn_cast<inference&>($xs);
-      size_type k = (size_type)$k;
-
-      i->varied_in_reduction_[k].insert(xs.varied_in_reduction_[0].begin(), xs.varied_in_reduction_[0].end());
-      $$ = i;
-
-    }
+    subscript_natural_number_value[k] varied_in_reduction_variable_set[xs]
+    { $$ = std::make_pair((size_type)$k, $xs); }
 ;
 
 
 varied_in_reduction_variable_set:
-    varied_in_reduction_variable
-  | varied_in_reduction_variable_set[xs] varied_in_reduction_variable[x] {
-      inference& xs = dyn_cast<inference&>($xs);
-      inference& x = dyn_cast<inference&>($x);
-
-      xs.varied_in_reduction_[0].insert(x.varied_in_reduction_[0].begin(), x.varied_in_reduction_[0].end());
-
-      $$ = $xs;
-    }
+    varied_in_reduction_variable[x] { $$.emplace($x); }
+  | varied_in_reduction_variable_set[xs] varied_in_reduction_variable[x] { $$ = $xs; $$.emplace($x); }
 ;
 
 varied_in_reduction_variable:
-    object_variable[x] {
-      val<inference> i(make);
-      i->varied_in_reduction_[0].insert($x);
-      $$ = i;
-    }
-  | metaformula_variable[x] {
-      val<inference> i(make);
-      i->varied_in_reduction_[0].insert($x);
-      $$ = i;
-    }
+    object_variable[x] { $$ = $x; }
+  | metaformula_variable[x] { $$ = $x; }
 ;
 
 
@@ -2020,9 +1910,7 @@ metapredicate_argument_body:
 
 object_formula:
     atomic_formula[x] { $$ = $x; }
-  | very_simple_formula[x] formula_substitution_sequence[y] {
-      $$ = val<substitution_formula>(make, val<substitution>($y), val<formula>($x));
-    }
+  | very_simple_formula[x] formula_substitution_sequence[y] { $$ = val<substitution_formula>(make, $y, $x); }
   | predicate_function_application[x] { $$ = $x; }
   | logic_formula[x] { $$ = $x; }
   | "(" object_formula[x] ")" { $$ = $x; }
@@ -2075,21 +1963,21 @@ quantized_formula:
     quantizer_declaration[x] quantized_body[y] {
       symbol_table.pop_level();
       variable_list& vsr = dyn_cast<variable_list&>($x);
-      val<bound_formula> bf(make, vsr, val<formula>($y));
+      val<bound_formula> bf(make, vsr, $y);
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
       $$ = bf;
     }
   | quantizer_declaration[x] optional_in_term[s] ":" object_formula[y] {
       symbol_table.pop_level();
       variable_list& vsr = dyn_cast<variable_list&>($x);
-      val<bound_formula> bf(make, vsr, $s, val<formula>($y));
+      val<bound_formula> bf(make, vsr, $s, $y);
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
       $$ = bf;
     }
   | quantizer_declaration[x] optional_in_term[s] quantized_formula[y] {
       symbol_table.pop_level();
       variable_list& vsr = dyn_cast<variable_list&>($x);
-      val<bound_formula> bf(make, vsr, $s, val<formula>($y));
+      val<bound_formula> bf(make, vsr, $s, $y);
       bf->excluded1_.insert(vsr.excluded1_.begin(), vsr.excluded1_.end());
       $$ = bf;
     }
@@ -2157,8 +2045,7 @@ predicate:
 
 predicate_expression:
     predicate_identifier[x] tuple[y] {
-      $$ = val<structure>(make, $x, val<formula>($y),
-        structure::predicate, 0_ml, structure::postargument, precedence_t());
+      $$ = val<structure>(make, $x, $y, structure::predicate, 0_ml, structure::postargument, precedence_t());
     }
 ;
 
@@ -2377,10 +2264,8 @@ simple_term:
 
 term_identifier:
     object_variable[x] variable_exclusion_set[vs]   {
-      val<variable> xr = $x;
-      val<variable> vr = $vs;
-      xr->excluded_.insert(vr->excluded_.begin(), vr->excluded_.end());
-      $$ = xr;
+      $$ = $x;
+      $$->excluded_.insert($vs.begin(), $vs.end());
     }
   | function_variable[x]  { $$ = $x; }
   | function_map_variable[x]  { $$ = $x; }
@@ -2393,17 +2278,16 @@ term_identifier:
 
 
 variable_exclusion_set:
-    %empty { $$ = val<variable>(make);  }
+    %empty { $<variable::set>$.clear(); } // Make sure $$ gets a value.
   | "ₓ" "₍" variable_exclusion_list[vs] "₎" { $$ = $vs; }
 ;
 
 
 variable_exclusion_list:
-    bound_variable[x] { val<variable> vr(make); vr->excluded_.insert($x); $$ = vr; }
+    bound_variable[x] { $$.emplace($x); }
   | variable_exclusion_list[vs] bound_variable [x] {
-      val<variable> vr = $vs;
-      vr->excluded_.insert($x);
-      $$ = vr;
+      $$ = $vs;
+      $$.insert($x);
     }
 ;
 
@@ -2509,6 +2393,7 @@ implicit_set_identifier_list:
 
 set_member_list:
     term[x] {
+      $$ = val<sequence>();
       $$->type_ = sequence::member_list_set;
       $$->push_back($x);
     }

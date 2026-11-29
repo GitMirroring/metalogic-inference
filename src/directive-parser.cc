@@ -118,7 +118,7 @@
     directive_parser::token_type directive_define_variable(semantic_type& yylval) {
       if (statement_substitution_context) {
         statement_substitution_context = false;
-        std::optional<std::pair<directive_parser::token_type, mli::ref6<mli::unit>>> x = mli::directive_symbol_table.find_top(yylval.text);
+        std::optional<std::pair<directive_parser::token_type, mli::val<mli::unit>>> x = mli::directive_symbol_table.find_top(yylval.text);
         if (!x)  return mli::directive_parser::token::plain_name;
         yylval.object = x->second;
         yylval.number = x->first;
@@ -128,7 +128,7 @@
       if (declaration_context)
         return mli::directive_parser::token::plain_name;
 
-      std::optional<std::pair<mli::directive_parser::token_type, mli::ref6<mli::unit>>> x = mli::directive_symbol_table.find(yylval.text);
+      std::optional<std::pair<mli::directive_parser::token_type, mli::val<mli::unit>>> x = mli::directive_symbol_table.find(yylval.text);
 
 
       if (!x) {

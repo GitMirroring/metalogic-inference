@@ -60,7 +60,7 @@
     public:
       long number = 0;
       std::string text;
-      mli::ref6<mli::unit> object;
+      mli::val<mli::unit> object;
 
       semantic_type() {}
     };
@@ -96,7 +96,7 @@
     // For statements (theorems, definitions), pushed before the symbol declarations
     // (after the label), and if there is a proof, popped where it ends:
 
-    using symbol_table_t = mli::table_stack<std::string, std::pair<mli::directive_parser::token_type, mli::ref6<mli::unit>>>;
+    using symbol_table_t = mli::table_stack<std::string, std::pair<mli::directive_parser::token_type, mli::val<mli::unit>>>;
 
     extern symbol_table_t directive_symbol_table;
 
@@ -187,7 +187,7 @@
     directive_parser::token_type directive_define_variable(semantic_type& yylval) {
       if (statement_substitution_context) {
         statement_substitution_context = false;
-        std::optional<std::pair<directive_parser::token_type, mli::ref6<mli::unit>>> x = mli::directive_symbol_table.find_top(yylval.text);
+        std::optional<std::pair<directive_parser::token_type, mli::val<mli::unit>>> x = mli::directive_symbol_table.find_top(yylval.text);
         if (!x)  return mli::directive_parser::token::plain_name;
         yylval.object = x->second;
         yylval.number = x->first;
@@ -197,7 +197,7 @@
       if (declaration_context)
         return mli::directive_parser::token::plain_name;
 
-      std::optional<std::pair<mli::directive_parser::token_type, mli::ref6<mli::unit>>> x = mli::directive_symbol_table.find(yylval.text);
+      std::optional<std::pair<mli::directive_parser::token_type, mli::val<mli::unit>>> x = mli::directive_symbol_table.find(yylval.text);
 
 
       if (!x) {

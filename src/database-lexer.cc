@@ -3329,7 +3329,7 @@ YY_RULE_SETUP
         "Logic prefix variable " + yylval.as<std::string>() + " is not of type formula.");
     }
 
-    yylval.emplace<mli::ref6<mli::unit>>(x->second);
+    yylval.emplace<mli::val<mli::unit>>(x->second);
 
     return mli::database_parser::token::prefix_formula_variable;
   }
