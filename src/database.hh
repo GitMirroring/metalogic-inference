@@ -63,7 +63,7 @@ namespace mli {
     virtual bool has_definition(level) const { return has_definition_; }
 
     virtual bool insert(const ref4<statement>&);
-    virtual void insert(const ref2<sequence_database>&);
+    virtual void insert(const val<sequence_database>&);
 
     virtual std::optional<ref4<statement>> find(const std::string& name, level) override;
 

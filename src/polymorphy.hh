@@ -448,10 +448,7 @@ namespace mli {
 
   // val<A> when 1, ref<A> when 0.
 #define USE_VAL1 0 // <theory>
-#define USE_VAL2 0 // <sequence_database>
-#define USE_VAL3 0 // <sublevel_database>
 #define USE_VAL4 0 // <statement>
-#define USE_VAL5 0 // <level_database>
 
 
 #if USE_VAL1
@@ -462,36 +459,12 @@ namespace mli {
   using ref1 = ref<A>;
 #endif
 
-#if USE_VAL2
-  template<class A>
-  using ref2 = val<A>;
-#else
-  template<class A>
-  using ref2 = ref<A>;
-#endif
-
-#if USE_VAL3
-  template<class A>
-  using ref3 = val<A>;
-#else
-  template<class A>
-  using ref3 = ref<A>;
-#endif
-
 #if USE_VAL4
   template<class A>
   using ref4 = val<A>;
 #else
   template<class A>
   using ref4 = ref<A>;
-#endif
-
-#if USE_VAL5
-  template<class A>
-  using ref5 = val<A>;
-#else
-  template<class A>
-  using ref5 = ref<A>;
 #endif
 
 } // namespace mli

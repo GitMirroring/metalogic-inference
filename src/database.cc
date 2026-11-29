@@ -121,7 +121,7 @@ namespace mli {
 
 
   val<formula> sequence_database::rename(level lv, degree sl) const {
-    ref2<sequence_database> dp(make, *this);
+    val<sequence_database> dp(make, *this);
     val<formula> rt(dp);
     const_sequence_iterator i = sequence_table_.begin(), i1 = sequence_table_.end();
     sequence_iterator j = dp->sequence_table_.begin(), j1 = dp->sequence_table_.end();
@@ -132,7 +132,7 @@ namespace mli {
 
 
   val<formula> sequence_database::add_exception_set(variable_map& vm) const {
-    ref2<sequence_database> dp(make, *this);
+    val<sequence_database> dp(make, *this);
     val<formula> rt(dp);
     const_sequence_iterator i = sequence_table_.begin(), i1 = sequence_table_.end();
     sequence_iterator j = dp->sequence_table_.begin(), j1 = dp->sequence_table_.end();
@@ -144,7 +144,7 @@ namespace mli {
 
 
   val<formula> sequence_database::substitute(const val<substitution>& s, substitute_environment vt) const {
-    ref2<sequence_database> dp(make, *this);
+    val<sequence_database> dp(make, *this);
     const_sequence_iterator i = sequence_table_.begin(), i1 = sequence_table_.end();
     sequence_iterator j = dp->sequence_table_.begin(), j1 = dp->sequence_table_.end();
 
@@ -169,7 +169,7 @@ namespace mli {
   }
 
 
-  void sequence_database::insert(const ref2<sequence_database>& x) {
+  void sequence_database::insert(const val<sequence_database>& x) {
     for (auto& i: x->sequence_table_)
       insert(i);
   }
@@ -322,7 +322,7 @@ namespace mli {
 
 
   val<formula> sublevel_database::rename(level lv, degree sl) const {
-    ref3<sublevel_database> dp(make, *this);
+    val<sublevel_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();
@@ -335,7 +335,7 @@ namespace mli {
 
 
   val<formula> sublevel_database::add_exception_set(variable_map& vm) const {
-    ref3<sublevel_database> dp(make, *this);
+    val<sublevel_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();
@@ -348,7 +348,7 @@ namespace mli {
 
 
   val<formula> sublevel_database::substitute(const val<substitution>& s, substitute_environment vt) const {
-    ref3<sublevel_database> dp(make, *this);
+    val<sublevel_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();
@@ -453,7 +453,7 @@ namespace mli {
 
 
   val<formula> level_database::rename(level lv, degree sl) const {
-    ref5<level_database> dp(make, *this);
+    val<level_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();
@@ -466,7 +466,7 @@ namespace mli {
 
 
   val<formula> level_database::add_exception_set(variable_map& vm) const {
-    ref5<level_database> dp(make, *this);
+    val<level_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();
@@ -479,7 +479,7 @@ namespace mli {
 
 
   val<formula> level_database::substitute(const val<substitution>& s, substitute_environment vt) const {
-    ref5<level_database> dp(make, *this);
+    val<level_database> dp(make, *this);
 
     auto i = table_.begin(), i1 = table_.end();
     auto j = dp->table_.begin();

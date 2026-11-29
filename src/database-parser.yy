@@ -613,10 +613,10 @@
 %nterm <std::string> subproof_statement
 %nterm proof_of_conclusion
 %nterm <std::string> optional-result
-%nterm <ref5<level_database>> find_statement
-%nterm <ref3<sublevel_database>> find_statement_list
-%nterm <ref2<sequence_database>> find_statement_sequence
-%nterm <ref2<sequence_database>> find_definition_sequence
+%nterm <val<level_database>> find_statement
+%nterm <val<sublevel_database>> find_statement_list
+%nterm <val<sequence_database>> find_statement_sequence
+%nterm <val<sequence_database>> find_definition_sequence
 %nterm <ref4<statement>> find_statement_item
 %nterm <ref4<statement>> find_statement_name
 %nterm <val<formula>> statement
@@ -1202,52 +1202,34 @@ optional-result:
 
 
 find_statement:
-    find_statement_list[x] { $$ = ref5<level_database>(make, val<database>($x)); }
-  | find_statement[x] ":" find_statement_list[y] {
-      ref5<level_database>($x)->push_back(val<database>($y));
-      $$ = $x;
-    }
+    find_statement_list[x] { $$ = val<level_database>(make, $x); }
+  | find_statement[x] ":" find_statement_list[y] { $$ = $x; $$->push_back($y); }
 ;
 
 
 find_statement_list:
-    find_statement_sequence[x] {
-      $$ = ref3<sublevel_database>(make, ref2<sequence_database>($x));
-    }
-  | find_statement_list[x] ";" find_statement_sequence[y] {
-      ref3<sublevel_database>($x)->push_back(val<database>($y));
-      $$ = $x;
-    }
+    find_statement_sequence[x] { $$ = val<sublevel_database>(make, $x); }
+  | find_statement_list[x] ";" find_statement_sequence[y] { $$ = $x; $$->push_back($y); }
 ;
 
 
 find_statement_sequence:
-    %empty        { $$ = ref2<sequence_database>(make); }
-  | find_statement_item[x] {
-      $$ = ref2<sequence_database>(make, ref4<statement>($x)); }
+    %empty        { $$ = val<sequence_database>(make); }
+  | find_statement_item[x] { $$ = val<sequence_database>(make, $x); }
   | find_statement_item[x] "₍" find_definition_sequence[y] "₎" {
-      $$ = ref2<sequence_database>(make, ref4<statement>($x));
-      ref2<sequence_database>($$)->insert(ref2<sequence_database>($y));
+      $$ = val<sequence_database>(make, $x);
+      $$->insert($y);
     }
-  | find_statement_sequence[x] "," find_statement_item[y] {
-      ref2<sequence_database>($x)->insert(ref4<statement>($y));
-      $$ = $x;
-    }
-  | find_statement_sequence[x] "," find_statement_item[y] "₍" find_definition_sequence[z] "₎" {
-      $$ = $x;
-      ref2<sequence_database>($$)->insert(ref4<statement>($y));
-      ref2<sequence_database>($$)->insert(ref2<sequence_database>($z));
-    }
+  | find_statement_sequence[x] "," find_statement_item[y] { $$ = $x; $$->insert($y); }
+  | find_statement_sequence[x] "," find_statement_item[y] "₍" find_definition_sequence[z] "₎"
+    { $$ = $x; $$->insert($y); $$->insert($z); }
 ;
 
 
 find_definition_sequence:
     find_statement_item[x] {
-      $$ = ref2<sequence_database>(make, ref4<statement>($x)); }
-  | find_definition_sequence[x] "," find_statement_item[y] {
-      ref2<sequence_database>($x)->insert(ref4<statement>($y));
-      $$ = $x;
-    }
+      $$ = val<sequence_database>(make, ref4<statement>($x)); }
+  | find_definition_sequence[x] "," find_statement_item[y] { $$ = $x; $$->insert($y); }
 ;
 
 

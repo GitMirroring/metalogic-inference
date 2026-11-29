@@ -418,37 +418,27 @@ namespace mli {
       // optional_superscript_natural_number_value
       char dummy1[sizeof (integer)];
 
-      // find_statement_sequence
-      // find_definition_sequence
-      char dummy2[sizeof (ref2<sequence_database>)];
-
-      // find_statement_list
-      char dummy3[sizeof (ref3<sublevel_database>)];
-
       // theorem
       // find_statement_item
       // find_statement_name
       // @14
-      char dummy4[sizeof (ref4<statement>)];
-
-      // find_statement
-      char dummy5[sizeof (ref5<level_database>)];
+      char dummy2[sizeof (ref4<statement>)];
 
       // varied_variable_premise
       // varied_in_reduction_variable_conclusion
-      char dummy6[sizeof (std::pair<size_type, variable::set>)];
+      char dummy3[sizeof (std::pair<size_type, variable::set>)];
 
       // varied_variable_conclusion
-      char dummy7[sizeof (std::pair<size_type, varied_sequence_type>)];
+      char dummy4[sizeof (std::pair<size_type, varied_sequence_type>)];
 
       // end_theory_name
-      char dummy8[sizeof (std::pair<std::string, bool>)];
+      char dummy5[sizeof (std::pair<std::string, bool>)];
 
       // "natural number value"
-      char dummy9[sizeof (std::pair<std::string, integer>)];
+      char dummy6[sizeof (std::pair<std::string, integer>)];
 
       // theorem_head
-      char dummy10[sizeof (std::pair<theorem::type, std::string>)];
+      char dummy7[sizeof (std::pair<theorem::type, std::string>)];
 
       // "result"
       // "name"
@@ -497,33 +487,33 @@ namespace mli {
       // statement_label
       // subproof_statement
       // optional-result
-      char dummy11[sizeof (std::string)];
+      char dummy8[sizeof (std::string)];
 
       // "theorem"
-      char dummy12[sizeof (theorem::type)];
+      char dummy9[sizeof (theorem::type)];
 
       // definition
       // metaformula_definition
       // object_formula_definition
       // term_definition
-      char dummy13[sizeof (val<abbreviation>)];
+      char dummy10[sizeof (val<abbreviation>)];
 
       // quantized_formula
-      char dummy14[sizeof (val<bound_formula>)];
+      char dummy11[sizeof (val<bound_formula>)];
 
       // "predicate constant"
       // "atom constant"
       // "function constant"
       // "term constant"
-      char dummy15[sizeof (val<constant>)];
+      char dummy12[sizeof (val<constant>)];
 
       // definition_labelstatement
-      char dummy16[sizeof (val<definition>)];
+      char dummy13[sizeof (val<definition>)];
 
       // metaformula_substitution
       // formula_substitution
       // term_substitution
-      char dummy17[sizeof (val<explicit_substitution>)];
+      char dummy14[sizeof (val<explicit_substitution>)];
 
       // "metapredicate constant"
       // statement
@@ -554,25 +544,35 @@ namespace mli {
       // function_term
       // set_term
       // function_term_identifier
-      char dummy18[sizeof (val<formula>)];
+      char dummy15[sizeof (val<formula>)];
 
       // "function"
       // "predicate"
-      char dummy19[sizeof (val<function>)];
+      char dummy16[sizeof (val<function>)];
 
       // predicate_function_application
       // term_function_application
-      char dummy20[sizeof (val<function_application>)];
+      char dummy17[sizeof (val<function_application>)];
+
+      // find_statement
+      char dummy18[sizeof (val<level_database>)];
 
       // metapredicate_argument_body
       // tuple
       // tuple_body
       // set_member_list
-      char dummy21[sizeof (val<sequence>)];
+      char dummy19[sizeof (val<sequence>)];
+
+      // find_statement_sequence
+      // find_definition_sequence
+      char dummy20[sizeof (val<sequence_database>)];
 
       // metapredicate_function
       // predicate_expression
-      char dummy22[sizeof (val<structure>)];
+      char dummy21[sizeof (val<structure>)];
+
+      // find_statement_list
+      char dummy22[sizeof (val<sublevel_database>)];
 
       // metaformula_substitution_sequence
       // substitution_for_metaformula
@@ -1197,24 +1197,11 @@ namespace mli {
         value.move< integer > (std::move (that.value));
         break;
 
-      case symbol_kind::S_find_statement_sequence: // find_statement_sequence
-      case symbol_kind::S_find_definition_sequence: // find_definition_sequence
-        value.move< ref2<sequence_database> > (std::move (that.value));
-        break;
-
-      case symbol_kind::S_find_statement_list: // find_statement_list
-        value.move< ref3<sublevel_database> > (std::move (that.value));
-        break;
-
       case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
         value.move< ref4<statement> > (std::move (that.value));
-        break;
-
-      case symbol_kind::S_find_statement: // find_statement
-        value.move< ref5<level_database> > (std::move (that.value));
         break;
 
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
@@ -1362,6 +1349,10 @@ namespace mli {
         value.move< val<function_application> > (std::move (that.value));
         break;
 
+      case symbol_kind::S_find_statement: // find_statement
+        value.move< val<level_database> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
@@ -1369,9 +1360,18 @@ namespace mli {
         value.move< val<sequence> > (std::move (that.value));
         break;
 
+      case symbol_kind::S_find_statement_sequence: // find_statement_sequence
+      case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.move< val<sequence_database> > (std::move (that.value));
+        break;
+
       case symbol_kind::S_metapredicate_function: // metapredicate_function
       case symbol_kind::S_predicate_expression: // predicate_expression
         value.move< val<structure> > (std::move (that.value));
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.move< val<sublevel_database> > (std::move (that.value));
         break;
 
       case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
@@ -1478,34 +1478,6 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
-      basic_symbol (typename Base::kind_type t, ref2<sequence_database>&& v, location_type&& l)
-        : Base (t)
-        , value (std::move (v))
-        , location (std::move (l))
-      {}
-#else
-      basic_symbol (typename Base::kind_type t, const ref2<sequence_database>& v, const location_type& l)
-        : Base (t)
-        , value (v)
-        , location (l)
-      {}
-#endif
-
-#if 201103L <= YY_CPLUSPLUS
-      basic_symbol (typename Base::kind_type t, ref3<sublevel_database>&& v, location_type&& l)
-        : Base (t)
-        , value (std::move (v))
-        , location (std::move (l))
-      {}
-#else
-      basic_symbol (typename Base::kind_type t, const ref3<sublevel_database>& v, const location_type& l)
-        : Base (t)
-        , value (v)
-        , location (l)
-      {}
-#endif
-
-#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, ref4<statement>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1513,20 +1485,6 @@ namespace mli {
       {}
 #else
       basic_symbol (typename Base::kind_type t, const ref4<statement>& v, const location_type& l)
-        : Base (t)
-        , value (v)
-        , location (l)
-      {}
-#endif
-
-#if 201103L <= YY_CPLUSPLUS
-      basic_symbol (typename Base::kind_type t, ref5<level_database>&& v, location_type&& l)
-        : Base (t)
-        , value (std::move (v))
-        , location (std::move (l))
-      {}
-#else
-      basic_symbol (typename Base::kind_type t, const ref5<level_database>& v, const location_type& l)
         : Base (t)
         , value (v)
         , location (l)
@@ -1744,6 +1702,20 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<level_database>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<level_database>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, val<sequence>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1758,6 +1730,20 @@ namespace mli {
 #endif
 
 #if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<sequence_database>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<sequence_database>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
       basic_symbol (typename Base::kind_type t, val<structure>&& v, location_type&& l)
         : Base (t)
         , value (std::move (v))
@@ -1765,6 +1751,20 @@ namespace mli {
       {}
 #else
       basic_symbol (typename Base::kind_type t, const val<structure>& v, const location_type& l)
+        : Base (t)
+        , value (v)
+        , location (l)
+      {}
+#endif
+
+#if 201103L <= YY_CPLUSPLUS
+      basic_symbol (typename Base::kind_type t, val<sublevel_database>&& v, location_type&& l)
+        : Base (t)
+        , value (std::move (v))
+        , location (std::move (l))
+      {}
+#else
+      basic_symbol (typename Base::kind_type t, const val<sublevel_database>& v, const location_type& l)
         : Base (t)
         , value (v)
         , location (l)
@@ -1902,24 +1902,11 @@ switch (yykind)
         value.template destroy< integer > ();
         break;
 
-      case symbol_kind::S_find_statement_sequence: // find_statement_sequence
-      case symbol_kind::S_find_definition_sequence: // find_definition_sequence
-        value.template destroy< ref2<sequence_database> > ();
-        break;
-
-      case symbol_kind::S_find_statement_list: // find_statement_list
-        value.template destroy< ref3<sublevel_database> > ();
-        break;
-
       case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
       case symbol_kind::S_216_14: // @14
         value.template destroy< ref4<statement> > ();
-        break;
-
-      case symbol_kind::S_find_statement: // find_statement
-        value.template destroy< ref5<level_database> > ();
         break;
 
       case symbol_kind::S_varied_variable_premise: // varied_variable_premise
@@ -2067,6 +2054,10 @@ switch (yykind)
         value.template destroy< val<function_application> > ();
         break;
 
+      case symbol_kind::S_find_statement: // find_statement
+        value.template destroy< val<level_database> > ();
+        break;
+
       case symbol_kind::S_metapredicate_argument_body: // metapredicate_argument_body
       case symbol_kind::S_tuple: // tuple
       case symbol_kind::S_tuple_body: // tuple_body
@@ -2074,9 +2065,18 @@ switch (yykind)
         value.template destroy< val<sequence> > ();
         break;
 
+      case symbol_kind::S_find_statement_sequence: // find_statement_sequence
+      case symbol_kind::S_find_definition_sequence: // find_definition_sequence
+        value.template destroy< val<sequence_database> > ();
+        break;
+
       case symbol_kind::S_metapredicate_function: // metapredicate_function
       case symbol_kind::S_predicate_expression: // predicate_expression
         value.template destroy< val<structure> > ();
+        break;
+
+      case symbol_kind::S_find_statement_list: // find_statement_list
+        value.template destroy< val<sublevel_database> > ();
         break;
 
       case symbol_kind::S_metaformula_substitution_sequence: // metaformula_substitution_sequence
