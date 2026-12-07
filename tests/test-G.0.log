@@ -1,0 +1,40 @@
+
+Proving lemma →⇒proof. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑨, 𝜞 ⊢ ⋁𝜣 ∨ 𝑩 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ (𝑨 ⇒ 𝑩)
+Proving 1. '𝜞 ⊢ '𝑨 ⇒ ⋁'𝜣 ∨ '𝑩.
+Proof succeeded.
+Variables: '𝜞, '𝜣, '𝑨, '𝑩
+Proof count: 1
+
+Proof of
+  '𝜞 ⊢ '𝑨 ⇒ ⋁'𝜣 ∨ '𝑩
+succeeded:
+  DT: premise →⇒proof.
+postulate DT. formula sequence 𝜞₁₀ formula 𝑨₁₀, 𝑩₁₀.
+  𝜞₁₀, 𝑨₁₀ ⊢ 𝑩₁₀ ⊩ 𝜞₁₀ ⊢ 𝑨₁₀ ⇒ 𝑩₁₀.
+[𝑨₁₀ ↦ '𝑨][𝑩₁₀ ↦ ⋁'𝜣 ∨ '𝑩][𝜞₁₀ ↦ '𝜞]
+∴ '𝜞, '𝑨 ⊢ ⋁'𝜣 ∨ '𝑩
+premise →⇒proof. formula sequence '𝜞, '𝜣 formula '𝑨, '𝑩.
+  '𝑨, '𝜞 ⊢ ⋁'𝜣 ∨ '𝑩.
+[𝚪₍₀₎₂₀ ↦ '𝑨][𝚪₍₁₎₂₀ ↦ '𝜞][𝚪₂₀ ↦ □]
+∎
+
+
+Proving result.
+Proof succeeded.
+Variables: '𝜞, '𝜣, '𝑨, '𝑩
+Proof count: 1
+
+Proof of
+  '𝑨, '𝜞 ⊢ ⋁'𝜣 ∨ '𝑩 ⊩ '𝜞 ⊢ ⋁'𝜣 ∨ ('𝑨 ⇒ '𝑩)
+succeeded:
+  DisImp: 1.
+rule DisImp. formula 𝑨₁₀, 𝑩₁₀, 𝑪₁₀.
+  𝑨₁₀ ⇒ 𝑩₁₀ ∨ 𝑪₁₀ ⊢ 𝑩₁₀ ∨ (𝑨₁₀ ⇒ 𝑪₁₀).
+[𝑩₁₀ ↦ ⋁'𝜣][𝑨₁₀ ↦ '𝑨][𝑪₁₀ ↦ '𝑩]
+∴ '𝑨, '𝜞 ⊢ ⋁'𝜣 ∨ '𝑩 ⊩ '𝜞 ⊢ '𝑨 ⇒ ⋁'𝜣 ∨ '𝑩
+1. '𝜞 ⊢ '𝑨 ⇒ ⋁'𝜣 ∨ '𝑩.
+I
+∎
+
+

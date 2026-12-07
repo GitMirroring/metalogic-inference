@@ -410,6 +410,8 @@ utf8char    [\x09\x0A\x0D\x20-\x7E]|[\xC2-\xDF][\x80-\xBF]|\xE0[\xA0-\xBF][\x80-
 
 "∧"  { get_string; return mli::database_parser::token::logical_and_key; }
 "∨"   { get_string; return mli::database_parser::token::logical_or_key; }
+"⋀"  { get_string; return mli::database_parser::token::logical_and_op_key; }
+"⋁"   { get_string; return mli::database_parser::token::logical_or_op_key; }
 "¬"   { get_string; return mli::database_parser::token::logical_not_key; }
 
 ":"  { declaration_context = false;

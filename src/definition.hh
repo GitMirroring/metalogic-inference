@@ -53,6 +53,12 @@ namespace mli {
       parameters(parameters_);
     }
 
+    abbreviation(const val<formula>& x, const val<formula>& y,
+      formula::type t, const precedence_t& p)
+     : defined_(x), definer_(y), type_(t), precedence_(p) {
+      parameters(parameters_);
+    }
+
     // Find the parameters, i.e., the variables that in A ≔ B only occur in B, and not in A.
     void parameters(std::set<val<variable>>& ps) {
       definer_->contains(ps, occurrence::declared);

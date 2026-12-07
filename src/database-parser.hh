@@ -446,6 +446,8 @@ namespace mli {
       // "¬"
       // "∧"
       // "∨"
+      // "⋀"
+      // "⋁"
       // "⇒"
       // "⇐"
       // "⇔"
@@ -748,91 +750,93 @@ namespace mli {
     logical_not_key = 322,         // "¬"
     logical_and_key = 323,         // "∧"
     logical_or_key = 324,          // "∨"
-    implies_key = 325,             // "⇒"
-    impliedby_key = 326,           // "⇐"
-    equivalent_key = 327,          // "⇔"
-    prefix_not_key = 328,          // prefix_not_key
-    prefix_and_key = 329,          // prefix_and_key
-    prefix_or_key = 330,           // prefix_or_key
-    prefix_implies_key = 331,      // prefix_implies_key
-    prefix_equivalent_key = 332,   // prefix_equivalent_key
-    natural_number_key = 333,      // "ℕ"
-    less_key = 334,                // "<"
-    greater_key = 335,             // ">"
-    less_or_equal_key = 336,       // "≤"
-    greater_or_equal_key = 337,    // "≥"
-    not_less_key = 338,            // "≮"
-    not_greater_key = 339,         // "≯"
-    not_less_or_equal_key = 340,   // "≰"
-    not_greater_or_equal_key = 341, // "≱"
-    equal_key = 342,               // "="
-    not_equal_key = 343,           // "≠"
-    divides_key = 344,             // "∣"
-    not_divides_key = 345,         // "∤"
-    mapsto_key = 346,              // "↦"
-    Mapsto_key = 347,              // "⤇"
-    function_map_prefix_key = 348, // "𝛌"
-    degree_key = 349,              // "°"
-    bullet_key = 350,              // "•"
-    subscript_x_key = 351,         // "ₓ"
-    natural_number_value = 352,    // "natural number value"
-    integer_value = 353,           // "integer value"
-    subscript_natural_number_value = 354, // "subscript natural number value"
-    subscript_integer_value = 355, // "subscript integer value"
-    superscript_natural_number_value = 356, // "superscript natural number value"
-    superscript_integer_value = 357, // "superscript integer value"
-    factorial_key = 358,           // "!"
-    mult_key = 359,                // "⋅"
-    plus_key = 360,                // "+"
-    minus_key = 361,               // "-"
-    is_set_key = 362,              // "Set"
-    power_set_key = 363,           // "Pow"
-    empty_set_key = 364,           // "∅"
-    in_key = 365,                  // "∈"
-    not_in_key = 366,              // "∉"
-    set_complement_key = 367,      // "∁"
-    set_union_key = 368,           // "∪"
-    set_intersection_key = 369,    // "∩"
-    set_difference_key = 370,      // "∖"
-    set_union_operator_key = 371,  // "⋃"
-    set_intersection_operator_key = 372, // "⋂"
-    subset_key = 373,              // "⊆"
-    proper_subset_key = 374,       // "⊊"
-    superset_key = 375,            // "⊇"
-    proper_superset_key = 376,     // "⊋"
-    colon_key = 377,               // ":"
-    semicolon_key = 378,           // ";"
-    comma_key = 379,               // ","
-    period_key = 380,              // "."
-    left_parenthesis_key = 381,    // "("
-    right_parenthesis_key = 382,   // ")"
-    left_bracket_key = 383,        // "["
-    right_bracket_key = 384,       // "]"
-    left_angle_bracket_key = 385,  // "⟨"
-    right_angle_bracket_key = 386, // "⟩"
-    superscript_left_parenthesis_key = 387, // "⁽"
-    superscript_right_parenthesis_key = 388, // "⁾"
-    subscript_left_parenthesis_key = 389, // "₍"
-    subscript_right_parenthesis_key = 390, // "₎"
-    left_brace_key = 391,          // "{"
-    vertical_line_key = 392,       // "|"
-    right_brace_key = 393,         // "}"
-    tilde_key = 394,               // "~"
-    slash_key = 395,               // "/"
-    backslash_key = 396,           // "\\"
-    if_key = 397,                  // "if"
-    then_key = 398,                // "then"
-    else_key = 399,                // "else"
-    while_key = 400,               // "while"
-    do_key = 401,                  // "do"
-    loop_key = 402,                // "loop"
-    for_key = 403,                 // "for"
-    break_key = 404,               // "break"
-    continue_key = 405,            // "continue"
-    throw_key = 406,               // "throw"
-    try_key = 407,                 // "try"
-    catch_key = 408,               // "catch"
-    unary_minus = 410              // unary_minus
+    logical_and_op_key = 325,      // "⋀"
+    logical_or_op_key = 326,       // "⋁"
+    implies_key = 327,             // "⇒"
+    impliedby_key = 328,           // "⇐"
+    equivalent_key = 329,          // "⇔"
+    prefix_not_key = 330,          // prefix_not_key
+    prefix_and_key = 331,          // prefix_and_key
+    prefix_or_key = 332,           // prefix_or_key
+    prefix_implies_key = 333,      // prefix_implies_key
+    prefix_equivalent_key = 334,   // prefix_equivalent_key
+    natural_number_key = 335,      // "ℕ"
+    less_key = 336,                // "<"
+    greater_key = 337,             // ">"
+    less_or_equal_key = 338,       // "≤"
+    greater_or_equal_key = 339,    // "≥"
+    not_less_key = 340,            // "≮"
+    not_greater_key = 341,         // "≯"
+    not_less_or_equal_key = 342,   // "≰"
+    not_greater_or_equal_key = 343, // "≱"
+    equal_key = 344,               // "="
+    not_equal_key = 345,           // "≠"
+    divides_key = 346,             // "∣"
+    not_divides_key = 347,         // "∤"
+    mapsto_key = 348,              // "↦"
+    Mapsto_key = 349,              // "⤇"
+    function_map_prefix_key = 350, // "𝛌"
+    degree_key = 351,              // "°"
+    bullet_key = 352,              // "•"
+    subscript_x_key = 353,         // "ₓ"
+    natural_number_value = 354,    // "natural number value"
+    integer_value = 355,           // "integer value"
+    subscript_natural_number_value = 356, // "subscript natural number value"
+    subscript_integer_value = 357, // "subscript integer value"
+    superscript_natural_number_value = 358, // "superscript natural number value"
+    superscript_integer_value = 359, // "superscript integer value"
+    factorial_key = 360,           // "!"
+    mult_key = 361,                // "⋅"
+    plus_key = 362,                // "+"
+    minus_key = 363,               // "-"
+    is_set_key = 364,              // "Set"
+    power_set_key = 365,           // "Pow"
+    empty_set_key = 366,           // "∅"
+    in_key = 367,                  // "∈"
+    not_in_key = 368,              // "∉"
+    set_complement_key = 369,      // "∁"
+    set_union_key = 370,           // "∪"
+    set_intersection_key = 371,    // "∩"
+    set_difference_key = 372,      // "∖"
+    set_union_operator_key = 373,  // "⋃"
+    set_intersection_operator_key = 374, // "⋂"
+    subset_key = 375,              // "⊆"
+    proper_subset_key = 376,       // "⊊"
+    superset_key = 377,            // "⊇"
+    proper_superset_key = 378,     // "⊋"
+    colon_key = 379,               // ":"
+    semicolon_key = 380,           // ";"
+    comma_key = 381,               // ","
+    period_key = 382,              // "."
+    left_parenthesis_key = 383,    // "("
+    right_parenthesis_key = 384,   // ")"
+    left_bracket_key = 385,        // "["
+    right_bracket_key = 386,       // "]"
+    left_angle_bracket_key = 387,  // "⟨"
+    right_angle_bracket_key = 388, // "⟩"
+    superscript_left_parenthesis_key = 389, // "⁽"
+    superscript_right_parenthesis_key = 390, // "⁾"
+    subscript_left_parenthesis_key = 391, // "₍"
+    subscript_right_parenthesis_key = 392, // "₎"
+    left_brace_key = 393,          // "{"
+    vertical_line_key = 394,       // "|"
+    right_brace_key = 395,         // "}"
+    tilde_key = 396,               // "~"
+    slash_key = 397,               // "/"
+    backslash_key = 398,           // "\\"
+    if_key = 399,                  // "if"
+    then_key = 400,                // "then"
+    else_key = 401,                // "else"
+    while_key = 402,               // "while"
+    do_key = 403,                  // "do"
+    loop_key = 404,                // "loop"
+    for_key = 405,                 // "for"
+    break_key = 406,               // "break"
+    continue_key = 407,            // "continue"
+    throw_key = 408,               // "throw"
+    try_key = 409,                 // "try"
+    catch_key = 410,               // "catch"
+    unary_minus = 412              // unary_minus
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -849,7 +853,7 @@ namespace mli {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 156, ///< Number of tokens.
+        YYNTOKENS = 158, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // "end of file"
         S_YYerror = 1,                           // error
@@ -921,237 +925,239 @@ namespace mli {
         S_logical_not_key = 67,                  // "¬"
         S_logical_and_key = 68,                  // "∧"
         S_logical_or_key = 69,                   // "∨"
-        S_implies_key = 70,                      // "⇒"
-        S_impliedby_key = 71,                    // "⇐"
-        S_equivalent_key = 72,                   // "⇔"
-        S_prefix_not_key = 73,                   // prefix_not_key
-        S_prefix_and_key = 74,                   // prefix_and_key
-        S_prefix_or_key = 75,                    // prefix_or_key
-        S_prefix_implies_key = 76,               // prefix_implies_key
-        S_prefix_equivalent_key = 77,            // prefix_equivalent_key
-        S_natural_number_key = 78,               // "ℕ"
-        S_less_key = 79,                         // "<"
-        S_greater_key = 80,                      // ">"
-        S_less_or_equal_key = 81,                // "≤"
-        S_greater_or_equal_key = 82,             // "≥"
-        S_not_less_key = 83,                     // "≮"
-        S_not_greater_key = 84,                  // "≯"
-        S_not_less_or_equal_key = 85,            // "≰"
-        S_not_greater_or_equal_key = 86,         // "≱"
-        S_equal_key = 87,                        // "="
-        S_not_equal_key = 88,                    // "≠"
-        S_divides_key = 89,                      // "∣"
-        S_not_divides_key = 90,                  // "∤"
-        S_mapsto_key = 91,                       // "↦"
-        S_Mapsto_key = 92,                       // "⤇"
-        S_function_map_prefix_key = 93,          // "𝛌"
-        S_degree_key = 94,                       // "°"
-        S_bullet_key = 95,                       // "•"
-        S_subscript_x_key = 96,                  // "ₓ"
-        S_natural_number_value = 97,             // "natural number value"
-        S_integer_value = 98,                    // "integer value"
-        S_subscript_natural_number_value = 99,   // "subscript natural number value"
-        S_subscript_integer_value = 100,         // "subscript integer value"
-        S_superscript_natural_number_value = 101, // "superscript natural number value"
-        S_superscript_integer_value = 102,       // "superscript integer value"
-        S_factorial_key = 103,                   // "!"
-        S_mult_key = 104,                        // "⋅"
-        S_plus_key = 105,                        // "+"
-        S_minus_key = 106,                       // "-"
-        S_is_set_key = 107,                      // "Set"
-        S_power_set_key = 108,                   // "Pow"
-        S_empty_set_key = 109,                   // "∅"
-        S_in_key = 110,                          // "∈"
-        S_not_in_key = 111,                      // "∉"
-        S_set_complement_key = 112,              // "∁"
-        S_set_union_key = 113,                   // "∪"
-        S_set_intersection_key = 114,            // "∩"
-        S_set_difference_key = 115,              // "∖"
-        S_set_union_operator_key = 116,          // "⋃"
-        S_set_intersection_operator_key = 117,   // "⋂"
-        S_subset_key = 118,                      // "⊆"
-        S_proper_subset_key = 119,               // "⊊"
-        S_superset_key = 120,                    // "⊇"
-        S_proper_superset_key = 121,             // "⊋"
-        S_colon_key = 122,                       // ":"
-        S_semicolon_key = 123,                   // ";"
-        S_comma_key = 124,                       // ","
-        S_period_key = 125,                      // "."
-        S_left_parenthesis_key = 126,            // "("
-        S_right_parenthesis_key = 127,           // ")"
-        S_left_bracket_key = 128,                // "["
-        S_right_bracket_key = 129,               // "]"
-        S_left_angle_bracket_key = 130,          // "⟨"
-        S_right_angle_bracket_key = 131,         // "⟩"
-        S_superscript_left_parenthesis_key = 132, // "⁽"
-        S_superscript_right_parenthesis_key = 133, // "⁾"
-        S_subscript_left_parenthesis_key = 134,  // "₍"
-        S_subscript_right_parenthesis_key = 135, // "₎"
-        S_left_brace_key = 136,                  // "{"
-        S_vertical_line_key = 137,               // "|"
-        S_right_brace_key = 138,                 // "}"
-        S_tilde_key = 139,                       // "~"
-        S_slash_key = 140,                       // "/"
-        S_backslash_key = 141,                   // "\\"
-        S_if_key = 142,                          // "if"
-        S_then_key = 143,                        // "then"
-        S_else_key = 144,                        // "else"
-        S_while_key = 145,                       // "while"
-        S_do_key = 146,                          // "do"
-        S_loop_key = 147,                        // "loop"
-        S_for_key = 148,                         // "for"
-        S_break_key = 149,                       // "break"
-        S_continue_key = 150,                    // "continue"
-        S_throw_key = 151,                       // "throw"
-        S_try_key = 152,                         // "try"
-        S_catch_key = 153,                       // "catch"
-        S_154_ = 154,                            // "⊣"
-        S_unary_minus = 155,                     // unary_minus
-        S_YYACCEPT = 156,                        // $accept
-        S_file = 157,                            // file
-        S_file_contents = 158,                   // file_contents
-        S_command = 159,                         // command
-        S_160_1 = 160,                           // $@1
-        S_metaformula_substitution_sequence = 161, // metaformula_substitution_sequence
-        S_substitution_for_metaformula = 162,    // substitution_for_metaformula
-        S_metaformula_substitution = 163,        // metaformula_substitution
-        S_formula_substitution_sequence = 164,   // formula_substitution_sequence
-        S_substitution_for_formula = 165,        // substitution_for_formula
-        S_formula_substitution = 166,            // formula_substitution
-        S_term_substitution_sequence = 167,      // term_substitution_sequence
-        S_term_substitution = 168,               // term_substitution
-        S_predicate_function_application = 169,  // predicate_function_application
-        S_170_2 = 170,                           // $@2
-        S_term_function_application = 171,       // term_function_application
-        S_172_3 = 172,                           // $@3
-        S_theory = 173,                          // theory
-        S_174_4 = 174,                           // $@4
-        S_end_theory_name = 175,                 // end_theory_name
-        S_include_theories = 176,                // include_theories
-        S_include_theory = 177,                  // include_theory
-        S_theory_name = 178,                     // theory_name
-        S_theory_body = 179,                     // theory_body
-        S_formal_system = 180,                   // formal_system
-        S_181_5 = 181,                           // $@5
-        S_182_6 = 182,                           // $@6
-        S_formal_system_body = 183,              // formal_system_body
-        S_formal_system_body_item = 184,         // formal_system_body_item
-        S_theory_body_list = 185,                // theory_body_list
-        S_theory_body_item = 186,                // theory_body_item
-        S_postulate = 187,                       // postulate
-        S_188_7 = 188,                           // $@7
-        S_189_8 = 189,                           // $@8
-        S_190_9 = 190,                           // $@9
-        S_conjecture = 191,                      // conjecture
-        S_192_10 = 192,                          // $@10
-        S_definition_labelstatement = 193,       // definition_labelstatement
-        S_194_11 = 194,                          // $@11
-        S_statement_name = 195,                  // statement_name
-        S_theorem = 196,                         // theorem
-        S_theorem_statement = 197,               // theorem_statement
-        S_theorem_head = 198,                    // theorem_head
-        S_proof = 199,                           // proof
-        S_200_12 = 200,                          // $@12
-        S_201_compound_proof = 201,              // compound-proof
-        S_proof_head = 202,                      // proof_head
-        S_proof_lines = 203,                     // proof_lines
-        S_statement_label = 204,                 // statement_label
-        S_proof_line = 205,                      // proof_line
-        S_206_13 = 206,                          // $@13
-        S_subproof_statement = 207,              // subproof_statement
-        S_proof_of_conclusion = 208,             // proof_of_conclusion
-        S_209_optional_result = 209,             // optional-result
-        S_find_statement = 210,                  // find_statement
-        S_find_statement_list = 211,             // find_statement_list
-        S_find_statement_sequence = 212,         // find_statement_sequence
-        S_find_definition_sequence = 213,        // find_definition_sequence
-        S_find_statement_item = 214,             // find_statement_item
-        S_find_statement_name = 215,             // find_statement_name
-        S_216_14 = 216,                          // @14
-        S_statement = 217,                       // statement
-        S_definition_statement = 218,            // definition_statement
-        S_identifier_declaration = 219,          // identifier_declaration
-        S_declarator_list = 220,                 // declarator_list
-        S_declarator_identifier_list = 221,      // declarator_identifier_list
-        S_identifier_function_list = 222,        // identifier_function_list
-        S_identifier_function_name = 223,        // identifier_function_name
-        S_224_15 = 224,                          // $@15
-        S_225_16 = 225,                          // $@16
-        S_identifier_constant_list = 226,        // identifier_constant_list
-        S_identifier_constant_name = 227,        // identifier_constant_name
-        S_identifier_variable_list = 228,        // identifier_variable_list
-        S_identifier_variable_name = 229,        // identifier_variable_name
-        S_definition = 230,                      // definition
-        S_metaformula_definition = 231,          // metaformula_definition
-        S_object_formula_definition = 232,       // object_formula_definition
-        S_term_definition = 233,                 // term_definition
-        S_metaformula = 234,                     // metaformula
-        S_pure_metaformula = 235,                // pure_metaformula
-        S_optional_varied_variable_matrix = 236, // optional_varied_variable_matrix
-        S_varied_variable_conclusions = 237,     // varied_variable_conclusions
-        S_varied_variable_conclusion = 238,      // varied_variable_conclusion
-        S_varied_variable_premises = 239,        // varied_variable_premises
-        S_varied_variable_premise = 240,         // varied_variable_premise
-        S_varied_variable_set = 241,             // varied_variable_set
-        S_varied_variable = 242,                 // varied_variable
-        S_optional_varied_in_reduction_variable_sequence = 243, // optional_varied_in_reduction_variable_sequence
-        S_varied_in_reduction_variable_conclusions = 244, // varied_in_reduction_variable_conclusions
-        S_varied_in_reduction_variable_conclusion = 245, // varied_in_reduction_variable_conclusion
-        S_varied_in_reduction_variable_set = 246, // varied_in_reduction_variable_set
-        S_varied_in_reduction_variable = 247,    // varied_in_reduction_variable
-        S_simple_metaformula = 248,              // simple_metaformula
-        S_atomic_metaformula = 249,              // atomic_metaformula
-        S_special_metaformula = 250,             // special_metaformula
-        S_meta_object_free = 251,                // meta_object_free
-        S_metapredicate = 252,                   // metapredicate
-        S_metapredicate_function = 253,          // metapredicate_function
-        S_metapredicate_argument = 254,          // metapredicate_argument
-        S_metapredicate_argument_body = 255,     // metapredicate_argument_body
-        S_object_formula = 256,                  // object_formula
-        S_hoare_triple = 257,                    // hoare_triple
-        S_code_statement = 258,                  // code_statement
-        S_code_sequence = 259,                   // code_sequence
-        S_code_term = 260,                       // code_term
-        S_very_simple_formula = 261,             // very_simple_formula
-        S_quantized_formula = 262,               // quantized_formula
-        S_simple_formula = 263,                  // simple_formula
-        S_quantized_body = 264,                  // quantized_body
-        S_atomic_formula = 265,                  // atomic_formula
-        S_predicate = 266,                       // predicate
-        S_267_17 = 267,                          // $@17
-        S_268_18 = 268,                          // $@18
-        S_predicate_expression = 269,            // predicate_expression
-        S_predicate_identifier = 270,            // predicate_identifier
-        S_optional_superscript_natural_number_value = 271, // optional_superscript_natural_number_value
-        S_logic_formula = 272,                   // logic_formula
-        S_prefix_logic_formula = 273,            // prefix_logic_formula
-        S_quantizer_declaration = 274,           // quantizer_declaration
-        S_quantized_variable_list = 275,         // quantized_variable_list
-        S_all_variable_list = 276,               // all_variable_list
-        S_exist_variable_list = 277,             // exist_variable_list
-        S_exclusion_set = 278,                   // exclusion_set
-        S_279_19 = 279,                          // $@19
-        S_exclusion_list = 280,                  // exclusion_list
-        S_all_identifier_list = 281,             // all_identifier_list
-        S_282_20 = 282,                          // $@20
-        S_exist_identifier_list = 283,           // exist_identifier_list
-        S_284_21 = 284,                          // $@21
-        S_optional_in_term = 285,                // optional_in_term
-        S_tuple = 286,                           // tuple
-        S_tuple_body = 287,                      // tuple_body
-        S_term = 288,                            // term
-        S_simple_term = 289,                     // simple_term
-        S_term_identifier = 290,                 // term_identifier
-        S_variable_exclusion_set = 291,          // variable_exclusion_set
-        S_variable_exclusion_list = 292,         // variable_exclusion_list
-        S_bound_variable = 293,                  // bound_variable
-        S_function_term = 294,                   // function_term
-        S_set_term = 295,                        // set_term
-        S_implicit_set_identifier_list = 296,    // implicit_set_identifier_list
-        S_297_22 = 297,                          // $@22
-        S_298_23 = 298,                          // $@23
-        S_set_member_list = 299,                 // set_member_list
-        S_function_term_identifier = 300         // function_term_identifier
+        S_logical_and_op_key = 70,               // "⋀"
+        S_logical_or_op_key = 71,                // "⋁"
+        S_implies_key = 72,                      // "⇒"
+        S_impliedby_key = 73,                    // "⇐"
+        S_equivalent_key = 74,                   // "⇔"
+        S_prefix_not_key = 75,                   // prefix_not_key
+        S_prefix_and_key = 76,                   // prefix_and_key
+        S_prefix_or_key = 77,                    // prefix_or_key
+        S_prefix_implies_key = 78,               // prefix_implies_key
+        S_prefix_equivalent_key = 79,            // prefix_equivalent_key
+        S_natural_number_key = 80,               // "ℕ"
+        S_less_key = 81,                         // "<"
+        S_greater_key = 82,                      // ">"
+        S_less_or_equal_key = 83,                // "≤"
+        S_greater_or_equal_key = 84,             // "≥"
+        S_not_less_key = 85,                     // "≮"
+        S_not_greater_key = 86,                  // "≯"
+        S_not_less_or_equal_key = 87,            // "≰"
+        S_not_greater_or_equal_key = 88,         // "≱"
+        S_equal_key = 89,                        // "="
+        S_not_equal_key = 90,                    // "≠"
+        S_divides_key = 91,                      // "∣"
+        S_not_divides_key = 92,                  // "∤"
+        S_mapsto_key = 93,                       // "↦"
+        S_Mapsto_key = 94,                       // "⤇"
+        S_function_map_prefix_key = 95,          // "𝛌"
+        S_degree_key = 96,                       // "°"
+        S_bullet_key = 97,                       // "•"
+        S_subscript_x_key = 98,                  // "ₓ"
+        S_natural_number_value = 99,             // "natural number value"
+        S_integer_value = 100,                   // "integer value"
+        S_subscript_natural_number_value = 101,  // "subscript natural number value"
+        S_subscript_integer_value = 102,         // "subscript integer value"
+        S_superscript_natural_number_value = 103, // "superscript natural number value"
+        S_superscript_integer_value = 104,       // "superscript integer value"
+        S_factorial_key = 105,                   // "!"
+        S_mult_key = 106,                        // "⋅"
+        S_plus_key = 107,                        // "+"
+        S_minus_key = 108,                       // "-"
+        S_is_set_key = 109,                      // "Set"
+        S_power_set_key = 110,                   // "Pow"
+        S_empty_set_key = 111,                   // "∅"
+        S_in_key = 112,                          // "∈"
+        S_not_in_key = 113,                      // "∉"
+        S_set_complement_key = 114,              // "∁"
+        S_set_union_key = 115,                   // "∪"
+        S_set_intersection_key = 116,            // "∩"
+        S_set_difference_key = 117,              // "∖"
+        S_set_union_operator_key = 118,          // "⋃"
+        S_set_intersection_operator_key = 119,   // "⋂"
+        S_subset_key = 120,                      // "⊆"
+        S_proper_subset_key = 121,               // "⊊"
+        S_superset_key = 122,                    // "⊇"
+        S_proper_superset_key = 123,             // "⊋"
+        S_colon_key = 124,                       // ":"
+        S_semicolon_key = 125,                   // ";"
+        S_comma_key = 126,                       // ","
+        S_period_key = 127,                      // "."
+        S_left_parenthesis_key = 128,            // "("
+        S_right_parenthesis_key = 129,           // ")"
+        S_left_bracket_key = 130,                // "["
+        S_right_bracket_key = 131,               // "]"
+        S_left_angle_bracket_key = 132,          // "⟨"
+        S_right_angle_bracket_key = 133,         // "⟩"
+        S_superscript_left_parenthesis_key = 134, // "⁽"
+        S_superscript_right_parenthesis_key = 135, // "⁾"
+        S_subscript_left_parenthesis_key = 136,  // "₍"
+        S_subscript_right_parenthesis_key = 137, // "₎"
+        S_left_brace_key = 138,                  // "{"
+        S_vertical_line_key = 139,               // "|"
+        S_right_brace_key = 140,                 // "}"
+        S_tilde_key = 141,                       // "~"
+        S_slash_key = 142,                       // "/"
+        S_backslash_key = 143,                   // "\\"
+        S_if_key = 144,                          // "if"
+        S_then_key = 145,                        // "then"
+        S_else_key = 146,                        // "else"
+        S_while_key = 147,                       // "while"
+        S_do_key = 148,                          // "do"
+        S_loop_key = 149,                        // "loop"
+        S_for_key = 150,                         // "for"
+        S_break_key = 151,                       // "break"
+        S_continue_key = 152,                    // "continue"
+        S_throw_key = 153,                       // "throw"
+        S_try_key = 154,                         // "try"
+        S_catch_key = 155,                       // "catch"
+        S_156_ = 156,                            // "⊣"
+        S_unary_minus = 157,                     // unary_minus
+        S_YYACCEPT = 158,                        // $accept
+        S_file = 159,                            // file
+        S_file_contents = 160,                   // file_contents
+        S_command = 161,                         // command
+        S_162_1 = 162,                           // $@1
+        S_metaformula_substitution_sequence = 163, // metaformula_substitution_sequence
+        S_substitution_for_metaformula = 164,    // substitution_for_metaformula
+        S_metaformula_substitution = 165,        // metaformula_substitution
+        S_formula_substitution_sequence = 166,   // formula_substitution_sequence
+        S_substitution_for_formula = 167,        // substitution_for_formula
+        S_formula_substitution = 168,            // formula_substitution
+        S_term_substitution_sequence = 169,      // term_substitution_sequence
+        S_term_substitution = 170,               // term_substitution
+        S_predicate_function_application = 171,  // predicate_function_application
+        S_172_2 = 172,                           // $@2
+        S_term_function_application = 173,       // term_function_application
+        S_174_3 = 174,                           // $@3
+        S_theory = 175,                          // theory
+        S_176_4 = 176,                           // $@4
+        S_end_theory_name = 177,                 // end_theory_name
+        S_include_theories = 178,                // include_theories
+        S_include_theory = 179,                  // include_theory
+        S_theory_name = 180,                     // theory_name
+        S_theory_body = 181,                     // theory_body
+        S_formal_system = 182,                   // formal_system
+        S_183_5 = 183,                           // $@5
+        S_184_6 = 184,                           // $@6
+        S_formal_system_body = 185,              // formal_system_body
+        S_formal_system_body_item = 186,         // formal_system_body_item
+        S_theory_body_list = 187,                // theory_body_list
+        S_theory_body_item = 188,                // theory_body_item
+        S_postulate = 189,                       // postulate
+        S_190_7 = 190,                           // $@7
+        S_191_8 = 191,                           // $@8
+        S_192_9 = 192,                           // $@9
+        S_conjecture = 193,                      // conjecture
+        S_194_10 = 194,                          // $@10
+        S_definition_labelstatement = 195,       // definition_labelstatement
+        S_196_11 = 196,                          // $@11
+        S_statement_name = 197,                  // statement_name
+        S_theorem = 198,                         // theorem
+        S_theorem_statement = 199,               // theorem_statement
+        S_theorem_head = 200,                    // theorem_head
+        S_proof = 201,                           // proof
+        S_202_12 = 202,                          // $@12
+        S_203_compound_proof = 203,              // compound-proof
+        S_proof_head = 204,                      // proof_head
+        S_proof_lines = 205,                     // proof_lines
+        S_statement_label = 206,                 // statement_label
+        S_proof_line = 207,                      // proof_line
+        S_208_13 = 208,                          // $@13
+        S_subproof_statement = 209,              // subproof_statement
+        S_proof_of_conclusion = 210,             // proof_of_conclusion
+        S_211_optional_result = 211,             // optional-result
+        S_find_statement = 212,                  // find_statement
+        S_find_statement_list = 213,             // find_statement_list
+        S_find_statement_sequence = 214,         // find_statement_sequence
+        S_find_definition_sequence = 215,        // find_definition_sequence
+        S_find_statement_item = 216,             // find_statement_item
+        S_find_statement_name = 217,             // find_statement_name
+        S_218_14 = 218,                          // @14
+        S_statement = 219,                       // statement
+        S_definition_statement = 220,            // definition_statement
+        S_identifier_declaration = 221,          // identifier_declaration
+        S_declarator_list = 222,                 // declarator_list
+        S_declarator_identifier_list = 223,      // declarator_identifier_list
+        S_identifier_function_list = 224,        // identifier_function_list
+        S_identifier_function_name = 225,        // identifier_function_name
+        S_226_15 = 226,                          // $@15
+        S_227_16 = 227,                          // $@16
+        S_identifier_constant_list = 228,        // identifier_constant_list
+        S_identifier_constant_name = 229,        // identifier_constant_name
+        S_identifier_variable_list = 230,        // identifier_variable_list
+        S_identifier_variable_name = 231,        // identifier_variable_name
+        S_definition = 232,                      // definition
+        S_metaformula_definition = 233,          // metaformula_definition
+        S_object_formula_definition = 234,       // object_formula_definition
+        S_term_definition = 235,                 // term_definition
+        S_metaformula = 236,                     // metaformula
+        S_pure_metaformula = 237,                // pure_metaformula
+        S_optional_varied_variable_matrix = 238, // optional_varied_variable_matrix
+        S_varied_variable_conclusions = 239,     // varied_variable_conclusions
+        S_varied_variable_conclusion = 240,      // varied_variable_conclusion
+        S_varied_variable_premises = 241,        // varied_variable_premises
+        S_varied_variable_premise = 242,         // varied_variable_premise
+        S_varied_variable_set = 243,             // varied_variable_set
+        S_varied_variable = 244,                 // varied_variable
+        S_optional_varied_in_reduction_variable_sequence = 245, // optional_varied_in_reduction_variable_sequence
+        S_varied_in_reduction_variable_conclusions = 246, // varied_in_reduction_variable_conclusions
+        S_varied_in_reduction_variable_conclusion = 247, // varied_in_reduction_variable_conclusion
+        S_varied_in_reduction_variable_set = 248, // varied_in_reduction_variable_set
+        S_varied_in_reduction_variable = 249,    // varied_in_reduction_variable
+        S_simple_metaformula = 250,              // simple_metaformula
+        S_atomic_metaformula = 251,              // atomic_metaformula
+        S_special_metaformula = 252,             // special_metaformula
+        S_meta_object_free = 253,                // meta_object_free
+        S_metapredicate = 254,                   // metapredicate
+        S_metapredicate_function = 255,          // metapredicate_function
+        S_metapredicate_argument = 256,          // metapredicate_argument
+        S_metapredicate_argument_body = 257,     // metapredicate_argument_body
+        S_object_formula = 258,                  // object_formula
+        S_hoare_triple = 259,                    // hoare_triple
+        S_code_statement = 260,                  // code_statement
+        S_code_sequence = 261,                   // code_sequence
+        S_code_term = 262,                       // code_term
+        S_very_simple_formula = 263,             // very_simple_formula
+        S_quantized_formula = 264,               // quantized_formula
+        S_simple_formula = 265,                  // simple_formula
+        S_quantized_body = 266,                  // quantized_body
+        S_atomic_formula = 267,                  // atomic_formula
+        S_predicate = 268,                       // predicate
+        S_269_17 = 269,                          // $@17
+        S_270_18 = 270,                          // $@18
+        S_predicate_expression = 271,            // predicate_expression
+        S_predicate_identifier = 272,            // predicate_identifier
+        S_optional_superscript_natural_number_value = 273, // optional_superscript_natural_number_value
+        S_logic_formula = 274,                   // logic_formula
+        S_prefix_logic_formula = 275,            // prefix_logic_formula
+        S_quantizer_declaration = 276,           // quantizer_declaration
+        S_quantized_variable_list = 277,         // quantized_variable_list
+        S_all_variable_list = 278,               // all_variable_list
+        S_exist_variable_list = 279,             // exist_variable_list
+        S_exclusion_set = 280,                   // exclusion_set
+        S_281_19 = 281,                          // $@19
+        S_exclusion_list = 282,                  // exclusion_list
+        S_all_identifier_list = 283,             // all_identifier_list
+        S_284_20 = 284,                          // $@20
+        S_exist_identifier_list = 285,           // exist_identifier_list
+        S_286_21 = 286,                          // $@21
+        S_optional_in_term = 287,                // optional_in_term
+        S_tuple = 288,                           // tuple
+        S_tuple_body = 289,                      // tuple_body
+        S_term = 290,                            // term
+        S_simple_term = 291,                     // simple_term
+        S_term_identifier = 292,                 // term_identifier
+        S_variable_exclusion_set = 293,          // variable_exclusion_set
+        S_variable_exclusion_list = 294,         // variable_exclusion_list
+        S_bound_variable = 295,                  // bound_variable
+        S_function_term = 296,                   // function_term
+        S_set_term = 297,                        // set_term
+        S_implicit_set_identifier_list = 298,    // implicit_set_identifier_list
+        S_299_22 = 299,                          // $@22
+        S_300_23 = 300,                          // $@23
+        S_set_member_list = 301,                 // set_member_list
+        S_function_term_identifier = 302         // function_term_identifier
       };
     };
 
@@ -1200,7 +1206,7 @@ namespace mli {
       case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
-      case symbol_kind::S_216_14: // @14
+      case symbol_kind::S_218_14: // @14
         value.move< ref4<statement> > (std::move (that.value));
         break;
 
@@ -1231,6 +1237,8 @@ namespace mli {
       case symbol_kind::S_logical_not_key: // "¬"
       case symbol_kind::S_logical_and_key: // "∧"
       case symbol_kind::S_logical_or_key: // "∨"
+      case symbol_kind::S_logical_and_op_key: // "⋀"
+      case symbol_kind::S_logical_or_op_key: // "⋁"
       case symbol_kind::S_implies_key: // "⇒"
       case symbol_kind::S_impliedby_key: // "⇐"
       case symbol_kind::S_equivalent_key: // "⇔"
@@ -1271,7 +1279,7 @@ namespace mli {
       case symbol_kind::S_statement_name: // statement_name
       case symbol_kind::S_statement_label: // statement_label
       case symbol_kind::S_subproof_statement: // subproof_statement
-      case symbol_kind::S_209_optional_result: // optional-result
+      case symbol_kind::S_211_optional_result: // optional-result
         value.move< std::string > (std::move (that.value));
         break;
 
@@ -1905,7 +1913,7 @@ switch (yykind)
       case symbol_kind::S_theorem: // theorem
       case symbol_kind::S_find_statement_item: // find_statement_item
       case symbol_kind::S_find_statement_name: // find_statement_name
-      case symbol_kind::S_216_14: // @14
+      case symbol_kind::S_218_14: // @14
         value.template destroy< ref4<statement> > ();
         break;
 
@@ -1936,6 +1944,8 @@ switch (yykind)
       case symbol_kind::S_logical_not_key: // "¬"
       case symbol_kind::S_logical_and_key: // "∧"
       case symbol_kind::S_logical_or_key: // "∨"
+      case symbol_kind::S_logical_and_op_key: // "⋀"
+      case symbol_kind::S_logical_or_op_key: // "⋁"
       case symbol_kind::S_implies_key: // "⇒"
       case symbol_kind::S_impliedby_key: // "⇐"
       case symbol_kind::S_equivalent_key: // "⇔"
@@ -1976,7 +1986,7 @@ switch (yykind)
       case symbol_kind::S_statement_name: // statement_name
       case symbol_kind::S_statement_label: // statement_label
       case symbol_kind::S_subproof_statement: // subproof_statement
-      case symbol_kind::S_209_optional_result: // optional-result
+      case symbol_kind::S_211_optional_result: // optional-result
         value.template destroy< std::string > ();
         break;
 
@@ -3401,6 +3411,36 @@ switch (yykind)
       make_logical_or_key (const std::string& v, const location_type& l)
       {
         return symbol_type (token::logical_or_key, v, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_logical_and_op_key (std::string v, location_type l)
+      {
+        return symbol_type (token::logical_and_op_key, std::move (v), std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_logical_and_op_key (const std::string& v, const location_type& l)
+      {
+        return symbol_type (token::logical_and_op_key, v, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_logical_or_op_key (std::string v, location_type l)
+      {
+        return symbol_type (token::logical_or_op_key, std::move (v), std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_logical_or_op_key (const std::string& v, const location_type& l)
+      {
+        return symbol_type (token::logical_or_op_key, v, l);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -5027,7 +5067,7 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 1822,     ///< Last index in yytable_.
+      yylast_ = 2096,     ///< Last index in yytable_.
       yynnts_ = 145,  ///< Number of nonterminal symbols.
       yyfinal_ = 6 ///< Termination state number.
     };
@@ -5042,7 +5082,7 @@ switch (yykind)
 
 #line 25 "../../mli-root/src/database-parser.yy"
 } // mli
-#line 5046 "../../mli-root/src/database-parser.hh"
+#line 5086 "../../mli-root/src/database-parser.hh"
 
 
 // "%code provides" blocks.
@@ -5095,7 +5135,7 @@ switch (yykind)
   } // namespace mli
 
 
-#line 5099 "../../mli-root/src/database-parser.hh"
+#line 5139 "../../mli-root/src/database-parser.hh"
 
 
 #endif // !YY_MLI_MLI_ROOT_SRC_DATABASE_PARSER_HH_INCLUDED

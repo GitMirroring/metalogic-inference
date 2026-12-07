@@ -192,7 +192,9 @@ namespace mli {
     implies,
     impliedby = implies,
     logical_or,
+    logical_or_op,
     logical_and,
+    logical_and_op,
     logical_not,
 
     simple_quantizer,  // all x A
@@ -290,7 +292,9 @@ namespace mli {
   op_prec(implies, assoc::infix);
   op_prec(impliedby, assoc::infix);
   op_prec(logical_or, assoc::left);
+  op_prec(logical_or_op, assoc::right);
   op_prec(logical_and, assoc::left);
+  op_prec(logical_and_op, assoc::right);
   op_prec(logical_not, assoc::prefix);
 
   op_prec(simple_quantizer, assoc::prefix);

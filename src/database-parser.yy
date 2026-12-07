@@ -443,6 +443,8 @@
 %token <std::string> logical_not_key "¬"
 %token <std::string> logical_and_key "∧"
 %token <std::string> logical_or_key "∨"
+%token <std::string> logical_and_op_key "⋀"
+%token <std::string> logical_or_op_key "⋁"
 %token <std::string> implies_key "⇒"
 %token <std::string> impliedby_key "⇐"
 %token <std::string> equivalent_key "⇔"
@@ -735,7 +737,9 @@
 %right "⇒"
 
 %left "∨"
+%right "⋁"
 %left "∧"
+%right "⋀"
 %right "¬"
 
 %right prefix_not_key prefix_and_key prefix_or_key prefix_implies_key prefix_equivalent_key
@@ -871,7 +875,7 @@ term_function_application:
 
 theory:
     "theory" statement_name[x]
-    "." { theory_ = ref1<theory>(make, $x);
+    "." { theory_ = val<theory>(make, $x);
           yypval.insert(theory_);
           symbol_table.push_level();
     }
@@ -1031,9 +1035,12 @@ statement_name:
 
 theorem:
     theorem_statement proof {
-      $$ = statement_stack_.back();
-      ref4<statement> t($$); // The theorem.
+      // Pure proving: first make a copy of the statement that is proved, after which it
+      // is copied back into the stack, and by that also its reference in the database.
+      val<statement> t = statement_stack_.back(); // The theorem.
       t->prove(proof_count);     // Attempt to prove the theorem.
+      statement_stack_.back() = t;
+      $$ = t;
       symbol_table.pop_level();
       statement_stack_.pop_back();
     }
@@ -1055,7 +1062,7 @@ theorem_head:
       $$.second = $y;
       $$.first = $x;
       symbol_table.push_level();
-      statement_stack_.push_back(ref4<statement>());
+      statement_stack_.push_back(val<statement>());
     }
 ;
 
@@ -1127,8 +1134,7 @@ proof_line:
         throw syntax_error(@x, "Proof line name “result” used when not the theorem result.");
 
       ref4<statement> proof_line =
-        t.push_back(
-          $x, val<formula>($y), val<database>($z), concluding, proof_depth);
+        t.push_back($x, $y, $z, concluding, proof_depth);
 
       symbol_table.pop_level();
 
@@ -1189,8 +1195,7 @@ proof_of_conclusion:
       proofline_database_context = false;
 
       theorem& t = dyn_cast<theorem&>(statement_stack_.back());
-      ref4<statement> proof_line =
-        t.push_back($x, t.get_formula(), val<database>($y), true, proof_depth);
+      t.push_back($x, t.get_formula(), $y, true, proof_depth);
     }
 ;
 
@@ -1202,19 +1207,19 @@ optional-result:
 
 
 find_statement:
-    find_statement_list[x] { $$ = val<level_database>(make, $x); }
+    find_statement_list[x] { $$->push_back($x); }
   | find_statement[x] ":" find_statement_list[y] { $$ = $x; $$->push_back($y); }
 ;
 
 
 find_statement_list:
-    find_statement_sequence[x] { $$ = val<sublevel_database>(make, $x); }
+    find_statement_sequence[x] { $$->push_back($x); }
   | find_statement_list[x] ";" find_statement_sequence[y] { $$ = $x; $$->push_back($y); }
 ;
 
 
 find_statement_sequence:
-    %empty        { $$ = val<sequence_database>(make); }
+    %empty        {}
   | find_statement_item[x] { $$ = val<sequence_database>(make, $x); }
   | find_statement_item[x] "₍" find_definition_sequence[y] "₎" {
       $$ = val<sequence_database>(make, $x);
@@ -1227,8 +1232,7 @@ find_statement_sequence:
 
 
 find_definition_sequence:
-    find_statement_item[x] {
-      $$ = val<sequence_database>(make, ref4<statement>($x)); }
+    find_statement_item[x] { $$ = val<sequence_database>(make, $x); }
   | find_definition_sequence[x] "," find_statement_item[y] { $$ = $x; $$->insert($y); }
 ;
 
@@ -1270,7 +1274,7 @@ find_statement_item:
   | "premise" "⊢" {
       // As the implicit premise is automatically resolved in inference::unify, any
       // formula that does not produce illegal alternatives will suffice:
-      $$ = val<premise>(make);
+      $$ = val<premise>();
     }
   | "premise" "⊢" subscript_natural_number_value[k] {
       // As the implicit premise is automatically resolved in inference::unify, any
@@ -1338,7 +1342,7 @@ find_statement_name:
 
 
 statement:
-    metaformula[x] { $$ = dyn_cast<formula&>($x).set_bind(); }
+    metaformula[x] { $$ = $x->set_bind(); }
   | identifier_declaration metaformula[x] {
       val<formula> f($x);
       $$ = f->set_bind();
@@ -1383,10 +1387,8 @@ statement:
 
 
 definition_statement:
-    definition[x] { $$ = dyn_cast<formula&>($x).set_bind(); }
-  | identifier_declaration definition[x] {
-      $$ = dyn_cast<formula&>($x).set_bind();
-    }
+    definition[x] { $$ = $x->formula::set_bind(); }
+  | identifier_declaration definition[x] { $$ = $x->formula::set_bind(); }
 ;
 
 
@@ -1528,16 +1530,14 @@ definition:
 
 metaformula_definition:
     pure_metaformula[x] "≔" pure_metaformula[y] {
-      $$ = val<abbreviation>(make, val<formula>($x), val<formula>($y), val<formula>(),
-        formula::logic, formula_definition_oprec);
+      $$ = val<abbreviation>(make, $x, $y, formula::logic, formula_definition_oprec);
     }
   | pure_metaformula[x] "≕" pure_metaformula[y] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($x), val<formula>(),
-       formula::logic, formula_definition_oprec);
+      $$ = val<abbreviation>(make, $y, $x, formula::logic, formula_definition_oprec);
   }
 /*
   | metaformula[x] "⊢" metaformula[y] "≔" metaformula[z] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($z), val<formula>($x),
+      $$ = val<abbreviation>(make, $y, $z, $x,
         object_formula_type_, formula_definition_oprec); }
 */
 ;
@@ -1545,16 +1545,14 @@ metaformula_definition:
 
 object_formula_definition:
     object_formula[x] "≔" object_formula[y] {
-      $$ = val<abbreviation>(make, val<formula>($x), val<formula>($y), val<formula>(),
-        formula::logic, formula_definition_oprec);
+      $$ = val<abbreviation>(make, $x, $y, formula::logic, formula_definition_oprec);
     }
   | object_formula[x] "≕" object_formula[y] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($x), val<formula>(),
-        formula::logic, formula_definition_oprec);
+      $$ = val<abbreviation>(make, $y, $x, formula::logic, formula_definition_oprec);
   }
 /*
   | metaformula[x] "⊢" object_formula[y] "≔" object_formula[z] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($z), val<formula>($x),
+      $$ = val<abbreviation>(make, $y, $z, $x,
         object_formula_type_, formula_definition_oprec); }
 */
 ;
@@ -1562,18 +1560,16 @@ object_formula_definition:
 
 term_definition:
     term[x] "≔" term[y] {
-      $$ = val<abbreviation>(make, val<formula>($x), val<formula>($y), val<formula>(),
-        formula::object, term_definition_oprec);
+      $$ = val<abbreviation>(make, $x, $y, formula::object, term_definition_oprec);
     }
 /*
   // Causes conflicts with the general "⊢" rules.
   | metaformula[x] "⊢" term[y] "≔" term[z] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($z), val<formula>($x),
+      $$ = val<abbreviation>(make, $y, $z, $x,
         term_type_, term_definition_oprec); }
 */
   | term[x] "≕" term[y] {
-      $$ = val<abbreviation>(make, val<formula>($y), val<formula>($x), val<formula>(),
-        formula::object, term_definition_oprec);
+      $$ = val<abbreviation>(make, $y, $x, formula::object, term_definition_oprec);
   }
 ;
 
@@ -1588,13 +1584,13 @@ pure_metaformula:
     atomic_metaformula[x] { $$ = $x; }
   | special_metaformula[x] { $$ = $x; }
   | "~" metaformula[x] {
-      $$ = val<metanot>(make, val<formula>($x));
+      $$ = val<metanot>(make, $x);
     }
   | metaformula[x] ";" metaformula[y] {
-      $$ = concatenate(val<formula>($x), val<formula>($y));
+      $$ = concatenate($x, $y);
     }
   | metaformula[x] "," metaformula[y] {
-      $$ = concatenate(val<formula>($x), val<formula>($y));
+      $$ = concatenate($x, $y);
     }
   | metaformula[x] "⊩" optional_superscript_natural_number_value[k]
       optional_varied_variable_matrix[m] optional_varied_in_reduction_variable_sequence[mr]
@@ -1607,7 +1603,7 @@ pure_metaformula:
       else
         k += 2;
 
-      val<inference> i(make, val<formula>($y), val<formula>($x), metalevel_t(k));
+      val<inference> i(make, $y, $x, metalevel_t(k));
 
       i->varied_ = $m;
       i->varied_in_reduction_ = $mr;
@@ -1656,7 +1652,7 @@ pure_metaformula:
           "inference ⊢" + $k + ": metalevel " + std::to_string(k) + " < 1.");
 
       $$ =
-        val<inference>(make, val<formula>($y), val<formula>($x), metalevel_t(k));
+        val<inference>(make, $y, $x, metalevel_t(k));
     }
 */
   | metaformula[x] "⊢" optional_superscript_natural_number_value[k]
@@ -1668,7 +1664,7 @@ pure_metaformula:
       if (k < 1)
         k = 1;
 
-      val<inference> i(make, val<formula>($y), val<formula>($x), metalevel_t(k));
+      val<inference> i(make, $y, $x, metalevel_t(k));
 
       i->varied_ = $m;
       i->varied_in_reduction_ = $mr;
@@ -1710,16 +1706,16 @@ pure_metaformula:
     }
 /*
   | metaformula[x] "⊢" metaformula[y] {
-      val<inference> i(make, val<formula>($y), val<formula>($x), 1_ml);
+      val<inference> i(make, $y, $x, 1_ml);
 
       $$ = i;
     }
 */
-  | "⊢" metaformula[x] { $$ = val<inference>(make, val<formula>($x)); }
+  | "⊢" metaformula[x] { $$ = val<inference>(make, $x); }
 
   | "(" pure_metaformula[x] ")" { $$ = $x; }
   | simple_metaformula[x] metaformula_substitution_sequence[y]
-   { $$ = val<substitution_formula>(make, val<substitution>($y), val<formula>($x)); }
+   { $$ = val<substitution_formula>(make, $y, $x); }
 ;
 
 
@@ -1816,25 +1812,29 @@ special_metaformula:
     meta_object_free[x] "≢" meta_object_free[y] {
       $$ = val<objectidentical>(make, val<variable>($x), val<variable>($y), false);
     }
+  | meta_object_free[x] "free in" metaformula_variable[y] {
+      $$ = val<free_in_object>(make, val<variable>($x), $y, true);
+    }
   | meta_object_free[x] "free in" object_formula[y] {
-      $$ = val<free_in_object>(make, val<variable>($x), val<formula>($y), true);
+      $$ = val<free_in_object>(make, val<variable>($x), $y, true);
     }
   | meta_object_free[x] "free in" term[y] {
-      $$ = val<free_in_object>(make, val<variable>($x), val<formula>($y), true);
+      $$ = val<free_in_object>(make, val<variable>($x), $y, true);
+    }
+  | meta_object_free[x] "not" "free in" metaformula_variable[y] {
+      $$ = val<free_in_object>(make, val<variable>($x), $y, false);
     }
   | meta_object_free[x] "not" "free in" object_formula[y] {
-      $$ = val<free_in_object>(make, val<variable>($x), val<formula>($y), false);
+      $$ = val<free_in_object>(make, val<variable>($x), $y, false);
     }
   | meta_object_free[x] "not" "free in" term[y] {
-      $$ = val<free_in_object>(make, val<variable>($x), val<formula>($y), false);
+      $$ = val<free_in_object>(make, val<variable>($x), $y, false);
     }
   | term[x] "free for" meta_object_free[y] "in" object_formula[z] {
-      $$ = val<free_for_object>(make, 
-        val<formula>($x), val<variable>($y), val<formula>($z), true);
+      $$ = val<free_for_object>(make, $x, val<variable>($y), $z, true);
     }
   | term[x] "free for" meta_object_free[y] "in" term[z] {
-      $$ = val<free_for_object>(make, 
-        val<formula>($x), val<variable>($y), val<formula>($z), true);
+      $$ = val<free_for_object>(make, $x, val<variable>($y), $z, true);
     }
 ;
 
@@ -1846,18 +1846,10 @@ meta_object_free:
 
 metapredicate:
     metapredicate_function[x] { $$ = $x; }
-  | object_formula[x] "≣" object_formula[y] {
-      $$ = val<identical>(make, val<formula>($x), val<formula>($y), true);
-    }
-  | object_formula[x] "≣̷" object_formula[y] {
-      $$ = val<identical>(make, val<formula>($x), val<formula>($y), false);
-    }
-  | term[x] "≣" term[y] {
-      $$ = val<identical>(make, val<formula>($x), val<formula>($y), true);
-    }
-  | term[x] "≣̷" term[y] {
-      $$ = val<identical>(make, val<formula>($x), val<formula>($y), false);
-    }
+  | object_formula[x] "≣" object_formula[y] { $$ = val<identical>(make, $x, $y, true); }
+  | object_formula[x] "≣̷" object_formula[y] { $$ = val<identical>(make, $x, $y, false); }
+  | term[x] "≣" term[y] { $$ = val<identical>(make, $x, $y, true); }
+  | term[x] "≣̷" term[y] { $$ = val<identical>(make, $x, $y, false); }
 ;
 
 
@@ -1867,7 +1859,7 @@ metapredicate_function:
         structure::predicate, 1_ml, structure::postargument, precedence_t());
     }
   | metaformula_variable[x] metapredicate_argument[y] {
-      $$ = val<structure>(make, val<formula>($x), val<formula>($y),
+      $$ = val<structure>(make, $x, $y,
         structure::predicate, 1_ml, structure::postargument, precedence_t());
     }
 ;
@@ -1902,7 +1894,7 @@ object_formula:
 
 
 hoare_triple:
-  "{" object_formula "}" code_sequence "{" object_formula "}" { $$ = val<formula>(); }
+  "{" object_formula "}" code_sequence "{" object_formula "}" {}
 ;
 
 /*
@@ -2019,8 +2011,7 @@ predicate:
     "₍" is_set_variable[x] "₎" { bound_variable_type = free_variable_context; }
      simple_formula[y] {
       symbol_table.pop_level();
-      $$ = val<bound_formula>(make,
-        val<variable>($x), val<formula>($y), bound_formula::is_set_);
+      $$ = val<bound_formula>(make, val<variable>($x), $y, bound_formula::is_set_);
     }
 ;
 
@@ -2045,7 +2036,7 @@ optional_superscript_natural_number_value:
 
 /*
 optional_subscript_natural_number_value:
-    %empty { $$ = val<integer>(make); }
+    %empty { $$ = val<integer>(); }
   | subscript_natural_number_value
 ;
 */
@@ -2057,6 +2048,18 @@ logic_formula:
 
       $$ = val<structure>(make, $a, structure::logic, metalevel_t(k),
         structure::prefix, logical_not_oprec, $x);
+    }
+  | "⋀"[a] optional_superscript_natural_number_value[k] metaformula_variable[x] {
+      size_type k = (size_type)$k;
+
+      $$ = val<structure>(make, $a, structure::logic, metalevel_t(k),
+        structure::prefix, logical_and_op_oprec, $x);
+    }
+  | "⋁"[a] optional_superscript_natural_number_value[k] metaformula_variable[x] {
+      size_type k = (size_type)$k;
+
+      $$ = val<structure>(make, $a, structure::logic, metalevel_t(k),
+        structure::prefix, logical_or_op_oprec, $x);
     }
   | object_formula[x] "∨"[a] optional_superscript_natural_number_value[k] object_formula[y] {
       size_type k = (size_type)$k;
@@ -2161,7 +2164,7 @@ exclusion_set:
 ;
 
 exclusion_list:
-    object_variable[x] { val<bound_formula> vr(make); vr->excluded1_.insert($x); $$ = vr; }
+    object_variable[x] { val<bound_formula> vr; vr->excluded1_.insert($x); $$ = vr; }
   | exclusion_list[vs] object_variable [x] {
       val<bound_formula> vr = $vs;
       vr->excluded1_.insert($x);
@@ -2180,7 +2183,7 @@ all_identifier_list:
       "," all_variable[y] {
       bound_variable_type = free_variable_context;
       $$ = $x;
-      dyn_cast<variable_list&>($$).push_back(val<variable>($y), bound_formula::all_);
+      $$->push_back(val<variable>($y), bound_formula::all_);
     }
 ;
 
@@ -2194,14 +2197,14 @@ exist_identifier_list:
       "," exist_variable[y] {
       bound_variable_type = free_variable_context;
       $$ = $x;
-      dyn_cast<variable_list&>($$).push_back(val<variable>($y), bound_formula::exist_);
+      $$->push_back(val<variable>($y), bound_formula::exist_);
     }
 ;
 
 
 // Specifying domain 𝒙 ∈ 𝑆 for binders:
 optional_in_term:
-    %empty { $$ = val<formula>(make); }
+    %empty {}
   | "∈" term[s] { $$ = $s; }
 ;
 
@@ -2229,7 +2232,7 @@ term:
     simple_term[x] { $$ = $x; }
   | function_term[x] { $$ = $x; }
   | simple_term[x] term_substitution_sequence[y] {
-      $$ = val<substitution_formula>(make, val<substitution>($y), val<formula>($x));
+      $$ = val<substitution_formula>(make, $y, $x);
     }
   | set_term[x] { $$ = $x; }
 ;
@@ -2285,22 +2288,22 @@ bound_variable:
 
 function_term:
     function_term_identifier[x] tuple[y] {
-      $$ = val<structure>(make, val<formula>($x), val<formula>($y),
+      $$ = val<structure>(make, $x, $y,
         structure::function, 0_ml, structure::postargument, precedence_t()); }
   | term_function_application[x] { $$ = $x; }
   | term[x] "!"[a] {
       $$ = val<structure>(make, $a, structure::function, 0_ml,
         structure::postfix, factorial_oprec, $x);
     }
-  | term[x] "+"[a] term[y] { // $$ = val<integer_addition>(make, val<formula>($x), val<formula>($y));
+  | term[x] "+"[a] term[y] { // $$ = val<integer_addition>(make, $x, $y);
       $$ = val<structure>(make, $a, structure::function, 0_ml,
         structure::infix, plus_oprec, $x, $y);
     }
-  | term[x] "-"[a] term[y] { // $$ = val<integer_addition>(make, val<formula>($x), val<integer_negative>(make, val<formula>($y)));
+  | term[x] "-"[a] term[y] { // $$ = val<integer_addition>(make, $x, val<integer_negative>(make, $y));
       $$ = val<structure>(make, $a, structure::function, 0_ml,
         structure::infix, minus_oprec, $x, $y);
     }
-  | "-"[a] term[x]  %prec unary_minus { // $$ = val<integer_negative>(make, val<formula>($x)); }
+  | "-"[a] term[x]  %prec unary_minus { // $$ = val<integer_negative>(make, $x); }
       $$ = val<structure>(make, $a, structure::function, 0_ml,
         structure::prefix, unary_minus_oprec, $x);
     }
@@ -2326,10 +2329,10 @@ set_term:
   | "{" "₍" implicit_set_identifier_list[x] optional_in_term[s] "₎" term[y] "|" object_formula[z] "}" {
       symbol_table.pop_level();
       variable_list& vs = dyn_cast<variable_list&>($x);
-      val<sequence> sp(make, val<formula>($y), sequence::implicit_set);
-      sp->push_back(val<formula>($z));
+      val<sequence> sp(make, $y, sequence::implicit_set);
+      sp->push_back($z);
       $$ =
-        val<bound_formula>(make, vs, $s, val<formula>(sp));
+        val<bound_formula>(make, vs, $s, sp);
     }
   | term[x] "∪"[a] term[y] {
       $$ = val<structure>(make, $a, structure::function, 0_ml,

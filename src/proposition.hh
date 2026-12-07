@@ -207,7 +207,7 @@ namespace mli {
     new_move(theorem);
 
     theorem(type tp, const std::string& name, 
-      const val<formula>& st, const ref1<theory>& th, depth dp)
+      const val<formula>& st, const val<theory>& th, depth dp)
      : type_(tp), statement(name, st), theory_(th), depth_(dp) {}
 
     virtual val<formula> rename(level, degree) const;

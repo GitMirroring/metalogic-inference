@@ -309,7 +309,6 @@ namespace mli {
   // reduction, one set for each conclusion formula.
   using varied_in_reduction_type = varied_sequence_type;
 
-
   // The root class of the dynamic polymorphic hierarchy.
   class unit {
   public:

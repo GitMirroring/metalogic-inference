@@ -1,0 +1,68 @@
+— Begin: theory database test-G.
+
+theory G.
+
+postulate →⇒. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑨, 𝜞 ⊢ ⋁𝜣 ∨ 𝑩 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ⇒ 𝑩.
+
+postulate ⇒→. formula sequence 𝜞, 𝜟, 𝜣, 𝜦 formula 𝑨, 𝑩.
+  𝜟 ⊢ ⋁𝜦 ∨ 𝑨; 𝑩, 𝜞 ⊢ ⋁𝜣 ⊩ 𝑨 ⇒ 𝑩, 𝜟, 𝜞 ⊢ ⋁𝜦 ∨ ⋁𝜣.
+
+postulate →∧. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝜞 ⊢ ⋁𝜣 ∨ 𝑨; 𝜞 ⊢ ⋁𝜣 ∨ 𝑩 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ∧ 𝑩.
+
+postulate ∧→a. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑨, 𝜞 ⊢ ⋁𝜣 ⊩ 𝑨 ∧ 𝑩, 𝜞 ⊢ ⋁𝜣.
+
+postulate ∧→b. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑩, 𝜞 ⊢ ⋁𝜣 ⊩ 𝑨 ∧ 𝑩, 𝜞 ⊢ ⋁𝜣.
+
+postulate →∨a. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ∨ 𝑩.
+
+postulate →∨b. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝜞 ⊢ ⋁𝜣 ∨ 𝑩 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ∨ 𝑩.
+
+postulate ∨→. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑨, 𝜞 ⊢ ⋁𝜣; 𝑩, 𝜞 ⊢ ⋁𝜣 ⊩ 𝑨 ∨ 𝑩, 𝜞 ⊢ ⋁𝜣.
+
+postulate →¬. formula sequence 𝜞, 𝜣 formula 𝑨.
+  𝑨, 𝜞 ⊢ ⋁𝜣 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ ¬𝑨.
+
+postulate ¬→. formula sequence 𝜞, 𝜣 formula 𝑨.
+  𝜞 ⊢ ⋁𝜣 ∨ 𝑨 ⊩ ¬𝑨, 𝜞 ⊢ ⋁𝜣.
+
+postulate →∀. formula sequence 𝜞, 𝜣 formula 𝑨 object °𝒃, °𝒙.
+  °𝒙 not free in 𝜞; °𝒙 not free in 𝜣; °𝒙 not free in 𝑨; 𝜞 ⊢ ⋁𝜣 ∨ 𝑨[°𝒙 ⤇ °𝒃] ⊩ 𝜞 ⊢ ⋁𝜣 ∨ ∀¹°𝒙 𝑨.
+
+postulate ∀→. formula sequence 𝜞, 𝜣 formula 𝑨 object 𝒕, °𝒙.
+  𝑨[°𝒙 ⤇ 𝒕], 𝜞 ⊢ ⋁𝜣 ⊩ ∀¹°𝒙 𝑨, 𝜞 ⊢ ⋁𝜣.
+
+postulate →∃. formula sequence 𝜞, 𝜣 formula 𝑨 object 𝒕, °𝒙.
+  𝜞 ⊢ ⋁𝜣 ∨ 𝑨[°𝒙 ⤇ 𝒕] ⊩ 𝜞 ⊢ ⋁𝜣 ∨ ∃¹°𝒙 𝑨.
+
+postulate ∃→. formula sequence 𝜞, 𝜣 formula 𝑨 object °𝒃, °𝒙.
+  °𝒙 not free in 𝜞; °𝒙 not free in 𝜣; °𝒙 not free in 𝑨; 𝑨[°𝒙 ⤇ °𝒃], 𝜞 ⊢ ⋁𝜣 ⊩ ∃¹°𝒙 𝑨, 𝜞 ⊢ ⋁𝜣.
+
+end theory G.
+
+
+theory TG1.
+  include theory G.
+
+postulate DT. formula sequence 𝜞 formula 𝑨, 𝑩.
+  𝜞, 𝑨 ⊢ 𝑩 ⊩ 𝜞 ⊢ 𝑨 ⇒ 𝑩.
+
+rule DisImp. formula 𝑨, 𝑩, 𝑪.
+  𝑨 ⇒ 𝑩 ∨ 𝑪 ⊢ 𝑩 ∨ (𝑨 ⇒ 𝑪).
+
+lemma →⇒proof. formula sequence 𝜞, 𝜣 formula 𝑨, 𝑩.
+  𝑨, 𝜞 ⊢ ⋁𝜣 ∨ 𝑩 ⊩ 𝜞 ⊢ ⋁𝜣 ∨ (𝑨 ⇒ 𝑩)
+proof
+  1. 𝜞 ⊢ 𝑨 ⇒ ⋁𝜣 ∨ 𝑩 by premise →⇒proof, DT. — DT: premise →⇒proof.
+  result by 1, DisImp. — DisImp: 1.
+∎
+
+end theory TG1.
+
+— End: theory database test-G.

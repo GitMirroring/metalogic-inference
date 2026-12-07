@@ -17,9 +17,12 @@
 
 
 nobase_dist_mlidataroot_DATA = \
+  mli/std/Eq.mli \
+  mli/std/G.mli \
+  mli/std/HL.mli \
   mli/std/IR.mli \
-  mli/std/KM.mli \
   mli/std/KK.mli \
+  mli/std/KM.mli \
   mli/std/LF.mli \
   mli/std/LH.mli \
   mli/std/LHA.mli \
@@ -31,11 +34,13 @@ nobase_dist_mlidataroot_DATA = \
   mli/std/LR.mli \
   mli/std/LS.mli \
   mli/std/ML.mli \
+  mli/std/N.mli \
   mli/std/NBG.mli \
   mli/std/SM.mli \
   mli/std/ZF.mli \
   mli/std/ZFC.mli \
   mli/std/lambda.mli \
+  mli/std/set.mli \
   mli/lib/group.mli \
   mli/src/empty.mli
 

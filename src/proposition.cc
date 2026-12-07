@@ -101,7 +101,6 @@ namespace mli {
 
   premise::premise(const std::string& nm, const val<formula>& b, varied_type vs, size_type k, bool c) :
     statement(nm, b), premise_index_(k), is_component_(c) {
-#if 1
     // If a named premise is created, it comes from a statement indicated
     // in the parser, so its variables are unspecialized, and will not
     // become specialized, so therefore the variables are specialized here
@@ -152,7 +151,6 @@ namespace mli {
 
           (varied_)[i.first][j.first].insert(v);
         }
-#endif
   }
 
 
@@ -386,7 +384,6 @@ namespace mli {
     }
   }
 
-#define NEW_PROOF 0
 
   void proof_line::prove(size_type n) {
     if (trace_value & trace_result) {
@@ -402,47 +399,6 @@ namespace mli {
     // The variables are made specializable again after the proof has been written out,
     // to show, if traced, which ones are unspecializable in proof.
 
-#if NEW_PROOF
-    // Make an independent copy:
-#if 1
-    val<formula> st = this->rename(0, 0);
-#else
-    // debug-mli
-    val<formula> st = statement_->rename();
-#endif
-
-    // Make theorem statement variables unspecializable in course of proof:
-    st->unspecialize(depth_, true);
-
-#if 1
-    // debug-mli
-    if (trace_value & trace_unify) {
-      std::lock_guard<std::recursive_mutex> guard(write_mutex);
-      std::clog << "proof_line::prove B0: " << *this << std::endl;
-      std::clog << "proof_line::prove B1: " << statement_ << std::endl;
-      std::clog << "proof_line::prove B2: " << st << std::endl;
-    }
-#endif
-
-    proofs_ = mli::prove(st, *database_, n);
-    set_strict();
-
-    if (trace_value & trace_result) {
-      std::set<val<variable>> vs;
-      st->contains(vs, occurrence::any); // Find variables:
-      write_variables(std::clog, write_default, vs);
-      std::clog << "\n" << std::flush;
-      write_proofs(std::clog, proofs_);
-      std::clog << std::endl;
-  #if 0
-      // One might here show the variables that get new values by the
-      // substitutions, but currently, the free variables are unspecialized in proof,
-      // though some bound variables will get unspecialized new values.
-      // If implemented, the function call should be:
-      show_solution(std::clog, write_default, vs, proofs_);
-  #endif
-    }
-#else
     unspecialize(depth_, true);
 
     proofs_ = mli::prove(*this, *database_, n);
@@ -466,7 +422,6 @@ namespace mli {
     }
 
     unspecialize(depth_, false);
-#endif
   }
 
 
@@ -479,7 +434,8 @@ namespace mli {
 
 
   void proof_line::set_strict() {
-    // The proof line is strict if at least one proofs is:
+    // The proof line is strict if at least one proof is strict,
+    // (a used depency does not have proof).
     strict_ = false;
 
     for (auto& i: proofs_)
@@ -616,7 +572,7 @@ namespace mli {
   }
 
 #define NEW_UNSPECIALIZABLE 1
-#define NEW_PROVE 0 // Cf. NEW_PROOF above.
+
 
   // The theorem is proved if it has a successful, non-empty proof,
   // where the last proved formula is the one of the theorem conclusion.
@@ -634,77 +590,13 @@ namespace mli {
     proved_all_ = false;
     bool successful_so_far = true; // Detects if one proof line is failing;
 
-#if NEW_PROVE
-    // Make an independent copy:
-    val<formula> st = statement_->rename();
-
-    // Make theorem statement variables unspecializable in course of proof:
-    st->unspecialize(depth_, true);
-
-    // debug-mli
-    if (trace_value & trace_unify) {
-      std::lock_guard<std::recursive_mutex> guard(write_mutex);
-      std::cout << "theorem::prove B0: " << *this << std::endl;
-      std::cout << "theorem::prove B1: " << statement_ << std::endl;
-      std::cout << "theorem::prove B2: " << st << std::endl;
-    }
-#endif
-
-#if 1 // debug.hh
     // Make theorem statement variables unspecializable in course of proof:
     unspecialize(depth_, true);
-#endif
-
-
-#if 0
-    // Make an independent copy of proof lines:
-    proof_list_type pls;
-
-    for (auto& i: proof_lines_) {
-      pls.push_back(i->rename());
-      pls.back()->unspecialize(depth_, true);
-    }
-
-    iterator i, i0 = pls.begin(), i1 = pls.end();
-    iterator j = proof_lines_.begin();
-
-    for (i = i0; i != i1; ++i, ++j) {
-      if (!(*i)->prove(n))
-        successful_so_far = false;
-
-      // Count the number of proved concluding proof lines, which can be 0 or more:
-      proof_line* plp = dyn_cast<proof_line*>(*i);
-      if (plp != 0 && plp->concluding() && plp->is_proved())
-        proved_lines_ += 1;
-
-      dyn_cast<proof_line*>(*j)->proofs_ = plp->proofs_;
-    }
-#else
-
-#if 0
-    if (proof_lines_.empty()) {
-      proofs_ = database_->prove(statement_, n);
-      if (!proofs_())
-        proved_lines_ += 1;
-    }
-    else
-#endif
 
     // Set the strict value to true if there is at least one strict proof:
     strict_ = false;
 
     for (auto& i: proof_lines_) {
-#if NEW_PROVE
-      ref4<statement> pl = i->rename();
-
-      pl->prove(n);
-      if (pl->is_proved() == false)
-        successful_so_far = false;
-
-      // Count the number of proved concluding proof lines, and
-      // the total number of proofs, which can be higher than one per proof line:
-      proof_line* plp = dyn_cast<proof_line*>(pl);
-#else
       i->prove(n);
       if (i->is_proved() == false)
         successful_so_far = false;
@@ -712,7 +604,6 @@ namespace mli {
       // Count the number of proved concluding proof lines, and
       // the total number of proofs, which can be higher than one per proof line:
       proof_line* plp = dyn_cast<proof_line*>(i);
-#endif
 
       if (plp != nullptr && plp->concluding()) {
         size_t k = plp->proofs_.size();
@@ -722,11 +613,9 @@ namespace mli {
           strict_ = true;
       }
     }
-#endif
 
-#if 1 // debug.hh
+    // Reset variables to specializable after the proving.
     unspecialize(depth_, false);
-#endif
 
     proved_all_ = successful_so_far;
   }
@@ -748,43 +637,11 @@ namespace mli {
     // But the implementation is not entirely pure, as the proof lines
     // can hold a reference, not a copy, to variables in the statement.
     // If that happens, the statement variables will be specializable again
-    // when the corresponding proof line become specializable again.
-#if 1
+    // when the corresponding proof line become specializable again.#if 1
     statement_->unspecialize(x, y);
-#endif
 
-#if 0 // debug.hh
-    std::cout << "theorem::unspecialize:\n" << *this << "\n"; // debug.hh
-#endif
-
-#if 0 // debug.hh
-    // Only unspecialize the variable unspecialized in the statement:
-    std::set<val<variable>> vs;
-    statement_->contains(vs, occurrence::unspecialized);
-
-#if 0 // debug.hh
-    std::cout << "R(" << x << ") ";
-    for (auto i: vs)
-      std::cout << i << " ";
-    std::cout << std::endl;
-#endif
-
-    iterator i, i0 = proof_lines_.begin(), i1 = proof_lines_.end();
-    for (i = i0; i != i1; ++i) {
-      (*i)->unspecialize(vs, y);
-    }
-
-#if 0 // debug.hh
-    std::cout << "S(" << x << "):\n";
-    for (auto i: proof_lines_)
-      std::cout << i << "\n";
-    std::cout << std::flush;
-#endif
-
-#else
     for (auto& i: proof_lines_)
       i->unspecialize(x, y);
-#endif
   }
 
 
